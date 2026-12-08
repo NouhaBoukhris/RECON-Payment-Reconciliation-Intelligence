@@ -1,0 +1,157 @@
+table tbl_paired_pooled_uncertainty
+	lineageTag: 903f837e-96e0-4a24-a2f8-7445f71204b4
+
+	column metric
+		dataType: string
+		lineageTag: aaae2038-6b49-496e-828b-6620671c61d0
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column scenarios
+		dataType: int64
+		formatString: 0
+		lineageTag: a68d216d-1e0f-4842-834e-f09787b03a68
+		summarizeBy: sum
+		sourceColumn: scenarios
+
+		annotation SummarizationSetBy = Automatic
+
+	column observations
+		dataType: int64
+		formatString: 0
+		lineageTag: 90c9f78d-66cb-4b02-a775-813ff0a0ff66
+		summarizeBy: sum
+		sourceColumn: observations
+
+		annotation SummarizationSetBy = Automatic
+
+	column additional_known_alerts
+		dataType: int64
+		formatString: 0
+		lineageTag: 7614e695-c557-4089-8d18-e5b80aa42252
+		summarizeBy: sum
+		sourceColumn: additional_known_alerts
+
+		annotation SummarizationSetBy = Automatic
+
+	column additional_estimated_alerts
+		dataType: int64
+		formatString: 0
+		lineageTag: d0363e56-3fb7-43d9-8f2d-f3a542620cf9
+		summarizeBy: sum
+		sourceColumn: additional_estimated_alerts
+
+		annotation SummarizationSetBy = Automatic
+
+	column difference
+		dataType: double
+		lineageTag: ca265fbd-7ad4-44e0-a170-04d2576e686b
+		summarizeBy: sum
+		sourceColumn: difference
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column monte_carlo_variance
+		dataType: double
+		lineageTag: 329128cb-9775-41a2-8979-1253ffb249c6
+		summarizeBy: sum
+		sourceColumn: monte_carlo_variance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column monte_carlo_se
+		dataType: double
+		lineageTag: 42179871-fa68-485e-b779-2b1d8f7eb769
+		summarizeBy: sum
+		sourceColumn: monte_carlo_se
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_lower
+		dataType: double
+		lineageTag: 74c7c2a6-2073-46b2-98ef-bdb683ebcdd3
+		summarizeBy: sum
+		sourceColumn: ci_lower
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_upper
+		dataType: double
+		lineageTag: 88226a2d-f360-4580-9acc-acf06efbd331
+		summarizeBy: sum
+		sourceColumn: ci_upper
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column difference_pp
+		dataType: double
+		lineageTag: 9c4564b7-d07f-4f14-a69a-e16515f8b385
+		summarizeBy: sum
+		sourceColumn: difference_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_lower_pp
+		dataType: double
+		lineageTag: d53d4530-3bab-4c9e-914b-9963e8308900
+		summarizeBy: sum
+		sourceColumn: ci_lower_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_upper_pp
+		dataType: double
+		lineageTag: 9d090c6e-55d8-46b1-891c-62c76a7dfc8a
+		summarizeBy: sum
+		sourceColumn: ci_upper_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column confidence_level
+		dataType: double
+		lineageTag: f2d35901-757f-4606-a846-658bcffe87a5
+		summarizeBy: sum
+		sourceColumn: confidence_level
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column interval_method
+		dataType: string
+		lineageTag: 0dee52d2-9efb-4bb4-8092-3a68f33f0f48
+		summarizeBy: none
+		sourceColumn: interval_method
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_paired_pooled_uncertainty = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_paired_pooled_uncertainty", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"metric", type text}, {"scenarios", Int64.Type}, {"observations", Int64.Type}, {"additional_known_alerts", Int64.Type}, {"additional_estimated_alerts", Int64.Type}, {"difference", type number}, {"monte_carlo_variance", type number}, {"monte_carlo_se", type number}, {"ci_lower", type number}, {"ci_upper", type number}, {"difference_pp", type number}, {"ci_lower_pp", type number}, {"ci_upper_pp", type number}, {"confidence_level", type number}, {"interval_method", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

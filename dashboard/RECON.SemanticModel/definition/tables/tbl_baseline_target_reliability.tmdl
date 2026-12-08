@@ -1,0 +1,90 @@
+table tbl_baseline_target_reliability
+	lineageTag: 66c74415-216b-424d-993f-eb702d68da78
+
+	column baseline_days
+		dataType: int64
+		formatString: 0
+		lineageTag: cd6db8c9-521d-4ddb-93bd-213283affa5e
+		summarizeBy: sum
+		sourceColumn: baseline_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column transfers_due
+		dataType: int64
+		formatString: 0
+		lineageTag: a835623f-2b48-4b1a-8ab6-d54d6830e6eb
+		summarizeBy: sum
+		sourceColumn: transfers_due
+
+		annotation SummarizationSetBy = Automatic
+
+	column true_probability
+		dataType: double
+		lineageTag: 62a8814b-c924-4606-b883-99280e9a0c15
+		summarizeBy: sum
+		sourceColumn: true_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column target_detection_rate
+		dataType: double
+		lineageTag: 8b01c209-0a4c-465d-a688-ecf316042870
+		summarizeBy: sum
+		sourceColumn: target_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column probability_target_achieved
+		dataType: double
+		lineageTag: 892083c0-ed75-42f1-8586-e869dd7418d5
+		summarizeBy: sum
+		sourceColumn: probability_target_achieved
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column probability_target_missed
+		dataType: double
+		lineageTag: 857f83fb-c89e-464d-ba19-e6eb682636e4
+		summarizeBy: sum
+		sourceColumn: probability_target_missed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column process_condition
+		dataType: string
+		lineageTag: f88a14d1-d0c3-4c2d-bc75-a9f717084309
+		summarizeBy: none
+		sourceColumn: process_condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_deteriorated
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0ba64653-c648-4591-81f5-b889b198124d
+		summarizeBy: none
+		sourceColumn: is_deteriorated
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_baseline_target_reliability = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_baseline_target_reliability", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"baseline_days", Int64.Type}, {"transfers_due", Int64.Type}, {"true_probability", type number}, {"target_detection_rate", type number}, {"probability_target_achieved", type number}, {"probability_target_missed", type number}, {"process_condition", type text}, {"is_deteriorated", type logical}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

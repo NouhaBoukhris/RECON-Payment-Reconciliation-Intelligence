@@ -1,0 +1,40 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+    "name": "ed06abfdf2757de68546",
+    "position": {
+        "x": 31.666666666666668,
+        "y": 22,
+        "z": 12000,
+        "height": 57,
+        "width": 970,
+        "tabOrder": 12000
+    },
+    "visual": {
+        "visualType": "textbox",
+        "drillFilterOtherVisuals": true,
+        "objects": {
+            "general": [
+                {
+                    "properties": {
+                        "paragraphs": [
+                            {
+                                "textRuns": [
+                                    {
+                                        "value": "RECON  |  Payment Reconciliation Intelligence",
+                                        "textStyle": {
+                                            "fontFamily": "Segoe UI",
+                                            "fontSize": "23pt",
+                                            "color": "#FFFFFF",
+                                            "fontWeight": "bold"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {}
+    }
+}

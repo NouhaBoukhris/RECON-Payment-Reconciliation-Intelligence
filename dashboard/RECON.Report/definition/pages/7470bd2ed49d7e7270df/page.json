@@ -1,0 +1,103 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+    "name": "7470bd2ed49d7e7270df",
+    "displayName": "04 | Detection & Reliability",
+    "displayOption": "FitToPage",
+    "height": 900,
+    "width": 1600,
+    "objects": {
+        "background": [
+            {
+                "properties": {
+                    "color": {
+                        "solid": {
+                            "color": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "'#F4F6F9'"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "transparency": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "0D"
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "outspace": [
+            {
+                "properties": {
+                    "color": {
+                        "solid": {
+                            "color": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "'#F4F6F9'"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "visualInteractions": [
+        {
+            "source": "22b13ed567a22c779539",
+            "target": "80487ab1cfb71a0c380d",
+            "type": "DataFilter"
+        },
+        {
+            "source": "22b13ed567a22c779539",
+            "target": "969f3372033a8ab1e4a4",
+            "type": "DataFilter"
+        },
+        {
+            "source": "22b13ed567a22c779539",
+            "target": "185e5d8798ff3d08bfce",
+            "type": "DataFilter"
+        },
+        {
+            "source": "22b13ed567a22c779539",
+            "target": "39c6e37ff896f2877577",
+            "type": "DataFilter"
+        },
+        {
+            "source": "22b13ed567a22c779539",
+            "target": "cdec6049f5b777b4ec78",
+            "type": "DataFilter"
+        },
+        {
+            "source": "602c64c228ab9218a678",
+            "target": "80487ab1cfb71a0c380d",
+            "type": "DataFilter"
+        },
+        {
+            "source": "602c64c228ab9218a678",
+            "target": "969f3372033a8ab1e4a4",
+            "type": "DataFilter"
+        },
+        {
+            "source": "602c64c228ab9218a678",
+            "target": "185e5d8798ff3d08bfce",
+            "type": "DataFilter"
+        },
+        {
+            "source": "602c64c228ab9218a678",
+            "target": "39c6e37ff896f2877577",
+            "type": "DataFilter"
+        },
+        {
+            "source": "602c64c228ab9218a678",
+            "target": "cdec6049f5b777b4ec78",
+            "type": "DataFilter"
+        }
+    ]
+}

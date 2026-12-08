@@ -1,0 +1,39 @@
+table_name,analytical_area,table_grain,source_file,source_path,rows,columns,export_file
+executive_kpis,Executive overview,One row per executive KPI,viz_executive_kpis.csv,outputs/tables/performance/viz_executive_kpis.csv,16,5,executive_kpis.csv
+executive_findings,Executive overview,One row per executive finding,viz_executive_findings.csv,outputs/tables/performance/viz_executive_findings.csv,8,4,executive_findings.csv
+daily_monitoring,Operational monitoring,One row per case-study observation day,viz_case_study.csv,outputs/tables/performance/viz_case_study.csv,50,20,daily_monitoring.csv
+action_days,Operational monitoring,One row per monitoring day requiring action,viz_action_days.csv,outputs/tables/performance/viz_action_days.csv,2,20,action_days.csv
+overall_kpis,Operational monitoring,One row for the complete case study,overall_kpis.csv,outputs/tables/overall_kpis.csv,1,7,overall_kpis.csv
+phase_kpis,Operational monitoring,One row per observation phase,phase_kpis.csv,outputs/tables/phase_kpis.csv,2,8,phase_kpis.csv
+management_kpis,Operational monitoring,One row for monitoring-period management KPIs,management_kpis.csv,outputs/tables/management_kpis.csv,1,9,management_kpis.csv
+scenario_design,Monte Carlo experiment,One row per experimental scenario,scenario_design.csv,outputs/tables/monte_carlo/scenario_design.csv,6,10,scenario_design.csv
+reference_design,Monte Carlo experiment,One row per reference method,reference_design.csv,outputs/tables/monte_carlo/reference_design.csv,2,3,reference_design.csv
+experiment_summary,Monte Carlo experiment,One row for the experimental design,experiment_summary.csv,outputs/tables/monte_carlo/experiment_summary.csv,1,7,experiment_summary.csv
+performance_by_scenario,Statistical performance,One row per scenario and reference method,performance_by_scenario.csv,outputs/tables/performance/performance_by_scenario.csv,12,40,performance_by_scenario.csv
+performance_by_volume,Statistical performance,One row per transaction volume and reference method,performance_by_volume.csv,outputs/tables/performance/performance_by_volume.csv,4,30,performance_by_volume.csv
+performance_overall,Statistical performance,One row per reference method,performance_overall.csv,outputs/tables/performance/performance_overall.csv,2,27,performance_overall.csv
+performance_reference_comparison,Statistical performance,One row per classification metric,performance_reference_comparison.csv,outputs/tables/performance/performance_reference_comparison.csv,10,7,performance_reference_comparison.csv
+scenario_uncertainty,Uncertainty analysis,One row per scenario and reference method,scenario_uncertainty.csv,outputs/tables/uncertainty/scenario_uncertainty.csv,12,30,scenario_uncertainty.csv
+pooled_uncertainty,Uncertainty analysis,One row per pooled metric and reference method,pooled_uncertainty.csv,outputs/tables/uncertainty/pooled_uncertainty.csv,4,14,pooled_uncertainty.csv
+paired_scenario_uncertainty,Uncertainty analysis,One row per paired scenario comparison,paired_scenario_uncertainty.csv,outputs/tables/uncertainty/paired_scenario_uncertainty.csv,6,20,paired_scenario_uncertainty.csv
+paired_pooled_uncertainty,Uncertainty analysis,One row per pooled paired metric,paired_pooled_uncertainty.csv,outputs/tables/uncertainty/paired_pooled_uncertainty.csv,2,15,paired_pooled_uncertainty.csv
+volume_requirements,Volume sensitivity,One row per evaluated detection target configuration,volume_requirements.csv,outputs/tables/performance/volume_requirements.csv,12,10,volume_requirements.csv
+volume_requirement_comparison,Volume sensitivity,One row per process condition and detection target,volume_requirement_comparison.csv,outputs/tables/performance/volume_requirement_comparison.csv,6,6,volume_requirement_comparison.csv
+baseline_performance_summary,Baseline sensitivity,One row per calibration and monitoring configuration,baseline_performance_summary.csv,outputs/tables/performance/baseline_performance_summary.csv,24,20,baseline_performance_summary.csv
+baseline_target_reliability,Baseline sensitivity,One row per calibration and detection target configuration,baseline_target_reliability.csv,outputs/tables/performance/baseline_target_reliability.csv,48,8,baseline_target_reliability.csv
+baseline_management_summary,Baseline sensitivity,One row per baseline calibration period,baseline_management_summary.csv,outputs/tables/performance/baseline_management_summary.csv,4,9,baseline_management_summary.csv
+threshold_performance,Threshold optimization,One row per monitoring model and sigma threshold,threshold_performance_overall.csv,outputs/tables/performance/threshold_performance_overall.csv,183,13,threshold_performance.csv
+threshold_optimal_configurations,Threshold optimization,One row per monitoring model and false-positive constraint,threshold_optimal_configurations.csv,outputs/tables/performance/threshold_optimal_configurations.csv,12,10,threshold_optimal_configurations.csv
+threshold_management_summary,Threshold optimization,One row per monitoring model at the management constraint,threshold_management_summary.csv,outputs/tables/performance/threshold_management_summary.csv,3,20,threshold_management_summary.csv
+threshold_policy_comparison,Threshold optimization,One row per monitoring model and risk constraint,threshold_policy_comparison.csv,outputs/tables/performance/threshold_policy_comparison.csv,12,11,threshold_policy_comparison.csv
+optimized_scenario_comparison,Threshold optimization,One row per scenario and selected monitoring policy,viz_scenario_comparison.csv,outputs/tables/performance/viz_scenario_comparison.csv,12,18,optimized_scenario_comparison.csv
+cost_management_summary,Economic decision support,One row per monitoring model and economic policy,cost_management_summary.csv,outputs/tables/performance/cost_management_summary.csv,12,13,cost_management_summary.csv
+cost_recommended_policy,Economic decision support,One row for the recommended economic policy,cost_recommended_policy.csv,outputs/tables/performance/cost_recommended_policy.csv,1,13,cost_recommended_policy.csv
+cost_constraint_tradeoff,Economic decision support,One row per evaluated economic constraint configuration,cost_constraint_tradeoff.csv,outputs/tables/performance/cost_constraint_tradeoff.csv,108,25,cost_constraint_tradeoff.csv
+cost_robust_policy,Economic decision support,One row for the minimax-regret policy,cost_robust_policy.csv,outputs/tables/performance/cost_robust_policy.csv,1,7,cost_robust_policy.csv
+economic_policy_comparison,Economic decision support,One row per selected economic policy,viz_economic_comparison.csv,outputs/tables/performance/viz_economic_comparison.csv,4,14,economic_policy_comparison.csv
+economic_robustness,Economic decision support,One row per illustrative economic scenario,viz_robustness_scenarios.csv,outputs/tables/performance/viz_robustness_scenarios.csv,36,33,economic_robustness.csv
+figure_catalog,Portfolio documentation,One row per executive visualization,viz_figure_catalog.csv,outputs/tables/performance/viz_figure_catalog.csv,6,7,figure_catalog.csv
+quality_register,Quality assurance,One row per normalized quality report category,Generated,R/17_final_analytical_exports.R,52,8,quality_register.csv
+historical_quality,Quality assurance,One row per included project stage,Generated,R/17_final_analytical_exports.R,8,7,historical_quality.csv
+analytical_validation,Quality assurance,One row per final analytical consistency check,Generated,R/17_final_analytical_exports.R,36,4,analytical_validation.csv

@@ -1,0 +1,68 @@
+RECON | Analytical Assumptions and Limitations
+============================================================
+
+1. Data provenance
+All case-study and Monte Carlo observations are synthetic.
+The project does not use confidential financial records.
+The 375 million represented payments are simulated exposure,
+not individual observed or stored transaction records.
+
+2. Statistical assumptions
+The core simulation assumes binomial unmatched counts.
+Payment outcomes are modeled as independent within each day.
+The baseline and monitoring samples are assumed independent.
+Real payment processes may exhibit clustering, seasonality,
+overdispersion and temporal dependence.
+
+3. Monitoring interpretation
+The case study retains the conventional three-sigma rule.
+The optimized policy uses the selected 2.90-sigma threshold.
+Statistical signals are not confirmed operational root causes.
+The false-positive constraint concerns upper-limit alerts.
+Marginal false-positive risk is averaged over the modeled
+baseline sampling distribution, not guaranteed for every
+possible estimated baseline.
+
+4. Performance interpretation
+Monte Carlo classification metrics are based on daily alerts.
+Pooled metrics depend on the experimental scenario mixture.
+Statistical and economically weighted detection rates differ
+because they use different scenario weights.
+Confidence intervals quantify modeled sampling uncertainty.
+They do not establish external validity.
+
+5. Economic assumptions
+All investigation costs and missed-event costs are illustrative.
+Expected annual savings are modeled, not realized savings.
+The recommended policy is conditional on the evaluated grid,
+risk constraint and economic assumptions.
+
+6. Operational assumptions
+Daily investigation capacity is assumed to be 40 payments.
+Actual capacity should be established using operational data.
+
+7. Quality assurance
+Validation checks include analytical tests, file integrity,
+reproducibility and export consistency.
+They are not independent empirical experiments.
+The historical quality register consolidates selected reports
+and should not be interpreted as an exhaustive unique-test count.
+
+8. Deployment readiness
+This project is a validated synthetic proof of concept.
+Production deployment requires real-data validation,
+monitoring governance and stakeholder approval.
+
+9. Power BI integration
+The final CSV tables are prepared for Power BI import.
+The relationship blueprint is proposed, not yet implemented.
+Pre-aggregated probabilities must not be summed across rows.
+Reference methods share the same Monte Carlo observations.
+They must not be counted as independent simulated datasets.
+
+10. Data dictionary
+Common fields have explicit analytical definitions.
+Other fields retain their source names and are marked for review.
+CSV exports normalize empty text fields to missing values.
+
+============================================================

@@ -1,0 +1,40 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+    "name": "b609bc947d3307fcdd30",
+    "position": {
+        "x": 944,
+        "y": 604,
+        "width": 595,
+        "height": 50,
+        "z": 4700,
+        "tabOrder": 5442
+    },
+    "visual": {
+        "visualType": "textbox",
+        "drillFilterOtherVisuals": true,
+        "objects": {
+            "general": [
+                {
+                    "properties": {
+                        "paragraphs": [
+                            {
+                                "textRuns": [
+                                    {
+                                        "value": "What the savings measure",
+                                        "textStyle": {
+                                            "fontFamily": "Segoe UI",
+                                            "fontSize": "17pt",
+                                            "color": "#124B61",
+                                            "fontWeight": "bold"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {}
+    }
+}

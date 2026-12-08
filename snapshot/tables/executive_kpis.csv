@@ -1,0 +1,17 @@
+metric_id,metric,value,unit,evidence_type
+case_days,Case-study observation days,50,Days,Synthetic case study
+case_payments,Eligible case-study payments,26500,Payments,Synthetic case study
+case_unmatched,Unmatched case-study payments,881,Payments,Synthetic case study
+baseline_rate,Estimated baseline rate,0.03306666666666667,Probability,Synthetic case study
+simulated_days,Unique simulated observations,300000,Observations,Monte Carlo experimental design
+monitoring_evaluations,Monte Carlo monitoring evaluations,600000,Evaluations,Monte Carlo experimental design
+recommended_sigma,Recommended sigma multiplier,2.9,Sigma,Constrained optimization
+statistical_detection,Statistical detection rate,0.827211062845358,Probability,Exact statistical model
+economic_detection,Economically weighted detection,0.7550284192006844,Probability,Exact statistical model
+minimum_detection,Minimum scenario detection,0.4044155167801513,Probability,Exact statistical model
+maximum_fpr,Maximum marginal false-positive rate,0.0049856836201455,Probability,Exact statistical model
+annual_cost,Expected annual cost,6273.450232299902,USD,Illustrative economic model
+annual_savings,Expected annual savings,233.9152097687811,USD,Illustrative economic model
+relative_savings,Relative expected savings,0.03594622306848956,Probability,Illustrative economic model
+optimal_scenarios,Economic scenarios optimized,32,Scenarios,Illustrative economic model
+maximum_regret,Maximum annual regret,225.80315981985564,USD,Illustrative economic model

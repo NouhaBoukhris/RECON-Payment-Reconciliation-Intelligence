@@ -1,0 +1,47 @@
+table tbl_executive_findings
+	lineageTag: 5322cd99-414a-487d-acef-695ed15721e1
+
+	column finding_id
+		dataType: string
+		lineageTag: 8ec63cb9-375f-4a26-877c-9cd5d0bd2032
+		summarizeBy: none
+		sourceColumn: finding_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column analytical_area
+		dataType: string
+		lineageTag: 4f5b7a0e-d9ca-46ea-a95a-3a5f55f06945
+		summarizeBy: none
+		sourceColumn: analytical_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column finding
+		dataType: string
+		lineageTag: a0dbd890-55ed-4df8-9e2c-00b8eb89bbe6
+		summarizeBy: none
+		sourceColumn: finding
+
+		annotation SummarizationSetBy = Automatic
+
+	column evidence_type
+		dataType: string
+		lineageTag: 2d367522-5439-4af2-b1a1-8df63da60087
+		summarizeBy: none
+		sourceColumn: evidence_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_executive_findings = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_executive_findings", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"finding_id", type text}, {"analytical_area", type text}, {"finding", type text}, {"evidence_type", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,2 @@
+sigma_multiplier,economic_scenarios,average_annual_cost,average_annual_regret,maximum_annual_regret,optimal_scenarios,selection_method
+2.9,36,14870.538845070278,8.991925971044235,225.80315981985564,32,Minimax regret

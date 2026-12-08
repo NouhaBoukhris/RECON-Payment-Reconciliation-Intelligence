@@ -1,0 +1,85 @@
+table tbl_historical_quality
+	lineageTag: e9ae486d-73a9-4157-a44e-b50fcdfa160b
+
+	measure 'QA Historical Report Entries' = ```
+			
+			        COUNTROWS('tbl_historical_quality')
+			```
+		formatString: 0
+		lineageTag: af630484-e96f-40eb-bd71-f673f11bcc81
+
+	column project_stage
+		dataType: string
+		lineageTag: 28f12b99-aa4f-415d-bcbe-89bd16af7ed1
+		summarizeBy: none
+		sourceColumn: project_stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column report_rows
+		dataType: int64
+		formatString: 0
+		lineageTag: 67ea73a0-cc94-4c33-a55d-73a81643e5c1
+		summarizeBy: sum
+		sourceColumn: report_rows
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_checks
+		dataType: int64
+		formatString: 0
+		lineageTag: 74483bff-80f0-46d3-8dd8-7e822bb3dec7
+		summarizeBy: sum
+		sourceColumn: total_checks
+
+		annotation SummarizationSetBy = Automatic
+
+	column passed_checks
+		dataType: int64
+		formatString: 0
+		lineageTag: 01c71cf8-efa1-47f0-9ed4-3b603585e6dc
+		summarizeBy: sum
+		sourceColumn: passed_checks
+
+		annotation SummarizationSetBy = Automatic
+
+	column failed_checks
+		dataType: int64
+		formatString: 0
+		lineageTag: 581a4d67-5cae-44c8-8499-401f3a7a228d
+		summarizeBy: sum
+		sourceColumn: failed_checks
+
+		annotation SummarizationSetBy = Automatic
+
+	column pass_rate
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 94b293a3-b95b-43fb-8f3b-f8d9dd21b246
+		summarizeBy: none
+		sourceColumn: pass_rate
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = User
+
+	column status
+		dataType: string
+		lineageTag: 9a313328-bfa8-4389-8cb5-973d5037ab85
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_historical_quality = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_historical_quality", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"project_stage", type text}, {"report_rows", Int64.Type}, {"total_checks", Int64.Type}, {"passed_checks", Int64.Type}, {"failed_checks", Int64.Type}, {"pass_rate", Int64.Type}, {"status", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

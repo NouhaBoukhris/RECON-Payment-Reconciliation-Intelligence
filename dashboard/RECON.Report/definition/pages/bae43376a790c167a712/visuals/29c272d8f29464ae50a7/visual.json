@@ -1,0 +1,40 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+    "name": "29c272d8f29464ae50a7",
+    "position": {
+        "x": 825,
+        "y": 223,
+        "z": 20000,
+        "height": 38,
+        "width": 344,
+        "tabOrder": 7000
+    },
+    "visual": {
+        "visualType": "textbox",
+        "objects": {
+            "general": [
+                {
+                    "properties": {
+                        "paragraphs": [
+                            {
+                                "textRuns": [
+                                    {
+                                        "value": "Allowed false-positive rate",
+                                        "textStyle": {
+                                            "fontFamily": "Segoe UI",
+                                            "fontSize": "11pt",
+                                            "color": "#64748B",
+                                            "fontWeight": "normal"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true,
+        "visualContainerObjects": {}
+    }
+}

@@ -1,0 +1,40 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+    "name": "9277fc5fe64e08c20ba0",
+    "position": {
+        "x": 1184,
+        "y": 223,
+        "z": 20000,
+        "height": 38,
+        "width": 375,
+        "tabOrder": 7000
+    },
+    "visual": {
+        "visualType": "textbox",
+        "objects": {
+            "general": [
+                {
+                    "properties": {
+                        "paragraphs": [
+                            {
+                                "textRuns": [
+                                    {
+                                        "value": "Investigation or capacity review",
+                                        "textStyle": {
+                                            "fontFamily": "Segoe UI",
+                                            "fontSize": "11pt",
+                                            "color": "#64748B",
+                                            "fontWeight": "normal"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true,
+        "visualContainerObjects": {}
+    }
+}

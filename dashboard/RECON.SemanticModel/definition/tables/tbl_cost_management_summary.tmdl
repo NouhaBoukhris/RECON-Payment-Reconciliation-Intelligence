@@ -1,0 +1,190 @@
+table tbl_cost_management_summary
+	lineageTag: dbebd51f-2c19-42cf-a42b-d4e85d4653cf
+
+	measure 'Economic Expected Annual Cost' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_cost_management_summary'[expected_annual_cost]
+			        )
+			```
+		lineageTag: 2940e2fd-8855-4eb1-8cf8-44972d262fc0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Economic Policy Sigma' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_cost_management_summary'[sigma_multiplier]
+			        )
+			```
+		lineageTag: a6865023-a888-4ecd-955e-27186c420c9c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Economic Weighted Detection' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_cost_management_summary'[weighted_detection_rate]
+			        )
+			```
+		lineageTag: 301ee846-0424-47b0-bccf-68a2457c2aa1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Economic Annual Savings' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_cost_management_summary'[annual_savings_vs_standard]
+			        )
+			```
+		lineageTag: a25d3975-5995-4b28-b44f-f6c4053f4071
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Economic Relative Savings' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_cost_management_summary'[relative_savings_vs_standard]
+			        )
+			```
+		lineageTag: 8573ce21-9221-43fb-931b-e2069f7e655a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reference_id
+		dataType: string
+		lineageTag: f96c68b8-7aa4-4f4b-83cb-93d04487ad29
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column policy
+		dataType: string
+		lineageTag: e9cd68f2-b92e-40ea-9a24-dec2d4ce6299
+		summarizeBy: none
+		sourceColumn: policy
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigma_multiplier
+		dataType: double
+		lineageTag: 2de8639b-754a-477f-9572-e36f931f0504
+		summarizeBy: sum
+		sourceColumn: sigma_multiplier
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_annual_cost
+		dataType: double
+		lineageTag: 37f32418-6919-4e13-adca-12bc4fc1a861
+		summarizeBy: sum
+		sourceColumn: expected_annual_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column annual_savings_vs_standard
+		dataType: double
+		lineageTag: 3e5e8111-42c7-4bbb-a72c-ff0bb6bfb337
+		summarizeBy: sum
+		sourceColumn: annual_savings_vs_standard
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column relative_savings_vs_standard
+		dataType: double
+		lineageTag: 90db294c-4114-4d96-ab26-a3e8d7317d3c
+		summarizeBy: sum
+		sourceColumn: relative_savings_vs_standard
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column weighted_detection_rate
+		dataType: double
+		lineageTag: 095e0b92-f682-4534-bbd8-298238354b94
+		summarizeBy: sum
+		sourceColumn: weighted_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column minimum_detection_rate
+		dataType: double
+		lineageTag: 1223ead1-2b95-46a4-b22c-6667c4c8a8e7
+		summarizeBy: sum
+		sourceColumn: minimum_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column maximum_false_positive_rate
+		dataType: double
+		lineageTag: 201f9abd-23e5-45f3-8a1a-9118a47d7923
+		summarizeBy: sum
+		sourceColumn: maximum_false_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_annual_alerts
+		dataType: double
+		lineageTag: 7a24a690-f360-4cbe-b3b8-4ab4f21db770
+		summarizeBy: sum
+		sourceColumn: expected_annual_alerts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_annual_false_alerts
+		dataType: double
+		lineageTag: ac1c0dca-fb54-4fba-9f64-4284657e0a72
+		summarizeBy: sum
+		sourceColumn: expected_annual_false_alerts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_annual_missed_events
+		dataType: double
+		lineageTag: d3af7a88-ae81-45a4-96fa-9ea49809f4fd
+		summarizeBy: sum
+		sourceColumn: expected_annual_missed_events
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column satisfies_false_positive_constraint
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e0da0331-5ca1-4918-a67b-8f1478ca5a1a
+		summarizeBy: none
+		sourceColumn: satisfies_false_positive_constraint
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_cost_management_summary = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_cost_management_summary", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"reference_id", type text}, {"policy", type text}, {"sigma_multiplier", type number}, {"expected_annual_cost", type number}, {"annual_savings_vs_standard", type number}, {"relative_savings_vs_standard", type number}, {"weighted_detection_rate", type number}, {"minimum_detection_rate", type number}, {"maximum_false_positive_rate", type number}, {"expected_annual_alerts", type number}, {"expected_annual_false_alerts", type number}, {"expected_annual_missed_events", type number}, {"satisfies_false_positive_constraint", type logical}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

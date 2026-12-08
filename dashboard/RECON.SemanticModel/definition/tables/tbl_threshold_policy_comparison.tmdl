@@ -1,0 +1,122 @@
+table tbl_threshold_policy_comparison
+	lineageTag: 0d41571e-1930-44ea-a44c-67acb616799a
+
+	column reference_id
+		dataType: string
+		lineageTag: 992b2c15-f3d5-4d7b-b0e5-f52a12d45bb6
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column false_positive_limit
+		dataType: double
+		lineageTag: e34c366b-4246-45da-bc2a-584e27fc8e4e
+		summarizeBy: sum
+		sourceColumn: false_positive_limit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column volume_specific_detection_rate
+		dataType: double
+		lineageTag: a81da9dd-f456-4287-90c2-b6d55db9223b
+		summarizeBy: sum
+		sourceColumn: volume_specific_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column volume_specific_false_positive_rate
+		dataType: double
+		lineageTag: 4da44d3c-4118-4219-8297-e6ff27b0610b
+		summarizeBy: sum
+		sourceColumn: volume_specific_false_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column volume_specific_maximum_fpr
+		dataType: double
+		lineageTag: 2e91a2f0-c8d7-40d4-98f1-52917526d84e
+		summarizeBy: sum
+		sourceColumn: volume_specific_maximum_fpr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column all_volume_policies_feasible
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4936a55e-379c-438c-83c2-81fca0507817
+		summarizeBy: none
+		sourceColumn: all_volume_policies_feasible
+
+		annotation SummarizationSetBy = Automatic
+
+	column shared_sigma
+		dataType: double
+		lineageTag: 3a6a4a93-8ccb-4888-a8a9-cd26b34be95d
+		summarizeBy: sum
+		sourceColumn: shared_sigma
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column shared_detection_rate
+		dataType: double
+		lineageTag: 2fc3e709-6313-4f73-b375-8c4ee31639f3
+		summarizeBy: sum
+		sourceColumn: shared_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column shared_false_positive_rate
+		dataType: double
+		lineageTag: b28406a6-391a-4569-bc98-3ecedbcd8c8e
+		summarizeBy: sum
+		sourceColumn: shared_false_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column detection_gain_pp
+		dataType: double
+		lineageTag: d9133c09-7ff7-40fc-a2f7-0327c0c20c8b
+		summarizeBy: sum
+		sourceColumn: detection_gain_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column false_positive_change_pp
+		dataType: double
+		lineageTag: 732ee823-3050-4427-8a5a-b0c2e231aeb8
+		summarizeBy: sum
+		sourceColumn: false_positive_change_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition tbl_threshold_policy_comparison = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_threshold_policy_comparison", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"reference_id", type text}, {"false_positive_limit", type number}, {"volume_specific_detection_rate", type number}, {"volume_specific_false_positive_rate", type number}, {"volume_specific_maximum_fpr", type number}, {"all_volume_policies_feasible", type logical}, {"shared_sigma", type number}, {"shared_detection_rate", type number}, {"shared_false_positive_rate", type number}, {"detection_gain_pp", type number}, {"false_positive_change_pp", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

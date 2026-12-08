@@ -1,0 +1,79 @@
+table tbl_performance_reference_comparison
+	lineageTag: d07357b7-053d-4b91-9adc-57fa5e1e546c
+
+	column metric
+		dataType: string
+		lineageTag: 662605b7-7a57-42cc-a657-f5e58eb26301
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column Estimated
+		dataType: double
+		lineageTag: 3ee4241f-b2f0-473b-b7c5-6a24bd6ca3fe
+		summarizeBy: sum
+		sourceColumn: Estimated
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Known
+		dataType: double
+		lineageTag: 9bc8b34d-5d00-4b62-972f-1afbd95a48a9
+		summarizeBy: sum
+		sourceColumn: Known
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column difference
+		dataType: double
+		lineageTag: 04e37a89-3801-48ec-b31e-705089718525
+		summarizeBy: sum
+		sourceColumn: difference
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column difference_pp
+		dataType: double
+		lineageTag: 17607376-c5e5-438e-aa27-7fc8ae7be310
+		summarizeBy: sum
+		sourceColumn: difference_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column preferred_direction
+		dataType: string
+		lineageTag: 9feee764-1a84-4236-ada7-08c83ac6344f
+		summarizeBy: none
+		sourceColumn: preferred_direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column better_performing_reference
+		dataType: string
+		lineageTag: 6c0d06e9-69ad-48c7-957f-c96d499e61b7
+		summarizeBy: none
+		sourceColumn: better_performing_reference
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_performance_reference_comparison = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_performance_reference_comparison", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"metric", type text}, {"Estimated", type number}, {"Known", type number}, {"difference", type number}, {"difference_pp", type number}, {"preferred_direction", type text}, {"better_performing_reference", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

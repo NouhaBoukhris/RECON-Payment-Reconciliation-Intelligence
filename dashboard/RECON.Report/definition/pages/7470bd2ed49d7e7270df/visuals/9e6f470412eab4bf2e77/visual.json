@@ -1,0 +1,40 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+    "name": "9e6f470412eab4bf2e77",
+    "position": {
+        "x": 835,
+        "y": 223,
+        "z": 20000,
+        "height": 38,
+        "width": 336,
+        "tabOrder": 7000
+    },
+    "visual": {
+        "visualType": "textbox",
+        "objects": {
+            "general": [
+                {
+                    "properties": {
+                        "paragraphs": [
+                            {
+                                "textRuns": [
+                                    {
+                                        "value": "3σ · pooled simulated trials",
+                                        "textStyle": {
+                                            "fontFamily": "Segoe UI",
+                                            "fontSize": "11pt",
+                                            "color": "#64748B",
+                                            "fontWeight": "normal"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true,
+        "visualContainerObjects": {}
+    }
+}

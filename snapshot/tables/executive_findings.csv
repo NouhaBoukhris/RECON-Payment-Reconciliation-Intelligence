@@ -1,0 +1,9 @@
+finding_id,analytical_area,finding,evidence_type
+F01,Case study,"26,500 eligible payments across 50 observation days.",Synthetic case study
+F02,Operational decisions,2 monitoring days require action: one capacity review and one statistical investigation.,Synthetic case study
+F03,Statistical optimization,2.90 sigma maximizes average detection under the selected risk constraint.,Exact constrained optimization
+F04,Detection limitation,Worst-scenario detection remains 40.44%.,Exact binomial model
+F05,False-positive risk,Maximum marginal high-alert false-positive probability is 0.499%.,Baseline uncertainty model
+F06,Economic optimization,Expected annual savings of $233.92 under the primary illustrative cost scenario.,Illustrative economic model
+F07,Economic robustness,Shared policy minimizes cost in 32 of 36 economic scenarios.,Minimax-regret analysis
+F08,Implementation limitation,Synthetic results require validation against real operational data before production deployment.,Model limitation

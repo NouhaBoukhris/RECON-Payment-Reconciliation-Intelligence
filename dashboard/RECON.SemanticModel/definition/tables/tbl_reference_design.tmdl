@@ -1,0 +1,41 @@
+table tbl_reference_design
+	lineageTag: fd0c5609-6ef1-4acf-bb13-778340dff17c
+
+	column reference_id
+		dataType: string
+		lineageTag: bd8cd871-267f-42f5-9938-85c6bd29351e
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_rate
+		dataType: double
+		lineageTag: 5c2fcf5a-f7a3-4303-9535-349ed95c120f
+		summarizeBy: sum
+		sourceColumn: reference_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column description
+		dataType: string
+		lineageTag: 02643a14-1654-4aa4-b49a-796e6f61bec2
+		summarizeBy: none
+		sourceColumn: description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_reference_design = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_reference_design", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"reference_id", type text}, {"reference_rate", type number}, {"description", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

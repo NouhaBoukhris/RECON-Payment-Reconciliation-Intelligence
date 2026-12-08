@@ -1,0 +1,308 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+    "name": "0b2c6c54a1d921c4a9b0",
+    "position": {
+        "x": 30,
+        "y": 648,
+        "width": 1540,
+        "height": 225,
+        "z": 5180,
+        "tabOrder": 5204
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "drillFilterOtherVisuals": true,
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_economic_policy_comparison"
+                                        }
+                                    },
+                                    "Property": "policy"
+                                }
+                            },
+                            "queryRef": "tbl_economic_policy_comparison.policy",
+                            "nativeQueryRef": "Policy",
+                            "displayName": "Policy"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_economic_policy_comparison"
+                                        }
+                                    },
+                                    "Property": "sigma_multiplier"
+                                }
+                            },
+                            "queryRef": "tbl_economic_policy_comparison.sigma_multiplier",
+                            "nativeQueryRef": "Threshold",
+                            "displayName": "Threshold",
+                            "format": "0.00 \"σ\""
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_economic_policy_comparison"
+                                        }
+                                    },
+                                    "Property": "expected_annual_cost"
+                                }
+                            },
+                            "queryRef": "tbl_economic_policy_comparison.expected_annual_cost",
+                            "nativeQueryRef": "Annual cost",
+                            "displayName": "Annual cost",
+                            "format": "$#,##0.00"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_economic_policy_comparison"
+                                        }
+                                    },
+                                    "Property": "weighted_detection_rate"
+                                }
+                            },
+                            "queryRef": "tbl_economic_policy_comparison.weighted_detection_rate",
+                            "nativeQueryRef": "Detection (75:25 severity mix)",
+                            "displayName": "Detection (75:25 severity mix)",
+                            "format": "0.00%"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_economic_policy_comparison"
+                                        }
+                                    },
+                                    "Property": "maximum_false_positive_rate"
+                                }
+                            },
+                            "queryRef": "tbl_economic_policy_comparison.maximum_false_positive_rate",
+                            "nativeQueryRef": "Worst false positives",
+                            "displayName": "Worst false positives",
+                            "format": "0.000%"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_economic_policy_comparison"
+                                        }
+                                    },
+                                    "Property": "constraint_label"
+                                }
+                            },
+                            "queryRef": "tbl_economic_policy_comparison.constraint_label",
+                            "nativeQueryRef": "Constraint",
+                            "displayName": "Constraint"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "columnHeaders": [
+                {
+                    "properties": {
+                        "fontColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#17324D'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "backColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#E7EEF4'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "12D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "values": [
+                {
+                    "properties": {
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "12D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Policy trade-offs under the primary economic scenario'"
+                                }
+                            }
+                        },
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "18D"
+                                }
+                            }
+                        },
+                        "fontFamily": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                                }
+                            }
+                        },
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "fontColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#172B4D'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "background": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "color": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#FFFFFF'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "transparency": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "0D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "subTitle": [
+                {
+                    "properties": {
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'The lowest-cost policy exceeds the risk ceiling. Both constrained optima select the same threshold.'"
+                                }
+                            }
+                        },
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "11D"
+                                }
+                            }
+                        },
+                        "fontColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#64748B'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "border": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "color": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#D7E1E8'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "radius": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "6D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

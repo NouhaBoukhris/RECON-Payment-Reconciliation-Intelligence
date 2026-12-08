@@ -1,0 +1,325 @@
+table tbl_economic_robustness
+	lineageTag: 85963509-b513-4f32-bd66-a9fe362c1975
+
+	column economic_scenario_id
+		dataType: string
+		lineageTag: 4b80e0a3-7220-49fa-9b44-ba0a438be9ca
+		summarizeBy: none
+		sourceColumn: economic_scenario_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_id
+		dataType: string
+		lineageTag: 0a516e1f-fd3b-4345-a441-78acb0f748a5
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column optimal_sigma
+		dataType: double
+		lineageTag: 7846c0fd-e680-4828-a262-804a8fb307c1
+		summarizeBy: sum
+		sourceColumn: optimal_sigma
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_annual_cost
+		dataType: double
+		lineageTag: a1b87eaf-e473-4a31-9e98-fa42684b66bb
+		summarizeBy: sum
+		sourceColumn: expected_annual_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column weighted_detection_rate
+		dataType: double
+		lineageTag: 01ace44f-52db-424c-ab5b-b010403d4f6c
+		summarizeBy: sum
+		sourceColumn: weighted_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column minimum_detection_rate
+		dataType: double
+		lineageTag: d6b144b1-c5da-4d27-be63-c2fc26d8ac47
+		summarizeBy: sum
+		sourceColumn: minimum_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_false_positive_rate
+		dataType: double
+		lineageTag: 0a9d9aaa-5b60-4edf-9424-1887abc57a22
+		summarizeBy: sum
+		sourceColumn: average_false_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column maximum_false_positive_rate
+		dataType: double
+		lineageTag: 60e1ff72-eea6-4efd-8322-bcd8e78344a5
+		summarizeBy: sum
+		sourceColumn: maximum_false_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_annual_alerts
+		dataType: double
+		lineageTag: cdaab69d-3ce3-4f84-83dd-b3047491e387
+		summarizeBy: sum
+		sourceColumn: expected_annual_alerts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_annual_false_alerts
+		dataType: double
+		lineageTag: c7ba848a-4c3e-4747-9188-3619881f9fd4
+		summarizeBy: sum
+		sourceColumn: expected_annual_false_alerts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_annual_missed_events
+		dataType: double
+		lineageTag: c6df2174-ebe2-47a0-a64a-59a084857563
+		summarizeBy: sum
+		sourceColumn: expected_annual_missed_events
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column feasible_configurations
+		dataType: int64
+		formatString: 0
+		lineageTag: fd555dc7-6c3e-4a21-acd2-7f7ec5ea8a97
+		summarizeBy: sum
+		sourceColumn: feasible_configurations
+
+		annotation SummarizationSetBy = Automatic
+
+	column optimization_status
+		dataType: string
+		lineageTag: 21375da6-0a94-4a88-9834-6fcd57b0765f
+		summarizeBy: none
+		sourceColumn: optimization_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column policy_type
+		dataType: string
+		lineageTag: ba4a9706-4b40-482a-a1a0-91019cb77fdd
+		summarizeBy: none
+		sourceColumn: policy_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column investigation_cost
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d829bcc-175d-4313-a84c-27cb23d84054
+		summarizeBy: sum
+		sourceColumn: investigation_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column moderate_missed_cost
+		dataType: int64
+		formatString: 0
+		lineageTag: d3562c94-f8ce-4617-ab31-f0c53066c03e
+		summarizeBy: sum
+		sourceColumn: moderate_missed_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column deterioration_prevalence
+		dataType: double
+		lineageTag: 3fa7d5a0-d0ce-4f29-a284-6b0f8ef3882e
+		summarizeBy: sum
+		sourceColumn: deterioration_prevalence
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column severe_missed_cost
+		dataType: int64
+		formatString: 0
+		lineageTag: 6360de9d-b9ab-4529-9dcd-c83f814ef053
+		summarizeBy: sum
+		sourceColumn: severe_missed_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column severe_share
+		dataType: double
+		lineageTag: 960c3fc6-f902-4847-9b24-04148fd9fb17
+		summarizeBy: sum
+		sourceColumn: severe_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column moderate_share
+		dataType: double
+		lineageTag: b608a383-a772-4474-a309-1f25bdcc97ac
+		summarizeBy: sum
+		sourceColumn: moderate_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column stable_probability
+		dataType: double
+		lineageTag: c6e25896-4626-49c4-9cf5-e830b041de13
+		summarizeBy: sum
+		sourceColumn: stable_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column moderate_probability
+		dataType: double
+		lineageTag: 1b37d99b-4cc5-499b-a0e7-571bffe5a180
+		summarizeBy: sum
+		sourceColumn: moderate_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column severe_probability
+		dataType: double
+		lineageTag: a73cd354-a454-4975-b698-13b1513a6997
+		summarizeBy: sum
+		sourceColumn: severe_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column moderate_cost_ratio
+		dataType: int64
+		formatString: 0
+		lineageTag: f27cc4a3-9829-41ad-8f49-8140a2525e2c
+		summarizeBy: sum
+		sourceColumn: moderate_cost_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	column severe_cost_ratio
+		dataType: int64
+		formatString: 0
+		lineageTag: 47df6a9c-8072-4e05-b111-f34f4443a338
+		summarizeBy: sum
+		sourceColumn: severe_cost_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_primary_scenario
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d00be01a-d356-424e-8c7f-3b72a7083a07
+		summarizeBy: none
+		sourceColumn: is_primary_scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_annual_cost
+		dataType: double
+		lineageTag: 8935f5cb-2456-4e9e-a70b-208a1bfb5bd1
+		summarizeBy: sum
+		sourceColumn: standard_annual_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column annual_savings
+		dataType: double
+		lineageTag: 6cea73ca-24b2-4d80-8e82-6bb5816d6eb8
+		summarizeBy: sum
+		sourceColumn: annual_savings
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column savings_percentage
+		dataType: double
+		lineageTag: 55edf8e4-5231-4da9-9e2f-4eaa11296f17
+		summarizeBy: sum
+		sourceColumn: savings_percentage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column shared_policy_optimal
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7c174574-ed8e-426e-a277-78362b2a15f9
+		summarizeBy: none
+		sourceColumn: shared_policy_optimal
+
+		annotation SummarizationSetBy = Automatic
+
+	column prevalence_label
+		dataType: double
+		lineageTag: b3a0b591-b078-458e-a5d8-2d86044b5346
+		summarizeBy: sum
+		sourceColumn: prevalence_label
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column investigation_label
+		dataType: string
+		lineageTag: 7b5ebda1-f7e5-44b0-94d1-6520a44a395e
+		summarizeBy: none
+		sourceColumn: investigation_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column missed_cost_label
+		dataType: string
+		lineageTag: 0bf0a80f-d4d3-4144-91cf-19da68d8cba5
+		summarizeBy: none
+		sourceColumn: missed_cost_label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_economic_robustness = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_economic_robustness", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"economic_scenario_id", type text}, {"reference_id", type text}, {"optimal_sigma", type number}, {"expected_annual_cost", type number}, {"weighted_detection_rate", type number}, {"minimum_detection_rate", type number}, {"average_false_positive_rate", type number}, {"maximum_false_positive_rate", type number}, {"expected_annual_alerts", type number}, {"expected_annual_false_alerts", type number}, {"expected_annual_missed_events", type number}, {"feasible_configurations", Int64.Type}, {"optimization_status", type text}, {"policy_type", type text}, {"investigation_cost", Int64.Type}, {"moderate_missed_cost", Int64.Type}, {"deterioration_prevalence", type number}, {"severe_missed_cost", Int64.Type}, {"severe_share", type number}, {"moderate_share", type number}, {"stable_probability", type number}, {"moderate_probability", type number}, {"severe_probability", type number}, {"moderate_cost_ratio", Int64.Type}, {"severe_cost_ratio", Int64.Type}, {"is_primary_scenario", type logical}, {"standard_annual_cost", type number}, {"annual_savings", type number}, {"savings_percentage", type number}, {"shared_policy_optimal", type logical}, {"prevalence_label", Percentage.Type}, {"investigation_label", type text}, {"missed_cost_label", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

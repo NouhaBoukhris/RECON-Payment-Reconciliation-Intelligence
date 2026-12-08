@@ -1,0 +1,40 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+    "name": "d0b65184695e4f0e3923",
+    "position": {
+        "x": 781,
+        "y": 223,
+        "z": 20000,
+        "height": 38,
+        "width": 352,
+        "tabOrder": 7000
+    },
+    "visual": {
+        "visualType": "textbox",
+        "objects": {
+            "general": [
+                {
+                    "properties": {
+                        "paragraphs": [
+                            {
+                                "textRuns": [
+                                    {
+                                        "value": "Share of eligible payments",
+                                        "textStyle": {
+                                            "fontFamily": "Segoe UI",
+                                            "fontSize": "11pt",
+                                            "color": "#64748B",
+                                            "fontWeight": "normal"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true,
+        "visualContainerObjects": {}
+    }
+}

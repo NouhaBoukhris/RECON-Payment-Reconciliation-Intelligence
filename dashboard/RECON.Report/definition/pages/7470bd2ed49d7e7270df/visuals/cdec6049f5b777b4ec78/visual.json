@@ -1,0 +1,319 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+    "name": "cdec6049f5b777b4ec78",
+    "position": {
+        "x": 30,
+        "y": 621,
+        "width": 1540,
+        "height": 253,
+        "z": 5120,
+        "tabOrder": 5144
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "drillFilterOtherVisuals": true,
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_scenario_uncertainty"
+                                        }
+                                    },
+                                    "Property": "reference_id"
+                                }
+                            },
+                            "queryRef": "tbl_scenario_uncertainty.reference_id",
+                            "nativeQueryRef": "Baseline",
+                            "displayName": "Baseline"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_scenario_uncertainty"
+                                        }
+                                    },
+                                    "Property": "volume_condition"
+                                }
+                            },
+                            "queryRef": "tbl_scenario_uncertainty.volume_condition",
+                            "nativeQueryRef": "Volume",
+                            "displayName": "Volume"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_scenario_uncertainty"
+                                        }
+                                    },
+                                    "Property": "process_condition"
+                                }
+                            },
+                            "queryRef": "tbl_scenario_uncertainty.process_condition",
+                            "nativeQueryRef": "Condition",
+                            "displayName": "Condition"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_scenario_uncertainty"
+                                        }
+                                    },
+                                    "Property": "metric"
+                                }
+                            },
+                            "queryRef": "tbl_scenario_uncertainty.metric",
+                            "nativeQueryRef": "Metric",
+                            "displayName": "Metric"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_scenario_uncertainty"
+                                        }
+                                    },
+                                    "Property": "estimate"
+                                }
+                            },
+                            "queryRef": "tbl_scenario_uncertainty.estimate",
+                            "nativeQueryRef": "Estimate",
+                            "displayName": "Estimate",
+                            "format": "0.00%"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_scenario_uncertainty"
+                                        }
+                                    },
+                                    "Property": "ci_lower"
+                                }
+                            },
+                            "queryRef": "tbl_scenario_uncertainty.ci_lower",
+                            "nativeQueryRef": "Lower 95%",
+                            "displayName": "Lower 95%",
+                            "format": "0.00%"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_scenario_uncertainty"
+                                        }
+                                    },
+                                    "Property": "ci_upper"
+                                }
+                            },
+                            "queryRef": "tbl_scenario_uncertainty.ci_upper",
+                            "nativeQueryRef": "Upper 95%",
+                            "displayName": "Upper 95%",
+                            "format": "0.00%"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_scenario_uncertainty"
+                                        }
+                                    },
+                                    "Property": "selected_method"
+                                }
+                            },
+                            "queryRef": "tbl_scenario_uncertainty.selected_method",
+                            "nativeQueryRef": "Interval method",
+                            "displayName": "Interval method"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "columnHeaders": [
+                {
+                    "properties": {
+                        "fontColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#17324D'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "backColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#E7EEF4'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "12D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "values": [
+                {
+                    "properties": {
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "12D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Scenario estimates and 95% uncertainty intervals'"
+                                }
+                            }
+                        },
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "18D"
+                                }
+                            }
+                        },
+                        "fontFamily": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                                }
+                            }
+                        },
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "fontColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#172B4D'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "background": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "color": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#FFFFFF'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "transparency": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "0D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "subTitle": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "border": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "color": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#D7E1E8'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "radius": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "6D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

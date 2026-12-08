@@ -1,0 +1,70 @@
+table tbl_volume_requirement_comparison
+	lineageTag: aa7f6eb8-3657-4094-8664-5d714b6b1a88
+
+	column process_condition
+		dataType: string
+		lineageTag: 35396643-f767-4511-b221-4a27d65e1848
+		summarizeBy: none
+		sourceColumn: process_condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_detection_rate
+		dataType: double
+		lineageTag: 32eb9320-5552-4782-af36-3f688fd55f11
+		summarizeBy: sum
+		sourceColumn: target_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Estimated
+		dataType: int64
+		formatString: 0
+		lineageTag: 9f09cd4c-30ad-4c29-8955-4daedcbf694c
+		summarizeBy: sum
+		sourceColumn: Estimated
+
+		annotation SummarizationSetBy = Automatic
+
+	column Known
+		dataType: int64
+		formatString: 0
+		lineageTag: 32ab775b-7624-452a-a16e-e3a05db1e836
+		summarizeBy: sum
+		sourceColumn: Known
+
+		annotation SummarizationSetBy = Automatic
+
+	column additional_estimated_volume
+		dataType: int64
+		formatString: 0
+		lineageTag: fbb58659-5d83-49b2-8aa4-82537e8b9416
+		summarizeBy: sum
+		sourceColumn: additional_estimated_volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column relative_volume_increase
+		dataType: double
+		lineageTag: 7c168ac1-36a5-4f66-becd-ccbdc8e6b429
+		summarizeBy: sum
+		sourceColumn: relative_volume_increase
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition tbl_volume_requirement_comparison = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_volume_requirement_comparison", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"process_condition", type text}, {"target_detection_rate", type number}, {"Estimated", Int64.Type}, {"Known", Int64.Type}, {"additional_estimated_volume", Int64.Type}, {"relative_volume_increase", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

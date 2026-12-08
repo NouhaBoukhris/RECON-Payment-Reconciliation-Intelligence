@@ -1,0 +1,68 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+    "name": "f828832498c01ff5aeb2",
+    "displayName": "05 | Policy & Economics",
+    "displayOption": "FitToPage",
+    "height": 900,
+    "width": 1600,
+    "objects": {
+        "background": [
+            {
+                "properties": {
+                    "color": {
+                        "solid": {
+                            "color": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "'#F4F6F9'"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "transparency": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "0D"
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "outspace": [
+            {
+                "properties": {
+                    "color": {
+                        "solid": {
+                            "color": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "'#F4F6F9'"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "visualInteractions": [
+        {
+            "source": "b6da637a01bb578797ca",
+            "target": "f1746277121529ce0b2f",
+            "type": "DataFilter"
+        },
+        {
+            "source": "b6da637a01bb578797ca",
+            "target": "dee438b8d9bc9097750d",
+            "type": "DataFilter"
+        },
+        {
+            "source": "b6da637a01bb578797ca",
+            "target": "0b2c6c54a1d921c4a9b0",
+            "type": "DataFilter"
+        }
+    ]
+}

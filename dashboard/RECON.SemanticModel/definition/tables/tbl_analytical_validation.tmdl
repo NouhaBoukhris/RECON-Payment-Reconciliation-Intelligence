@@ -1,0 +1,56 @@
+table tbl_analytical_validation
+	lineageTag: a3e38f6f-55b1-407a-9d19-254fe93db2ec
+
+	measure 'QA Analytical Validation Entries' = ```
+			
+			        COUNTROWS('tbl_analytical_validation')
+			```
+		formatString: 0
+		lineageTag: 37c6fc72-7e1f-43b9-a385-ebab7ec41782
+
+	column check_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f590cbf-35c6-440d-af61-84f537ee275e
+		summarizeBy: sum
+		sourceColumn: check_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column check_name
+		dataType: string
+		lineageTag: acf8d028-2890-4438-8672-0d5a3b23165d
+		summarizeBy: none
+		sourceColumn: check_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column passed
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6c9f7948-c89e-44b1-8332-742334bd4edf
+		summarizeBy: none
+		sourceColumn: passed
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 435a7d00-ebbf-4fb5-8060-2b154665679a
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_analytical_validation = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_analytical_validation", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"check_id", Int64.Type}, {"check_name", type text}, {"passed", type logical}, {"status", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

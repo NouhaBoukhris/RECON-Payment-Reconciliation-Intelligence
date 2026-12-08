@@ -1,0 +1,8 @@
+dimension_table,dimension_key,fact_table,fact_key,dimension_rows,fact_rows,unique_primary_key,primary_key_complete,foreign_key_complete,matching_key_types,orphan_keys,passed,status
+scenario_design,scenario_id,performance_by_scenario,scenario_id,6,12,TRUE,TRUE,TRUE,TRUE,0,TRUE,PASS
+scenario_design,scenario_id,scenario_uncertainty,scenario_id,6,12,TRUE,TRUE,TRUE,TRUE,0,TRUE,PASS
+scenario_design,scenario_id,paired_scenario_uncertainty,scenario_id,6,6,TRUE,TRUE,TRUE,TRUE,0,TRUE,PASS
+reference_design,reference_id,performance_by_scenario,reference_id,2,12,TRUE,TRUE,TRUE,TRUE,0,TRUE,PASS
+reference_design,reference_id,performance_by_volume,reference_id,2,4,TRUE,TRUE,TRUE,TRUE,0,TRUE,PASS
+reference_design,reference_id,performance_overall,reference_id,2,2,TRUE,TRUE,TRUE,TRUE,0,TRUE,PASS
+reference_design,reference_id,scenario_uncertainty,reference_id,2,12,TRUE,TRUE,TRUE,TRUE,0,TRUE,PASS

@@ -1,0 +1,78 @@
+table tbl_experiment_summary
+	lineageTag: 293cafc9-afca-4ee6-b817-29e77ea0b3ba
+
+	column total_scenarios
+		dataType: int64
+		formatString: 0
+		lineageTag: d964c243-fb64-4b31-b1e5-84d0d1d8d49b
+		summarizeBy: sum
+		sourceColumn: total_scenarios
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume_levels
+		dataType: int64
+		formatString: 0
+		lineageTag: f13fee21-9d9a-4da2-94d1-f8819dd7c5bd
+		summarizeBy: sum
+		sourceColumn: volume_levels
+
+		annotation SummarizationSetBy = Automatic
+
+	column probability_levels
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b7bd578-9f58-4481-b2cd-2d36db220d36
+		summarizeBy: sum
+		sourceColumn: probability_levels
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_simulated_days
+		dataType: int64
+		formatString: 0
+		lineageTag: eb5f6696-671a-440b-83bc-775f319e5473
+		summarizeBy: sum
+		sourceColumn: total_simulated_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column stable_observations
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a2ff450-ed9b-412a-9a3e-6de3c2406f53
+		summarizeBy: sum
+		sourceColumn: stable_observations
+
+		annotation SummarizationSetBy = Automatic
+
+	column deteriorated_observations
+		dataType: int64
+		formatString: 0
+		lineageTag: 07db49c1-96ad-4655-af0b-8d3df12fdc9d
+		summarizeBy: sum
+		sourceColumn: deteriorated_observations
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_simulated_payments
+		dataType: int64
+		formatString: 0
+		lineageTag: ea6a9c2f-ecba-41d1-9b19-f9995f5e6a74
+		summarizeBy: sum
+		sourceColumn: total_simulated_payments
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_experiment_summary = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_experiment_summary", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"total_scenarios", Int64.Type}, {"volume_levels", Int64.Type}, {"probability_levels", Int64.Type}, {"total_simulated_days", Int64.Type}, {"stable_observations", Int64.Type}, {"deteriorated_observations", Int64.Type}, {"total_simulated_payments", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

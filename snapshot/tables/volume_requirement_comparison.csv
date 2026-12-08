@@ -1,0 +1,7 @@
+process_condition,target_detection_rate,Estimated,Known,additional_estimated_volume,relative_volume_increase
+Moderate deterioration,0.8,1849,1262,587,0.46513470681458
+Moderate deterioration,0.9,2360,1591,769,0.4833438089252043
+Moderate deterioration,0.95,2805,1897,908,0.4786505007907222
+Severe deterioration,0.8,429,351,78,0.2222222222222222
+Severe deterioration,0.9,560,448,112,0.25
+Severe deterioration,0.95,674,544,130,0.23897058823529413

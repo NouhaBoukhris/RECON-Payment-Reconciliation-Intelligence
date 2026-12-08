@@ -1,0 +1,933 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+
+\usepackage[margin=23mm,headheight=16pt]{geometry}
+\usepackage{tikz,eso-pic,fancyhdr,titlesec,caption}
+\definecolor{navy}{HTML}{172B4D}
+\definecolor{teal}{HTML}{0D9488}
+\definecolor{muted}{HTML}{CBD5E1}
+\definecolor{amber}{HTML}{D97706}
+\definecolor{signal}{HTML}{EF4444}
+\titleformat{\section}{\sffamily\Large\bfseries\color{navy}}{}{0pt}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{teal}}{}{0pt}{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{navy} RECON}
+\fancyhead[R]{\sffamily\small\color{navy} Business \& Technical Report}
+\fancyfoot[L]{\sffamily\small Independent portfolio project}
+\fancyfoot[R]{\sffamily\small\thepage}
+\captionsetup{font=small,labelfont=bf}
+\hypersetup{pdftitle={RECON -- Payment Reconciliation Intelligence},pdfauthor={Nouha Boukhris},colorlinks=true,linkcolor=navy,urlcolor=teal}
+\newcommand{\dashboard}[2]{\begin{center}\includegraphics[width=\linewidth]{figures/#1}\par\smallskip{\small\sffamily\color{navy}#2}\end{center}}
+
+\begin{document}
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay,x=1cm,y=1cm]
+\begin{scope}[shift={(current page.south west)}]
+\fill[navy] (0,0) rectangle (21,29.7);
+\fill[teal] (0,0) rectangle (21,.55);
+\fill[teal] (1.8,27.5) rectangle (4.1,27.65);
+\node[anchor=west,text=muted,font=\sffamily\small] at (1.8,26.8) {INDEPENDENT ANALYTICS PORTFOLIO};
+\node[anchor=west,text=white,font=\sffamily\bfseries\fontsize{72}{76}\selectfont] at (1.55,22.8) {RECON};
+\node[anchor=west,text=white,font=\sffamily\fontsize{23}{27}\selectfont] at (1.8,20.8) {Payment Reconciliation Intelligence};
+\draw[muted!45!navy] (1.8,19.9)--(19.2,19.9);
+\node[anchor=north west,text=muted,font=\sffamily\large,align=left] at (1.8,19.1) {Statistical monitoring, risk analytics\\and economic decision support};
+\begin{scope}[shift={(1.8,10.1)}]
+\foreach \y in {0,1,2,3,4,5}{\draw[muted!18!navy] (0,\y)--(17.4,\y);}
+\draw[amber,dashed,thick] (0,4.1)--(17.4,4.1);
+\draw[teal,dashed,thick] (0,2.5)--(17.4,2.5);
+\draw[amber,dashed,thick] (0,.9)--(17.4,.9);
+\draw[cyan!65!white,line width=1.5pt] plot coordinates {(0,2.8)(.8,2.3)(1.6,3.1)(2.4,2.1)(3.2,2.6)(4,1.8)(4.8,2.5)(5.6,3.0)(6.4,2.1)(7.2,2.7)(8,2.4)(8.8,1.9)(9.6,2.9)(10.4,2.1)(11.2,2.6)(12,2.2)(12.8,2.5)(13.6,4.9)(14.4,2.8)(15.2,2.2)(16,3.0)(17.4,2.5)};
+\fill[signal] (13.6,4.9) circle (.12);
+\node[anchor=south,text=muted,font=\sffamily\scriptsize] at (8.7,-.7) {Illustrative control chart --- not measured data};
+\end{scope}
+\node[anchor=west,text=muted,font=\sffamily\small] at (1.8,7.3) {BUSINESS \& TECHNICAL REPORT};
+\node[anchor=west,text=white,font=\sffamily\bfseries\LARGE] at (1.8,5.7) {Nouha Boukhris};
+\node[anchor=west,text=muted,font=\sffamily\large] at (1.8,4.7) {December 2026 \quad | \quad Version 1.0};
+\node[anchor=north west,text=muted,font=\sffamily\small,text width=15cm] at (1.8,3.5) {A simulation-based proof of concept for financial operations, payment service providers and risk teams.};
+\end{scope}
+\end{tikzpicture}\null
+\end{titlepage}
+\tableofcontents\clearpage
+\section{Executive summary}\label{executive-summary}
+\dashboard{executive_overview.png}{Final Power BI report, page 1. Source: RECON final PDF [1].}
+
+RECON is an independent analytics solution designed to help financial
+operations teams distinguish normal variation in payment reconciliation
+from exceptional process deterioration and excessive investigation
+workload. It combines statistical process control, simulation,
+risk-constrained threshold selection, economic modeling and interactive
+business intelligence. It is a synthetic case study, not a deployed
+payment system or evidence of realized financial savings.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Decision indicator}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Result}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Case-study scale & 50 days; 26,500 eligible payments \\
+Simulation scale & 300,000 unique observations; 600,000 evaluations \\
+Recommended policy & 2.90 \(\sigma\); 0.499\% maximum modeled false-positive
+rate \\
+Statistical detection & 82.72\% under equal scenario weights \\
+Economic outcome & \$233.92 modeled annual savings (3.59\%) \\
+Validation & 36/36 analytical; 666/666 quality checks reported \\
+\end{longtable}
+
+The principal recommendation is to evaluate the 2.90 \(\sigma\) policy in a
+controlled pilot, not to deploy it unconditionally. Its modeled
+false-positive rate is only 0.001 percentage points below the 0.50\%
+ceiling when rounded. Operational changes or baseline uncertainty could
+eliminate this margin. The cheaper unconstrained policy is not
+recommended because it violates the risk limit. {[}1--3{]}
+
+\subsection{Reading guide}\label{reading-guide}
+
+Sections 1--3 explain the business problem and design; sections 4--8
+develop the statistical and economic evidence; sections 9--11 document
+implementation and assurance; sections 12--14 discuss applications,
+limitations and deployment. The final section lists source material and
+reproducibility instructions.
+
+\section{1 \textbar{} Business context}\label{business-context}
+
+Payment reconciliation compares expected payments or settlement records
+against corresponding financial records to identify discrepancies.
+Unmatched items may arise from timing differences, missing references,
+data-quality defects, duplicate records or genuine processing failures.
+An unmatched item is not automatically fraud or a financial loss. A
+reconciliation team must establish the cause and resolve or escalate it.
+
+A daily count alone is insufficient for monitoring because the number of
+eligible payments varies. A day with 60 unmatched payments out of 2,000
+can be statistically ordinary while creating a large workload; a day
+with 36 unmatched payments out of 500 can be statistically exceptional
+while remaining within investigation capacity. RECON explicitly
+separates these two dimensions.
+
+\subsection{Business questions}\label{business-questions}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Question}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Decision support}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Is the process deteriorating? & Volume-adjusted control limits and
+standardized deviations \\
+Can the team handle the workload? & Capacity utilization and excess
+workload \\
+How reliable is the alert policy? & Simulation and uncertainty
+estimates \\
+Which threshold is preferable? & Constrained statistical and economic
+comparison \\
+How should managers act? & Decision routes and interactive reporting \\
+\end{longtable}
+
+\subsection{Scope}\label{scope}
+
+The solution monitors aggregate daily outcomes. It does not perform
+transaction matching, move money, resolve disputes, identify individual
+fraudsters or replace accounting controls. The proposed use is a
+monitoring layer downstream of an existing reconciliation engine. The
+portfolio demonstrates a reproducible analytical workflow and a
+published BI report.
+
+\section{2 \textbar{} Solution
+architecture}\label{solution-architecture}
+
+The analytical pipeline uses R for preparation, statistical
+calculations, simulation, optimization and reporting exports. Power BI
+consumes curated tables and exposes reusable DAX measures. The report is
+a presentation and decision-support layer rather than the source of the
+underlying statistical methodology.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Layer}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Inputs and outputs}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+01 Data & Daily eligible, matched and unmatched counts; scenario
+assumptions \\
+02 Statistical intelligence & Baseline estimate, daily rates, limits,
+z-scores \\
+03 Operational intelligence & Capacity utilization, action categories,
+exception register \\
+04 Simulation & Scenario outcomes, confusion matrices, confidence
+intervals \\
+05 Policy selection & Threshold performance, constraints, cost and
+robustness \\
+06 BI model & Reporting tables, relationships, DAX and visual
+definitions \\
+07 Decision support & Executive, operational, reliability and policy
+views \\
+\end{longtable}
+
+The original export script defines reporting datasets with explicit
+grains, including one row per scenario, one per scenario/reference
+combination, and one per economic scenario. Maintaining the grain
+prevents incorrect joins and aggregation. The validation stage checks
+that outputs reconcile across the pipeline before publication. {[}2,3{]}
+
+\subsection{Design principles}\label{design-principles}
+
+Separate observed case-study results from simulation outcomes. Preserve
+numerical values as numbers rather than formatted strings. Make the
+threshold and weighting context visible. Keep capacity decisions
+independent from statistical alerts. Use a documented risk constraint to
+compare policy alternatives.
+
+\section{3 \textbar{} Data design and
+preparation}\label{data-design-and-preparation}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Case-study attribute}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Value}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Baseline period & 30 days; 15,000 eligible; 496 unmatched \\
+Monitoring period & 20 days; 11,500 eligible; 385 unmatched \\
+Overall & 26,500 eligible; 881 unmatched; 25,619 matched \\
+Overall unmatched rate & 3.3245\% \\
+Baseline rate & 3.3067\% \\
+Daily investigation capacity & 40 unmatched items \\
+\end{longtable}
+
+The baseline is estimated from the first 30 observations, and the
+subsequent 20 observations are evaluated against that reference. The
+baseline estimate uses the ratio of total unmatched items to total
+eligible items, rather than an unweighted average of daily percentages.
+The export validation confirms the phase counts, unique day identifiers,
+payment reconciliation identities and daily rate calculation. {[}2,3{]}
+
+\subsection{Data contract for future
+deployment}\label{data-contract-for-future-deployment}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Field}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Definition / control}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+day\_id & Unique reporting period identifier \\
+transfers\_due & Positive eligible payment denominator \\
+matched\_count & Count successfully matched \\
+unmatched\_count & Count not matched at agreed cutoff \\
+phase & Baseline or monitoring \\
+capacity & Available investigation throughput \\
+\end{longtable}
+
+A production implementation should also record the cutoff time, source
+system, reconciliation rule version and data arrival status. A missing
+or zero denominator must be handled explicitly; it should not be treated
+as a zero unmatched rate. Late arrivals and duplicate source records
+should be quarantined or corrected before monitoring.
+
+\section{4 \textbar{} Statistical process
+control}\label{statistical-process-control}
+
+A proportion control chart is appropriate for a binary matched/unmatched
+outcome under a stable binomial model. The daily rate is p\textsubscript{i} = x\textsubscript{i}/n\textsubscript{i},
+where x\textsubscript{i} is unmatched count and n\textsubscript{i} is eligible count. The baseline p\textsubscript{0} =
+496/15,000 = 0.0330667. The standard error changes with daily volume.
+{[}4{]}
+
+\subsection{Monitoring equations}\label{monitoring-equations}
+
+\[\begin{aligned} SE_i &= \sqrt{p_0(1-p_0)/n_i}\\ UCL_i &= \min(1,p_0+k SE_i)\\ LCL_i &= \max(0,p_0-k SE_i)\\ z_i &= (p_i-p_0)/SE_i\end{aligned}\]
+
+The original case study uses k = 3. Larger denominators yield narrower
+limits, reflecting reduced sampling variability. The recommended 2.90 \(\sigma\)
+threshold is a separate policy result and should not be confused with
+the original chart. Control limits describe expected statistical
+variation, not a contractual service-level target.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Day}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Rate}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Lower limit}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Upper limit}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Z-score}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+36 & 3.00\% & 2.11\% & 4.51\% & \( - \)0.77 \\
+43 & 7.20\% & 0.91\% & 5.71\% & 4.87 \\
+\end{longtable}
+
+Day 43 is the only statistical signal in the monitoring period. Day 36
+remains within its statistical limits. The binomial assumptions are
+important: correlated failures, heterogeneous payment types or
+overdispersion can make these limits too narrow. A pilot should examine
+residual variation and recalibrate the model where needed. {[}1--4{]}
+
+\section{5 \textbar{} Operational decision
+framework}\label{operational-decision-framework}
+
+Capacity utilization is the unmatched workload divided by available
+investigation capacity. In the case study the daily capacity is 40
+items. A workload above 40 indicates capacity pressure; a statistical
+signal indicates deviation from the baseline. These indicators lead to
+four distinct routes.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Statistical signal}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Capacity exceeded}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Action}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+No & No & Routine monitoring \\
+No & Yes & Capacity review \\
+Yes & No & Statistical investigation \\
+Yes & Yes & Combined escalation \\
+\end{longtable}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Monitoring outcome}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Days}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Routine monitoring & 18 \\
+Capacity review & 1 \\
+Statistical investigation & 1 \\
+Combined escalation & 0 \\
+\end{longtable}
+
+Day 36 generated 60 unmatched items, 150\% utilization and 20 items
+above capacity. Its 3.00\% unmatched rate did not breach the control
+limits. The appropriate response is workload review rather than an
+automatic process-deterioration investigation. Day 43 generated 36
+unmatched items, 90\% utilization and a 7.20\% rate, above its 5.71\%
+upper limit. It requires statistical investigation even though capacity
+is sufficient. {[}1,2{]}
+
+\dashboard{operational_monitoring.png}{Final Power BI report, page 3. Source: RECON final PDF {[}1{]}.}
+
+\section{6 \textbar{} Monte Carlo
+experiment}\label{monte-carlo-experiment}
+
+The experiment evaluates monitoring performance under stable, moderately
+deteriorated and severely deteriorated processes, crossed with two
+payment volumes. The six scenarios contain 300,000 unique simulated
+observations in total, representing 375 million payment opportunities in
+the simulation design. Two reference methods evaluate those same
+observations, giving 600,000 monitoring evaluations rather than 600,000
+independent observations. {[}2,3{]}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Design cell}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Condition}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Daily volume}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+--- & Stable & 500 \\
+--- & Stable & 2,000 \\
+--- & Moderate deterioration & 500 \\
+--- & Moderate deterioration & 2,000 \\
+--- & Severe deterioration & 500 \\
+--- & Severe deterioration & 2,000 \\
+\end{longtable}
+
+The estimated reference represents monitoring when the baseline must be
+inferred; the known reference is a benchmark in which the underlying
+baseline is available. This comparison isolates the importance of
+calibration. The experiment is a simulation, not a sample of actual
+payment transactions. Exact random seeds and upstream simulation code
+are not available in the supplied materials; the report therefore does
+not claim to independently reproduce the draws.
+
+\subsection{Classification metrics}\label{classification-metrics}
+
+Detection = TP/(TP + FN); false-positive rate = FP/(FP + TN);
+specificity = 1 \( - \) false-positive rate. Precision = TP/(TP + FP).
+Accuracy = (TP + TN)/total. These measures answer different questions;
+accuracy alone can hide weak detection of rare deterioration.
+
+\section{7 \textbar{} Detection, uncertainty and
+sensitivity}\label{detection-uncertainty-and-sensitivity}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{3\(\sigma\) reference comparison}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Estimated}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Known}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Detection & 73.457\% & 81.648\% \\
+False-positive rate & 0.049\% & 0.282\% \\
+Detection gain & --- & +8.191 pp \\
+\end{longtable}
+
+The known reference identifies 16,382 additional true positives and 233
+additional false positives relative to the estimated reference. Across
+both reference evaluations, the reported confusion matrix contains
+310,210 TP, 89,790 FN, 331 FP and 199,669 TN. Pooled detection is
+77.5525\% and pooled false-positive rate is 0.1655\%. Because the
+reference evaluations are paired, uncertainty for their difference
+should account for dependence. The model includes paired uncertainty
+tables. {[}2{]}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Estimated reference}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Estimate}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{95\% interval}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+High volume, moderate & 83.53\% & 83.20--83.85\% \\
+High volume, severe & 100.00\% & 99.99--100.00\% \\
+High volume, stable (FPR) & 0.01\% & 0.00--0.02\% \\
+Standard volume, moderate & 23.00\% & 22.64--23.37\% \\
+Standard volume, severe & 87.30\% & 87.00--87.59\% \\
+Standard volume, stable (FPR) & 0.09\% & 0.07--0.12\% \\
+\end{longtable}
+
+The report uses Wilson score and Clopper--Pearson exact intervals.
+Wilson intervals avoid some weaknesses of the simple normal
+approximation; exact binomial intervals are useful at extreme counts.
+These intervals describe sampling uncertainty under the simulation
+model, not uncertainty about whether the model represents a real
+institution. {[}1,5{]}
+
+The strongest sensitivity is to volume and severity: moderate
+deterioration is much harder to detect at standard volume. The model
+also contains baseline calibration and target-reliability outputs, with
+48 validated target-reliability rows. Detailed calibration settings are
+not reproduced here because the upstream analysis is unavailable.
+{[}3{]}
+
+\section{8 \textbar{} Risk-constrained
+optimization}\label{risk-constrained-optimization}
+
+Threshold selection balances detection against false alerts. Reducing k
+typically increases detection and false-positive risk. The optimization
+compares candidate policies under a maximum modeled false-positive rate
+of 0.005. The reporting exports contain 183 threshold-performance rows
+and 12 optimal-configuration rows. {[}3{]}
+
+Conceptually, the statistical decision maximizes a detection objective
+over feasible candidates subject to max\textsubscript{s} FPR\textsubscript{s}(k) \(\leq\) 0.005. The reported
+statistical optimum is 2.90 \(\sigma\), with equal-scenario-weight detection of
+82.7211\%, minimum detection of 40.4416\% and maximum false-positive
+rate of 0.498568\%. The low minimum detection is a material limitation:
+an attractive average does not guarantee strong performance in every
+scenario. {[}2{]}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Detection metric}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Interpretation}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+82.72\% & 2.90 \(\sigma\); equal scenario weights \\
+77.55\% & 3.00 \(\sigma\); pooled trials across references \\
+75.50\% & 2.90 \(\sigma\); economic severity mix of 75:25 \\
+\end{longtable}
+
+These rates are not interchangeable. The first summarizes optimized
+statistical performance, the second describes the original simulation
+comparison, and the third weights deterioration severity for the
+economic decision. The false-positive ceiling is a modeled constraint,
+not a guarantee of future risk. A production policy needs a safety
+margin and periodic recalibration.
+
+\section{9 \textbar{} Economic decision
+support}\label{economic-decision-support}
+
+RECON compares expected annual investigation and missed-event costs. A
+conceptual cost model is C(k) = expected investigations \(\times\) cost per
+investigation + expected missed events \(\times\) cost per missed event. The
+exact annualization and cost parameters are not independently available
+in the supplied upstream source; the published outputs are preserved
+without inventing those inputs. {[}1--3{]}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Policy}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{\(\sigma\)}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Annual cost}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Detection¹}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Max FPR}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Conventional & 3.00 & \$6,507.37 & 74.10\% & 0.392\% \\
+Economic optimum & 2.90 & \$6,273.45 & 75.50\% & 0.499\% \\
+Statistical optimum & 2.90 & \$6,273.45 & 75.50\% & 0.499\% \\
+Unconstrained & 2.05 & \$5,089.22 & 86.88\% & 3.171\% \\
+\end{longtable}
+
+¹ Economic severity weighting (75:25). The first three policies meet the
+0.50\% ceiling; the unconstrained optimum exceeds it.
+
+The recommended policy reduces expected annual cost by \$233.92, or
+3.59\% relative to the conventional policy. The unconstrained
+alternative is cheaper but unacceptable under the specified risk
+appetite. The result is illustrative, not a forecast of realized
+savings.
+
+\subsection{Robustness}\label{robustness}
+
+The live model reports 36 economic robustness scenarios. The 2.90 \(\sigma\)
+robust policy is optimal in 32 of them (88.89\%), with mean annual
+regret of \$8.99 and maximum regret of \$225.80. Regret is the cost
+disadvantage relative to a scenario-specific optimum. The final export
+checks agreement between statistical, economic and minimax-regret
+thresholds. {[}2,3{]}
+
+\dashboard{policy_economics.png}{Final Power BI report, page 5. Source: RECON final PDF {[}1{]}.}
+
+\section{10 \textbar{} Business intelligence
+implementation}\label{business-intelligence-implementation}
+
+The published report binds to the RECON semantic model. The final
+inventory comprises 42 tables, 139 measures and nine relationships,
+including 38 original reporting tables, 532 original fields and seven
+analytical relationships. The additional tables include a disconnected
+economic display table and automatic date-related tables. The original
+134 measures were retained, with five presentation additions. {[}2{]}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Report page}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Purpose}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Executive Overview & Five headline KPIs and four analytical panels \\
+Executive Decision & Risk ceiling and economic recommendation \\
+Operational Monitoring & Phase slicer, control chart, scatter plot and
+exceptions \\
+Detection \& Reliability & Reference and volume filters, rates and
+intervals \\
+Policy \& Economics & Risk filter, cost comparison and policy
+trade-offs \\
+\end{longtable}
+
+The report was generated and refined using the Fabric API and PBIR
+definitions, retaining native editable visuals. The PBIR export records
+visual bindings, formatting, filters and interactions; TMDL preserves
+the model definition. The report is not a streaming
+transaction-processing system.
+
+\dashboard{executive_decision.png}{Final Power BI report, page 2. Source: RECON final PDF {[}1{]}.}
+
+\section{11 \textbar{} Dashboard
+walkthrough}\label{dashboard-walkthrough}
+
+\dashboard{detection_reliability.png}{Final Power BI report, page 4. Source: RECON final PDF {[}1{]}.}
+
+Detection \& Reliability allows the reader to distinguish stable-process
+false alerts from detection in deteriorated scenarios. The baseline
+reference and daily volume slicers expose the underlying trade-offs. The
+confidence-interval table supports detailed inspection; not every row is
+visible in a static PDF export.
+
+\subsection{Recommended demonstration
+sequence}\label{recommended-demonstration-sequence}
+
+Start on Executive Overview, explain the five headline indicators, then
+open Operational Monitoring and contrast Days 36 and 43. Move to
+Detection \& Reliability to compare estimated and known baselines and
+show volume sensitivity. Finish on Policy \& Economics by explaining why
+the unconstrained cost minimum is rejected. The Executive Decision page
+summarizes the recommendation for management.
+
+The five-page dashboard export accompanies this report in the portfolio repository.
+
+\section{12 \textbar{} Validation and
+reproducibility}\label{validation-and-reproducibility}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Acceptance evidence}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Reported outcome}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Cross-stage analytical checks & 36/36 passed \\
+Quality checks & 666/666 passed \\
+Schema-bearing PBIR files & 90 validated \\
+Structured field references & 186 resolved \\
+Visual containers / slicers & 81 / 4 \\
+Tooltip assignments / interactions & 39 / 71 \\
+Live DAX evaluation & 139 measures \\
+Analytical rows & 721 reconciled after normalization \\
+\end{longtable}
+
+The acceptance package includes validation CSVs, R run logs,
+technical-results.json and live-verification.json. The original
+validation scripts 17 and 18 were rerun using saved upstream outputs in
+an isolated project copy. This is not a full independent rerun of the
+simulation pipeline. The 36-row prevalence representation difference
+(percentage text versus decimal numeric) is documented in strict and
+normalized comparison files. {[}2,3{]}
+
+The PBIX reportedly passed ZIP CRC checks and contains an embedded
+DataModel entry of 458,639 bytes. Report JSON matched the published
+definition. The backup includes PBIR, TMDL, consolidated DAX and
+SHA256SUMS. A Windows Desktop opening test, refresh with intended
+credentials and complete live tooltip/selection testing remain
+outstanding.
+
+\subsection{Reproduction checklist}\label{reproduction-checklist}
+
+Preserve the original R project and reporting CSVs. Run the upstream
+scripts in their documented order, then scripts 17 and 18. Compare
+outputs against the archived validation results. Verify the backup with
+shasum -a 256 -c SHA256SUMS. Open a disposable PBIX copy on Windows and
+test refresh and interactions before operational use.
+
+\section{13 \textbar{} Potential business
+applications}\label{potential-business-applications}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Industry / team}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Potential use}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Required adaptation}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Banking operations & Monitor settlement exceptions & Payment rail and
+cutoff definitions \\
+Fintech / PSP & Detect reconciliation degradation & Merchant and
+processor segmentation \\
+E-commerce & Monitor merchant settlement mismatches & Refund and
+chargeback treatment \\
+Treasury / shared services & Prioritize exception workload & Local
+capacity and cost estimates \\
+Operational risk & Document alert policy and escalation & Governance and
+independent validation \\
+\end{longtable}
+
+A bank could monitor daily unmatched proportions by payment rail,
+investigate unusual shifts and distinguish capacity shortages from
+underlying system failures. A marketplace could compare settlement
+exceptions across processors while accounting for differences in daily
+transaction volume. A shared service center could use workload
+indicators to allocate analysts. These are proposed applications, not
+customer deployments.
+
+\subsection{Stakeholders and
+ownership}\label{stakeholders-and-ownership}
+
+Finance operations owns the reconciliation definition and resolution
+workflow. Risk and controls own the acceptable false-alert ceiling and
+escalation rules. Data engineering owns source completeness, timestamps
+and refresh reliability. Analytics owns model calibration and
+performance monitoring. Management approves policy changes and reviews
+economic assumptions. Internal audit may independently assess the
+control design.
+
+The system should complement existing transaction-level matching and
+exception queues. A daily alert should lead to a traceable
+investigation, not an automatic financial adjustment.
+
+\section{14 \textbar{} Production readiness and
+roadmap}\label{production-readiness-and-roadmap}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Risk / limitation}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\textbf{Mitigation before production}
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Synthetic case study & Backtest on historical, representative
+operational data \\
+Binomial assumptions & Check dependence, heterogeneity and
+overdispersion \\
+Baseline uncertainty & Validate calibration period and monitor drift \\
+Narrow risk headroom & Use conservative risk margin and
+uncertainty-aware policy \\
+Cost assumptions & Estimate local investigation and missed-event
+costs \\
+Aggregate monitoring & Link alerts to transaction-level investigation
+evidence \\
+Data freshness & Add ingestion checks, cutoff rules and refresh
+alerts \\
+Access and governance & Role-based access, audit trails and approval
+workflow \\
+\end{longtable}
+
+\subsection{Suggested implementation
+sequence}\label{suggested-implementation-sequence}
+
+1. Define eligible payments, matching cutoff, exception categories and
+data ownership. 2. Collect historical daily data and validate
+completeness. 3. Estimate a stable baseline and backtest candidate
+monitoring policies. 4. Calibrate capacity and economic assumptions with
+operations stakeholders. 5. Run a shadow-mode pilot, recording alerts
+and outcomes without automating financial actions. 6. Obtain risk
+approval and establish periodic review, rollback and incident
+procedures.
+
+\subsection{Conclusion}\label{conclusion}
+
+RECON demonstrates how statistical monitoring, simulation, economic
+optimization and BI can be combined into an interpretable
+decision-support framework. The synthetic evidence favors a 2.90 \(\sigma\)
+risk-constrained policy and illustrates why workload pressure and
+process deterioration require different responses. The appropriate next
+step is controlled empirical validation, not an unconditional claim of
+production readiness. As an independent portfolio project, it
+demonstrates end-to-end analytical reasoning, implementation and quality
+assurance.
+
+\section{References and source notes}\label{references-and-source-notes}
+
+{[}1{]} Boukhris, N. (2026). RECON -- Payment Reconciliation
+Intelligence. Final five-page Power BI PDF export, 8 December 2026.
+Project artifact.
+
+{[}2{]} RECON technical acceptance package (8 December 2026).
+RECON-Technical-Backup-2026-12-08.zip;
+validation/live-verification.json; validation/technical-results.json;
+validation/final\_analytical\_validation.csv; PBIR and TMDL definitions.
+Project artifact.
+
+{[}3{]} RECON R project. 17\_final\_analytical\_exports.R. Final
+reporting export and cross-stage validation script. Project artifact.
+
+{[}4{]} NIST/SEMATECH. Engineering Statistics Handbook, §6.3.3.2,
+Proportions Control Charts.
+https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc332.htm
+
+{[}5{]} NIST. Proportion Confidence Interval. Dataplot reference.
+https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/propconf.htm
+
+Additional implementation references: Microsoft Learn, Power BI star
+schema guidance
+(https://learn.microsoft.com/en-us/power-bi/guidance/star-schema); Power
+BI project report format
+(https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-report).
+
+\subsection{Evidence boundary}\label{evidence-boundary}
+
+The report was authored from the supplied final dashboard, technical
+acceptance statement, backup metadata and final export script. The
+original upstream R scripts and raw simulation inputs were not supplied
+in this session. Technical acceptance results are reported from the
+archived evidence rather than newly executed. Industry applications and
+production requirements are proposed extensions. No real customer data,
+realized savings or production deployment is claimed.
+
+\end{document}

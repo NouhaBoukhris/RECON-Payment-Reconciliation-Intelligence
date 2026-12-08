@@ -1,0 +1,240 @@
+table tbl_executive_kpis
+	lineageTag: 6e40fe7b-acc2-4f2e-8d43-fa02c255477a
+
+	measure 'Executive Case Study Days' = ```
+			
+			        CALCULATE(
+			            SELECTEDVALUE('tbl_executive_kpis'[value]),
+			            'tbl_executive_kpis'[metric_id] = "case_days"
+			        )
+			```
+		lineageTag: 3902eec3-8b24-46f1-980a-47363685b440
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Executive Eligible Payments' = ```
+			
+			        CALCULATE(
+			            SELECTEDVALUE('tbl_executive_kpis'[value]),
+			            'tbl_executive_kpis'[metric_id] = "case_payments"
+			        )
+			```
+		lineageTag: 2b44a375-9e77-443c-88d6-9599eadfdce8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Executive Unmatched Payments' = ```
+			
+			        CALCULATE(
+			            SELECTEDVALUE('tbl_executive_kpis'[value]),
+			            'tbl_executive_kpis'[metric_id] = "case_unmatched"
+			        )
+			```
+		lineageTag: d0a0dbff-c559-4a66-8ba5-888c14eed8b2
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Executive Baseline Rate' = ```
+			
+			        CALCULATE(
+			            SELECTEDVALUE('tbl_executive_kpis'[value]),
+			            'tbl_executive_kpis'[metric_id] = "baseline_rate"
+			        )
+			```
+		lineageTag: e1827dce-9c4a-4f2e-8102-9a1861c121d1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Executive Simulated Observations' = ```
+			
+			        CALCULATE(
+			            SELECTEDVALUE('tbl_executive_kpis'[value]),
+			            'tbl_executive_kpis'[metric_id] = "simulated_days"
+			        )
+			```
+		lineageTag: 4ea846f5-0d75-412c-8bd4-c1041fe09f1e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Executive Monitoring Evaluations' = ```
+			
+			        CALCULATE(
+			            SELECTEDVALUE('tbl_executive_kpis'[value]),
+			            'tbl_executive_kpis'[metric_id] = "monitoring_evaluations"
+			        )
+			```
+		lineageTag: 7a13963c-4132-40ae-b89a-0413fa7988ef
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Executive Recommended Sigma' = ```
+			
+			        CALCULATE(
+			            SELECTEDVALUE('tbl_executive_kpis'[value]),
+			            'tbl_executive_kpis'[metric_id] = "recommended_sigma"
+			        )
+			```
+		lineageTag: cf27297e-12e2-4e86-8752-48c83cec39ee
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Executive Statistical Detection' = ```
+			
+			        CALCULATE(
+			            SELECTEDVALUE('tbl_executive_kpis'[value]),
+			            'tbl_executive_kpis'[metric_id] = "statistical_detection"
+			        )
+			```
+		lineageTag: a88d02de-cf40-4b93-aaa9-da3a51a68d3c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Executive Economic Detection' = ```
+			
+			        CALCULATE(
+			            SELECTEDVALUE('tbl_executive_kpis'[value]),
+			            'tbl_executive_kpis'[metric_id] = "economic_detection"
+			        )
+			```
+		lineageTag: d24ea8e6-9ce5-4c44-8bee-9eeee9482333
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Executive Minimum Detection' = ```
+			
+			        CALCULATE(
+			            SELECTEDVALUE('tbl_executive_kpis'[value]),
+			            'tbl_executive_kpis'[metric_id] = "minimum_detection"
+			        )
+			```
+		lineageTag: 6368e93e-dd7e-4ab3-b1b1-aad316840227
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Executive Maximum FPR' = ```
+			
+			        CALCULATE(
+			            SELECTEDVALUE('tbl_executive_kpis'[value]),
+			            'tbl_executive_kpis'[metric_id] = "maximum_fpr"
+			        )
+			```
+		lineageTag: 03db29b5-c0ee-4098-8b46-1f3d2cb0d08a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Executive Annual Cost' = ```
+			
+			        CALCULATE(
+			            SELECTEDVALUE('tbl_executive_kpis'[value]),
+			            'tbl_executive_kpis'[metric_id] = "annual_cost"
+			        )
+			```
+		lineageTag: e63d6320-b96d-4efa-8097-c366ab81e5f6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Executive Annual Savings' = ```
+			
+			        CALCULATE(
+			            SELECTEDVALUE('tbl_executive_kpis'[value]),
+			            'tbl_executive_kpis'[metric_id] = "annual_savings"
+			        )
+			```
+		lineageTag: f2bdcb30-a556-4433-b6ea-e673bf5b043a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Executive Relative Savings' = ```
+			
+			        CALCULATE(
+			            SELECTEDVALUE('tbl_executive_kpis'[value]),
+			            'tbl_executive_kpis'[metric_id] = "relative_savings"
+			        )
+			```
+		lineageTag: b9c99a1a-15b9-4ba2-b35d-b90334303aac
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Executive Optimal Scenarios' = ```
+			
+			        CALCULATE(
+			            SELECTEDVALUE('tbl_executive_kpis'[value]),
+			            'tbl_executive_kpis'[metric_id] = "optimal_scenarios"
+			        )
+			```
+		lineageTag: 6d770acd-ffc4-4e44-8277-2381397725cf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Executive Maximum Regret' = ```
+			
+			        CALCULATE(
+			            SELECTEDVALUE('tbl_executive_kpis'[value]),
+			            'tbl_executive_kpis'[metric_id] = "maximum_regret"
+			        )
+			```
+		lineageTag: a9e801f4-cad8-415b-9017-7756fb0d0913
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'QA Executive KPI Count' = ```
+			
+			        DISTINCTCOUNT('tbl_executive_kpis'[metric_id])
+			```
+		formatString: 0
+		lineageTag: b8a2504c-f618-4bcc-bee1-f09e812ce673
+
+	column metric_id
+		dataType: string
+		lineageTag: 5593b39c-bb99-41e8-8713-224e15fa1811
+		summarizeBy: none
+		sourceColumn: metric_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric
+		dataType: string
+		lineageTag: 89162e1a-701a-4cd8-ab76-25e433e9c4e3
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		lineageTag: b67bd5f8-fd11-4ca6-91c9-e8e99c25b4ed
+		summarizeBy: sum
+		sourceColumn: value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unit
+		dataType: string
+		lineageTag: 3f68ec2e-41f9-41f9-ae6b-558c20633f66
+		summarizeBy: none
+		sourceColumn: unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column evidence_type
+		dataType: string
+		lineageTag: 81ba9d10-2693-454d-a5f0-15eb781e44c7
+		summarizeBy: none
+		sourceColumn: evidence_type
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_executive_kpis = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_executive_kpis", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"metric_id", type text}, {"metric", type text}, {"value", type number}, {"unit", type text}, {"evidence_type", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

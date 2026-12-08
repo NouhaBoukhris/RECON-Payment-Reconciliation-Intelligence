@@ -1,0 +1,533 @@
+table_name,field_name,r_data_type,powerbi_data_type,description,description_status,missing_values,distinct_values,contains_missing
+executive_kpis,metric_id,character,Text,Unique identifier of an executive KPI.,Defined,0,16,FALSE
+executive_kpis,metric,character,Text,Name of the reported analytical metric.,Defined,0,16,FALSE
+executive_kpis,value,numeric,Decimal number,Numeric value of the corresponding metric.,Defined,0,16,FALSE
+executive_kpis,unit,character,Text,Measurement unit associated with the metric.,Defined,0,8,FALSE
+executive_kpis,evidence_type,character,Text,Analytical evidence or model supporting the result.,Defined,0,5,FALSE
+executive_findings,finding_id,character,Text,Source analytical field: finding id. Refer to the originating analytical script.,Source field - review,0,8,FALSE
+executive_findings,analytical_area,character,Text,Source analytical field: analytical area. Refer to the originating analytical script.,Source field - review,0,8,FALSE
+executive_findings,finding,character,Text,Source analytical field: finding. Refer to the originating analytical script.,Source field - review,0,8,FALSE
+executive_findings,evidence_type,character,Text,Analytical evidence or model supporting the result.,Defined,0,7,FALSE
+daily_monitoring,day_id,numeric,Decimal number,Sequential case-study observation identifier.,Defined,0,50,FALSE
+daily_monitoring,date,Date,Date,Calendar date of the observation.,Defined,0,50,FALSE
+daily_monitoring,phase,character,Text,Baseline calibration or monitoring period.,Defined,0,2,FALSE
+daily_monitoring,transfers_due,numeric,Decimal number,Number of eligible payments due for reconciliation.,Defined,0,2,FALSE
+daily_monitoring,true_probability,numeric,Decimal number,Underlying unmatched probability in the synthetic model.,Defined,2,1,TRUE
+daily_monitoring,unmatched_count,numeric,Decimal number,Number of payments requiring further reconciliation.,Defined,0,19,FALSE
+daily_monitoring,is_constructed,logical,True/False,Identifies a deliberately constructed case-study example.,Defined,0,2,FALSE
+daily_monitoring,matched_count,numeric,Decimal number,Number of successfully matched payments.,Defined,0,19,FALSE
+daily_monitoring,unmatched_rate,numeric,Decimal number,Unmatched payments divided by eligible payments.,Defined,0,18,FALSE
+daily_monitoring,reconciliation_rate,numeric,Decimal number,Matched payments divided by eligible payments.,Defined,0,18,FALSE
+daily_monitoring,standard_error,numeric,Decimal number,Source analytical field: standard error. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+daily_monitoring,lower_control_limit,numeric,Decimal number,Volume-adjusted lower statistical control limit.,Defined,0,2,FALSE
+daily_monitoring,upper_control_limit,numeric,Decimal number,Volume-adjusted upper statistical control limit.,Defined,0,2,FALSE
+daily_monitoring,z_score,numeric,Decimal number,Standardized deviation from the baseline unmatched rate.,Defined,0,19,FALSE
+daily_monitoring,capacity_utilization,numeric,Decimal number,Unmatched workload divided by assumed investigation capacity.,Defined,0,19,FALSE
+daily_monitoring,capacity_excess,numeric,Decimal number,Unmatched workload exceeding assumed daily capacity.,Defined,0,2,FALSE
+daily_monitoring,high_signal,logical,True/False,Indicates an observation above its upper control limit.,Defined,0,2,FALSE
+daily_monitoring,low_signal,logical,True/False,Indicates an observation below its lower control limit.,Defined,0,1,FALSE
+daily_monitoring,capacity_exceeded,logical,True/False,Indicates workload above assumed daily capacity.,Defined,0,2,FALSE
+daily_monitoring,action,character,Text,Operational response assigned by the decision rules.,Defined,0,3,FALSE
+action_days,day_id,numeric,Decimal number,Sequential case-study observation identifier.,Defined,0,2,FALSE
+action_days,date,Date,Date,Calendar date of the observation.,Defined,0,2,FALSE
+action_days,phase,character,Text,Baseline calibration or monitoring period.,Defined,0,1,FALSE
+action_days,transfers_due,numeric,Decimal number,Number of eligible payments due for reconciliation.,Defined,0,2,FALSE
+action_days,true_probability,logical,True/False,Underlying unmatched probability in the synthetic model.,Defined,2,0,TRUE
+action_days,unmatched_count,numeric,Decimal number,Number of payments requiring further reconciliation.,Defined,0,2,FALSE
+action_days,is_constructed,logical,True/False,Identifies a deliberately constructed case-study example.,Defined,0,1,FALSE
+action_days,matched_count,numeric,Decimal number,Number of successfully matched payments.,Defined,0,2,FALSE
+action_days,unmatched_rate,numeric,Decimal number,Unmatched payments divided by eligible payments.,Defined,0,2,FALSE
+action_days,reconciliation_rate,numeric,Decimal number,Matched payments divided by eligible payments.,Defined,0,2,FALSE
+action_days,standard_error,numeric,Decimal number,Source analytical field: standard error. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+action_days,lower_control_limit,numeric,Decimal number,Volume-adjusted lower statistical control limit.,Defined,0,2,FALSE
+action_days,upper_control_limit,numeric,Decimal number,Volume-adjusted upper statistical control limit.,Defined,0,2,FALSE
+action_days,z_score,numeric,Decimal number,Standardized deviation from the baseline unmatched rate.,Defined,0,2,FALSE
+action_days,capacity_utilization,numeric,Decimal number,Unmatched workload divided by assumed investigation capacity.,Defined,0,2,FALSE
+action_days,capacity_excess,numeric,Decimal number,Unmatched workload exceeding assumed daily capacity.,Defined,0,2,FALSE
+action_days,high_signal,logical,True/False,Indicates an observation above its upper control limit.,Defined,0,2,FALSE
+action_days,low_signal,logical,True/False,Indicates an observation below its lower control limit.,Defined,0,1,FALSE
+action_days,capacity_exceeded,logical,True/False,Indicates workload above assumed daily capacity.,Defined,0,2,FALSE
+action_days,action,character,Text,Operational response assigned by the decision rules.,Defined,0,2,FALSE
+overall_kpis,total_days,numeric,Decimal number,Source analytical field: total days. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+overall_kpis,total_transfers,numeric,Decimal number,Source analytical field: total transfers. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+overall_kpis,total_matched,numeric,Decimal number,Source analytical field: total matched. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+overall_kpis,total_unmatched,numeric,Decimal number,Source analytical field: total unmatched. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+overall_kpis,overall_unmatched_rate,numeric,Decimal number,Source analytical field: overall unmatched rate. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+overall_kpis,overall_reconciliation_rate,numeric,Decimal number,Source analytical field: overall reconciliation rate. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+overall_kpis,avg_daily_workload,numeric,Decimal number,Source analytical field: avg daily workload. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+phase_kpis,phase,character,Text,Baseline calibration or monitoring period.,Defined,0,2,FALSE
+phase_kpis,days,numeric,Decimal number,Source analytical field: days. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+phase_kpis,total_transfers,numeric,Decimal number,Source analytical field: total transfers. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+phase_kpis,total_matched,numeric,Decimal number,Source analytical field: total matched. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+phase_kpis,total_unmatched,numeric,Decimal number,Source analytical field: total unmatched. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+phase_kpis,unmatched_rate,numeric,Decimal number,Unmatched payments divided by eligible payments.,Defined,0,2,FALSE
+phase_kpis,reconciliation_rate,numeric,Decimal number,Matched payments divided by eligible payments.,Defined,0,2,FALSE
+phase_kpis,avg_daily_workload,numeric,Decimal number,Source analytical field: avg daily workload. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+management_kpis,monitoring_days,numeric,Decimal number,Source analytical field: monitoring days. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+management_kpis,statistical_investigation_days,numeric,Decimal number,Source analytical field: statistical investigation days. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+management_kpis,capacity_review_days,numeric,Decimal number,Source analytical field: capacity review days. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+management_kpis,combined_escalation_days,numeric,Decimal number,Source analytical field: combined escalation days. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+management_kpis,total_action_days,numeric,Decimal number,Source analytical field: total action days. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+management_kpis,routine_monitoring_days,numeric,Decimal number,Source analytical field: routine monitoring days. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+management_kpis,action_rate,numeric,Decimal number,Source analytical field: action rate. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+management_kpis,total_capacity_excess,numeric,Decimal number,Source analytical field: total capacity excess. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+management_kpis,maximum_capacity_utilization,numeric,Decimal number,Source analytical field: maximum capacity utilization. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+scenario_design,scenario_id,character,Text,Monte Carlo experimental scenario identifier.,Defined,0,6,FALSE
+scenario_design,volume_condition,character,Text,Experimental transaction-volume category.,Defined,0,2,FALSE
+scenario_design,process_condition,character,Text,"Stable, moderately deteriorated or severely deteriorated process.",Defined,0,3,FALSE
+scenario_design,true_probability,numeric,Decimal number,Underlying unmatched probability in the synthetic model.,Defined,0,3,FALSE
+scenario_design,transfers_due,numeric,Decimal number,Number of eligible payments due for reconciliation.,Defined,0,2,FALSE
+scenario_design,is_deteriorated,logical,True/False,Indicates whether the simulated process is deteriorated.,Defined,0,2,FALSE
+scenario_design,replications,numeric,Decimal number,Number of simulated observations in the scenario.,Defined,0,1,FALSE
+scenario_design,expected_unmatched,numeric,Decimal number,Source analytical field: expected unmatched. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+scenario_design,theoretical_count_sd,numeric,Decimal number,Source analytical field: theoretical count sd. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+scenario_design,theoretical_rate_sd,numeric,Decimal number,Source analytical field: theoretical rate sd. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+reference_design,reference_id,character,Text,Reference baseline or monitoring model identifier.,Defined,0,2,FALSE
+reference_design,reference_rate,numeric,Decimal number,Unmatched probability used to define control limits.,Defined,0,2,FALSE
+reference_design,description,character,Text,Source analytical field: description. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+experiment_summary,total_scenarios,numeric,Decimal number,Source analytical field: total scenarios. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+experiment_summary,volume_levels,numeric,Decimal number,Source analytical field: volume levels. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+experiment_summary,probability_levels,numeric,Decimal number,Source analytical field: probability levels. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+experiment_summary,total_simulated_days,numeric,Decimal number,Source analytical field: total simulated days. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+experiment_summary,stable_observations,numeric,Decimal number,Source analytical field: stable observations. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+experiment_summary,deteriorated_observations,numeric,Decimal number,Source analytical field: deteriorated observations. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+experiment_summary,total_simulated_payments,numeric,Decimal number,Source analytical field: total simulated payments. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+performance_by_scenario,reference_id,character,Text,Reference baseline or monitoring model identifier.,Defined,0,2,FALSE
+performance_by_scenario,reference_rate,numeric,Decimal number,Unmatched probability used to define control limits.,Defined,0,2,FALSE
+performance_by_scenario,scenario_id,character,Text,Monte Carlo experimental scenario identifier.,Defined,0,6,FALSE
+performance_by_scenario,volume_condition,character,Text,Experimental transaction-volume category.,Defined,0,2,FALSE
+performance_by_scenario,process_condition,character,Text,"Stable, moderately deteriorated or severely deteriorated process.",Defined,0,3,FALSE
+performance_by_scenario,transfers_due,numeric,Decimal number,Number of eligible payments due for reconciliation.,Defined,0,2,FALSE
+performance_by_scenario,true_probability,numeric,Decimal number,Underlying unmatched probability in the synthetic model.,Defined,0,3,FALSE
+performance_by_scenario,is_deteriorated,logical,True/False,Indicates whether the simulated process is deteriorated.,Defined,0,2,FALSE
+performance_by_scenario,observations,numeric,Decimal number,Number of observations represented by the analytical result.,Defined,0,1,FALSE
+performance_by_scenario,true_positives,numeric,Decimal number,Deteriorated observations producing high alerts.,Defined,0,8,FALSE
+performance_by_scenario,false_positives,numeric,Decimal number,Stable observations producing high alerts.,Defined,0,5,FALSE
+performance_by_scenario,false_negatives,numeric,Decimal number,Deteriorated observations without high alerts.,Defined,0,7,FALSE
+performance_by_scenario,true_negatives,numeric,Decimal number,Stable observations without high alerts.,Defined,0,5,FALSE
+performance_by_scenario,high_signals,numeric,Decimal number,Source analytical field: high signals. Refer to the originating analytical script.,Source field - review,0,11,FALSE
+performance_by_scenario,low_signals,numeric,Decimal number,Source analytical field: low signals. Refer to the originating analytical script.,Source field - review,0,5,FALSE
+performance_by_scenario,total_signals,numeric,Decimal number,Source analytical field: total signals. Refer to the originating analytical script.,Source field - review,0,11,FALSE
+performance_by_scenario,within_limits,numeric,Decimal number,Source analytical field: within limits. Refer to the originating analytical script.,Source field - review,0,11,FALSE
+performance_by_scenario,actual_positives,numeric,Decimal number,Source analytical field: actual positives. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+performance_by_scenario,actual_negatives,numeric,Decimal number,Source analytical field: actual negatives. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+performance_by_scenario,predicted_positives,numeric,Decimal number,Source analytical field: predicted positives. Refer to the originating analytical script.,Source field - review,0,11,FALSE
+performance_by_scenario,predicted_negatives,numeric,Decimal number,Source analytical field: predicted negatives. Refer to the originating analytical script.,Source field - review,0,11,FALSE
+performance_by_scenario,total_classifications,numeric,Decimal number,Source analytical field: total classifications. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+performance_by_scenario,sensitivity,numeric,Decimal number,Proportion of deteriorated observations correctly detected.,Defined,4,7,TRUE
+performance_by_scenario,specificity,numeric,Decimal number,Proportion of stable observations without high alerts.,Defined,8,4,TRUE
+performance_by_scenario,false_positive_rate,numeric,Decimal number,Proportion of stable observations producing high alerts.,Defined,8,4,TRUE
+performance_by_scenario,false_negative_rate,numeric,Decimal number,Proportion of deteriorated observations without high alerts.,Defined,4,7,TRUE
+performance_by_scenario,precision,numeric,Decimal number,Proportion of high alerts associated with deterioration.,Defined,0,2,FALSE
+performance_by_scenario,negative_predictive_value,numeric,Decimal number,Source analytical field: negative predictive value. Refer to the originating analytical script.,Source field - review,2,2,TRUE
+performance_by_scenario,accuracy,numeric,Decimal number,Proportion of correctly classified observations.,Defined,0,11,FALSE
+performance_by_scenario,balanced_accuracy,logical,True/False,Arithmetic mean of sensitivity and specificity.,Defined,12,0,TRUE
+performance_by_scenario,f1_score,numeric,Decimal number,Harmonic mean of precision and sensitivity.,Defined,0,8,FALSE
+performance_by_scenario,mcc,logical,True/False,Matthews correlation coefficient.,Defined,12,0,TRUE
+performance_by_scenario,prevalence,numeric,Decimal number,Source analytical field: prevalence. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+performance_by_scenario,high_alert_rate,numeric,Decimal number,Source analytical field: high alert rate. Refer to the originating analytical script.,Source field - review,0,11,FALSE
+performance_by_scenario,error_rate,numeric,Decimal number,Source analytical field: error rate. Refer to the originating analytical script.,Source field - review,0,11,FALSE
+performance_by_scenario,theoretical_high_signal_rate,numeric,Decimal number,Source analytical field: theoretical high signal rate. Refer to the originating analytical script.,Source field - review,0,12,FALSE
+performance_by_scenario,primary_metric,character,Text,Source analytical field: primary metric. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+performance_by_scenario,primary_metric_value,numeric,Decimal number,Source analytical field: primary metric value. Refer to the originating analytical script.,Source field - review,0,11,FALSE
+performance_by_scenario,theoretical_primary_metric,numeric,Decimal number,Source analytical field: theoretical primary metric. Refer to the originating analytical script.,Source field - review,0,12,FALSE
+performance_by_scenario,empirical_theoretical_difference_pp,numeric,Decimal number,Source analytical field: empirical theoretical difference pp. Refer to the originating analytical script.,Source field - review,0,12,FALSE
+performance_by_volume,reference_id,character,Text,Reference baseline or monitoring model identifier.,Defined,0,2,FALSE
+performance_by_volume,reference_rate,numeric,Decimal number,Unmatched probability used to define control limits.,Defined,0,2,FALSE
+performance_by_volume,transfers_due,numeric,Decimal number,Number of eligible payments due for reconciliation.,Defined,0,2,FALSE
+performance_by_volume,volume_condition,character,Text,Experimental transaction-volume category.,Defined,0,2,FALSE
+performance_by_volume,observations,numeric,Decimal number,Number of observations represented by the analytical result.,Defined,0,1,FALSE
+performance_by_volume,true_positives,numeric,Decimal number,Deteriorated observations producing high alerts.,Defined,0,4,FALSE
+performance_by_volume,false_positives,numeric,Decimal number,Stable observations producing high alerts.,Defined,0,4,FALSE
+performance_by_volume,false_negatives,numeric,Decimal number,Deteriorated observations without high alerts.,Defined,0,4,FALSE
+performance_by_volume,true_negatives,numeric,Decimal number,Stable observations without high alerts.,Defined,0,4,FALSE
+performance_by_volume,high_signals,numeric,Decimal number,Source analytical field: high signals. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+performance_by_volume,low_signals,numeric,Decimal number,Source analytical field: low signals. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+performance_by_volume,total_signals,numeric,Decimal number,Source analytical field: total signals. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+performance_by_volume,actual_positives,numeric,Decimal number,Source analytical field: actual positives. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+performance_by_volume,actual_negatives,numeric,Decimal number,Source analytical field: actual negatives. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+performance_by_volume,predicted_positives,numeric,Decimal number,Source analytical field: predicted positives. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+performance_by_volume,predicted_negatives,numeric,Decimal number,Source analytical field: predicted negatives. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+performance_by_volume,total_classifications,numeric,Decimal number,Source analytical field: total classifications. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+performance_by_volume,sensitivity,numeric,Decimal number,Proportion of deteriorated observations correctly detected.,Defined,0,4,FALSE
+performance_by_volume,specificity,numeric,Decimal number,Proportion of stable observations without high alerts.,Defined,0,4,FALSE
+performance_by_volume,false_positive_rate,numeric,Decimal number,Proportion of stable observations producing high alerts.,Defined,0,4,FALSE
+performance_by_volume,false_negative_rate,numeric,Decimal number,Proportion of deteriorated observations without high alerts.,Defined,0,4,FALSE
+performance_by_volume,precision,numeric,Decimal number,Proportion of high alerts associated with deterioration.,Defined,0,4,FALSE
+performance_by_volume,negative_predictive_value,numeric,Decimal number,Source analytical field: negative predictive value. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+performance_by_volume,accuracy,numeric,Decimal number,Proportion of correctly classified observations.,Defined,0,4,FALSE
+performance_by_volume,balanced_accuracy,numeric,Decimal number,Arithmetic mean of sensitivity and specificity.,Defined,0,4,FALSE
+performance_by_volume,f1_score,numeric,Decimal number,Harmonic mean of precision and sensitivity.,Defined,0,4,FALSE
+performance_by_volume,mcc,numeric,Decimal number,Matthews correlation coefficient.,Defined,0,4,FALSE
+performance_by_volume,prevalence,numeric,Decimal number,Source analytical field: prevalence. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+performance_by_volume,high_alert_rate,numeric,Decimal number,Source analytical field: high alert rate. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+performance_by_volume,error_rate,numeric,Decimal number,Source analytical field: error rate. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+performance_overall,reference_id,character,Text,Reference baseline or monitoring model identifier.,Defined,0,2,FALSE
+performance_overall,reference_rate,numeric,Decimal number,Unmatched probability used to define control limits.,Defined,0,2,FALSE
+performance_overall,observations,numeric,Decimal number,Number of observations represented by the analytical result.,Defined,0,1,FALSE
+performance_overall,true_positives,numeric,Decimal number,Deteriorated observations producing high alerts.,Defined,0,2,FALSE
+performance_overall,false_positives,numeric,Decimal number,Stable observations producing high alerts.,Defined,0,2,FALSE
+performance_overall,false_negatives,numeric,Decimal number,Deteriorated observations without high alerts.,Defined,0,2,FALSE
+performance_overall,true_negatives,numeric,Decimal number,Stable observations without high alerts.,Defined,0,2,FALSE
+performance_overall,high_signals,numeric,Decimal number,Source analytical field: high signals. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+performance_overall,low_signals,numeric,Decimal number,Source analytical field: low signals. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+performance_overall,actual_positives,numeric,Decimal number,Source analytical field: actual positives. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+performance_overall,actual_negatives,numeric,Decimal number,Source analytical field: actual negatives. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+performance_overall,predicted_positives,numeric,Decimal number,Source analytical field: predicted positives. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+performance_overall,predicted_negatives,numeric,Decimal number,Source analytical field: predicted negatives. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+performance_overall,total_classifications,numeric,Decimal number,Source analytical field: total classifications. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+performance_overall,sensitivity,numeric,Decimal number,Proportion of deteriorated observations correctly detected.,Defined,0,2,FALSE
+performance_overall,specificity,numeric,Decimal number,Proportion of stable observations without high alerts.,Defined,0,2,FALSE
+performance_overall,false_positive_rate,numeric,Decimal number,Proportion of stable observations producing high alerts.,Defined,0,2,FALSE
+performance_overall,false_negative_rate,numeric,Decimal number,Proportion of deteriorated observations without high alerts.,Defined,0,2,FALSE
+performance_overall,precision,numeric,Decimal number,Proportion of high alerts associated with deterioration.,Defined,0,2,FALSE
+performance_overall,negative_predictive_value,numeric,Decimal number,Source analytical field: negative predictive value. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+performance_overall,accuracy,numeric,Decimal number,Proportion of correctly classified observations.,Defined,0,2,FALSE
+performance_overall,balanced_accuracy,numeric,Decimal number,Arithmetic mean of sensitivity and specificity.,Defined,0,2,FALSE
+performance_overall,f1_score,numeric,Decimal number,Harmonic mean of precision and sensitivity.,Defined,0,2,FALSE
+performance_overall,mcc,numeric,Decimal number,Matthews correlation coefficient.,Defined,0,2,FALSE
+performance_overall,prevalence,numeric,Decimal number,Source analytical field: prevalence. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+performance_overall,high_alert_rate,numeric,Decimal number,Source analytical field: high alert rate. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+performance_overall,error_rate,numeric,Decimal number,Source analytical field: error rate. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+performance_reference_comparison,metric,character,Text,Name of the reported analytical metric.,Defined,0,10,FALSE
+performance_reference_comparison,Estimated,numeric,Decimal number,Source analytical field: Estimated. Refer to the originating analytical script.,Source field - review,0,10,FALSE
+performance_reference_comparison,Known,numeric,Decimal number,Source analytical field: Known. Refer to the originating analytical script.,Source field - review,0,10,FALSE
+performance_reference_comparison,difference,numeric,Decimal number,Source analytical field: difference. Refer to the originating analytical script.,Source field - review,0,10,FALSE
+performance_reference_comparison,difference_pp,numeric,Decimal number,Source analytical field: difference pp. Refer to the originating analytical script.,Source field - review,1,9,TRUE
+performance_reference_comparison,preferred_direction,character,Text,Source analytical field: preferred direction. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+performance_reference_comparison,better_performing_reference,character,Text,Source analytical field: better performing reference. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+scenario_uncertainty,reference_id,character,Text,Reference baseline or monitoring model identifier.,Defined,0,2,FALSE
+scenario_uncertainty,reference_rate,numeric,Decimal number,Unmatched probability used to define control limits.,Defined,0,2,FALSE
+scenario_uncertainty,scenario_id,character,Text,Monte Carlo experimental scenario identifier.,Defined,0,6,FALSE
+scenario_uncertainty,volume_condition,character,Text,Experimental transaction-volume category.,Defined,0,2,FALSE
+scenario_uncertainty,process_condition,character,Text,"Stable, moderately deteriorated or severely deteriorated process.",Defined,0,3,FALSE
+scenario_uncertainty,transfers_due,numeric,Decimal number,Number of eligible payments due for reconciliation.,Defined,0,2,FALSE
+scenario_uncertainty,true_probability,numeric,Decimal number,Underlying unmatched probability in the synthetic model.,Defined,0,3,FALSE
+scenario_uncertainty,is_deteriorated,logical,True/False,Indicates whether the simulated process is deteriorated.,Defined,0,2,FALSE
+scenario_uncertainty,metric,character,Text,Name of the reported analytical metric.,Defined,0,2,FALSE
+scenario_uncertainty,successes,numeric,Decimal number,Source analytical field: successes. Refer to the originating analytical script.,Source field - review,0,11,FALSE
+scenario_uncertainty,trials,numeric,Decimal number,Source analytical field: trials. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+scenario_uncertainty,theoretical_probability,numeric,Decimal number,Source analytical field: theoretical probability. Refer to the originating analytical script.,Source field - review,0,12,FALSE
+scenario_uncertainty,wilson_estimate,numeric,Decimal number,Source analytical field: wilson estimate. Refer to the originating analytical script.,Source field - review,0,11,FALSE
+scenario_uncertainty,wilson_lower,numeric,Decimal number,Source analytical field: wilson lower. Refer to the originating analytical script.,Source field - review,0,11,FALSE
+scenario_uncertainty,wilson_upper,numeric,Decimal number,Source analytical field: wilson upper. Refer to the originating analytical script.,Source field - review,0,11,FALSE
+scenario_uncertainty,exact_estimate,numeric,Decimal number,Source analytical field: exact estimate. Refer to the originating analytical script.,Source field - review,0,11,FALSE
+scenario_uncertainty,exact_lower,numeric,Decimal number,Source analytical field: exact lower. Refer to the originating analytical script.,Source field - review,0,11,FALSE
+scenario_uncertainty,exact_upper,numeric,Decimal number,Source analytical field: exact upper. Refer to the originating analytical script.,Source field - review,0,11,FALSE
+scenario_uncertainty,estimate,numeric,Decimal number,Source analytical field: estimate. Refer to the originating analytical script.,Source field - review,0,11,FALSE
+scenario_uncertainty,monte_carlo_se,numeric,Decimal number,Monte Carlo standard error of the reported estimate.,Defined,0,11,FALSE
+scenario_uncertainty,expected_events,numeric,Decimal number,Source analytical field: expected events. Refer to the originating analytical script.,Source field - review,0,12,FALSE
+scenario_uncertainty,expected_non_events,numeric,Decimal number,Source analytical field: expected non events. Refer to the originating analytical script.,Source field - review,0,12,FALSE
+scenario_uncertainty,rare_or_extreme,logical,True/False,Source analytical field: rare or extreme. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+scenario_uncertainty,selected_method,character,Text,Source analytical field: selected method. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+scenario_uncertainty,ci_lower,numeric,Decimal number,Lower endpoint of the reported uncertainty interval.,Defined,0,11,FALSE
+scenario_uncertainty,ci_upper,numeric,Decimal number,Upper endpoint of the reported uncertainty interval.,Defined,0,11,FALSE
+scenario_uncertainty,interval_width,numeric,Decimal number,Source analytical field: interval width. Refer to the originating analytical script.,Source field - review,0,11,FALSE
+scenario_uncertainty,interval_width_pp,numeric,Decimal number,Source analytical field: interval width pp. Refer to the originating analytical script.,Source field - review,0,11,FALSE
+scenario_uncertainty,theoretical_inside_ci,logical,True/False,Source analytical field: theoretical inside ci. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+scenario_uncertainty,confidence_level,numeric,Decimal number,Source analytical field: confidence level. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+pooled_uncertainty,reference_id,character,Text,Reference baseline or monitoring model identifier.,Defined,0,2,FALSE
+pooled_uncertainty,metric,character,Text,Name of the reported analytical metric.,Defined,0,2,FALSE
+pooled_uncertainty,scenarios,numeric,Decimal number,Source analytical field: scenarios. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+pooled_uncertainty,total_trials,numeric,Decimal number,Source analytical field: total trials. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+pooled_uncertainty,total_successes,numeric,Decimal number,Source analytical field: total successes. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+pooled_uncertainty,estimate,numeric,Decimal number,Source analytical field: estimate. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+pooled_uncertainty,theoretical_probability,numeric,Decimal number,Source analytical field: theoretical probability. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+pooled_uncertainty,monte_carlo_variance,numeric,Decimal number,Source analytical field: monte carlo variance. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+pooled_uncertainty,monte_carlo_se,numeric,Decimal number,Monte Carlo standard error of the reported estimate.,Defined,0,4,FALSE
+pooled_uncertainty,ci_lower,numeric,Decimal number,Lower endpoint of the reported uncertainty interval.,Defined,0,4,FALSE
+pooled_uncertainty,ci_upper,numeric,Decimal number,Upper endpoint of the reported uncertainty interval.,Defined,0,4,FALSE
+pooled_uncertainty,interval_width_pp,numeric,Decimal number,Source analytical field: interval width pp. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+pooled_uncertainty,confidence_level,numeric,Decimal number,Source analytical field: confidence level. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+pooled_uncertainty,interval_method,character,Text,Source analytical field: interval method. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+paired_scenario_uncertainty,scenario_id,character,Text,Monte Carlo experimental scenario identifier.,Defined,0,6,FALSE
+paired_scenario_uncertainty,is_deteriorated,logical,True/False,Indicates whether the simulated process is deteriorated.,Defined,0,2,FALSE
+paired_scenario_uncertainty,observations,numeric,Decimal number,Number of observations represented by the analytical result.,Defined,0,1,FALSE
+paired_scenario_uncertainty,estimated_alert_rate,numeric,Decimal number,Source analytical field: estimated alert rate. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+paired_scenario_uncertainty,known_alert_rate,numeric,Decimal number,Source analytical field: known alert rate. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+paired_scenario_uncertainty,known_only,numeric,Decimal number,Source analytical field: known only. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+paired_scenario_uncertainty,estimated_only,numeric,Decimal number,Source analytical field: estimated only. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+paired_scenario_uncertainty,difference,numeric,Decimal number,Source analytical field: difference. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+paired_scenario_uncertainty,paired_variance,numeric,Decimal number,Source analytical field: paired variance. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+paired_scenario_uncertainty,monte_carlo_se,numeric,Decimal number,Monte Carlo standard error of the reported estimate.,Defined,0,6,FALSE
+paired_scenario_uncertainty,ci_lower,numeric,Decimal number,Lower endpoint of the reported uncertainty interval.,Defined,0,6,FALSE
+paired_scenario_uncertainty,ci_upper,numeric,Decimal number,Upper endpoint of the reported uncertainty interval.,Defined,0,6,FALSE
+paired_scenario_uncertainty,difference_pp,numeric,Decimal number,Source analytical field: difference pp. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+paired_scenario_uncertainty,ci_lower_pp,numeric,Decimal number,Source analytical field: ci lower pp. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+paired_scenario_uncertainty,ci_upper_pp,numeric,Decimal number,Source analytical field: ci upper pp. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+paired_scenario_uncertainty,metric,character,Text,Name of the reported analytical metric.,Defined,0,2,FALSE
+paired_scenario_uncertainty,interval_method,character,Text,Source analytical field: interval method. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+paired_scenario_uncertainty,exact_difference,numeric,Decimal number,Source analytical field: exact difference. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+paired_scenario_uncertainty,exact_lower,numeric,Decimal number,Source analytical field: exact lower. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+paired_scenario_uncertainty,exact_upper,numeric,Decimal number,Source analytical field: exact upper. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+paired_pooled_uncertainty,metric,character,Text,Name of the reported analytical metric.,Defined,0,2,FALSE
+paired_pooled_uncertainty,scenarios,numeric,Decimal number,Source analytical field: scenarios. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+paired_pooled_uncertainty,observations,numeric,Decimal number,Number of observations represented by the analytical result.,Defined,0,2,FALSE
+paired_pooled_uncertainty,additional_known_alerts,numeric,Decimal number,Source analytical field: additional known alerts. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+paired_pooled_uncertainty,additional_estimated_alerts,numeric,Decimal number,Source analytical field: additional estimated alerts. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+paired_pooled_uncertainty,difference,numeric,Decimal number,Source analytical field: difference. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+paired_pooled_uncertainty,monte_carlo_variance,numeric,Decimal number,Source analytical field: monte carlo variance. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+paired_pooled_uncertainty,monte_carlo_se,numeric,Decimal number,Monte Carlo standard error of the reported estimate.,Defined,0,2,FALSE
+paired_pooled_uncertainty,ci_lower,numeric,Decimal number,Lower endpoint of the reported uncertainty interval.,Defined,0,2,FALSE
+paired_pooled_uncertainty,ci_upper,numeric,Decimal number,Upper endpoint of the reported uncertainty interval.,Defined,0,2,FALSE
+paired_pooled_uncertainty,difference_pp,numeric,Decimal number,Source analytical field: difference pp. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+paired_pooled_uncertainty,ci_lower_pp,numeric,Decimal number,Source analytical field: ci lower pp. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+paired_pooled_uncertainty,ci_upper_pp,numeric,Decimal number,Source analytical field: ci upper pp. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+paired_pooled_uncertainty,confidence_level,numeric,Decimal number,Source analytical field: confidence level. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+paired_pooled_uncertainty,interval_method,character,Text,Source analytical field: interval method. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+volume_requirements,reference_id,character,Text,Reference baseline or monitoring model identifier.,Defined,0,2,FALSE
+volume_requirements,process_condition,character,Text,"Stable, moderately deteriorated or severely deteriorated process.",Defined,0,2,FALSE
+volume_requirements,target_detection_rate,numeric,Decimal number,Desired probability of detecting process deterioration.,Defined,0,3,FALSE
+volume_requirements,first_crossing_volume,numeric,Decimal number,Source analytical field: first crossing volume. Refer to the originating analytical script.,Source field - review,0,12,FALSE
+volume_requirements,first_crossing_power,numeric,Decimal number,Source analytical field: first crossing power. Refer to the originating analytical script.,Source field - review,0,12,FALSE
+volume_requirements,sustained_required_volume,numeric,Decimal number,Source analytical field: sustained required volume. Refer to the originating analytical script.,Source field - review,0,12,FALSE
+volume_requirements,sustained_minimum_power,numeric,Decimal number,Source analytical field: sustained minimum power. Refer to the originating analytical script.,Source field - review,0,12,FALSE
+volume_requirements,maximum_evaluated_volume,numeric,Decimal number,Source analytical field: maximum evaluated volume. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+volume_requirements,additional_sustained_volume,numeric,Decimal number,Source analytical field: additional sustained volume. Refer to the originating analytical script.,Source field - review,0,8,FALSE
+volume_requirements,target_status,character,Text,Source analytical field: target status. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+volume_requirement_comparison,process_condition,character,Text,"Stable, moderately deteriorated or severely deteriorated process.",Defined,0,2,FALSE
+volume_requirement_comparison,target_detection_rate,numeric,Decimal number,Desired probability of detecting process deterioration.,Defined,0,3,FALSE
+volume_requirement_comparison,Estimated,numeric,Decimal number,Source analytical field: Estimated. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+volume_requirement_comparison,Known,numeric,Decimal number,Source analytical field: Known. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+volume_requirement_comparison,additional_estimated_volume,numeric,Decimal number,Source analytical field: additional estimated volume. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+volume_requirement_comparison,relative_volume_increase,numeric,Decimal number,Source analytical field: relative volume increase. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+baseline_performance_summary,baseline_days,numeric,Decimal number,Number of days used to estimate the baseline probability.,Defined,0,4,FALSE
+baseline_performance_summary,baseline_payments,numeric,Decimal number,Number of eligible payments used for baseline calibration.,Defined,0,4,FALSE
+baseline_performance_summary,transfers_due,numeric,Decimal number,Number of eligible payments due for reconciliation.,Defined,0,2,FALSE
+baseline_performance_summary,true_probability,numeric,Decimal number,Underlying unmatched probability in the synthetic model.,Defined,0,3,FALSE
+baseline_performance_summary,process_condition,character,Text,"Stable, moderately deteriorated or severely deteriorated process.",Defined,0,3,FALSE
+baseline_performance_summary,is_deteriorated,logical,True/False,Indicates whether the simulated process is deteriorated.,Defined,0,2,FALSE
+baseline_performance_summary,probability_sum,numeric,Decimal number,Source analytical field: probability sum. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+baseline_performance_summary,expected_high_signal_rate,numeric,Decimal number,Source analytical field: expected high signal rate. Refer to the originating analytical script.,Source field - review,0,24,FALSE
+baseline_performance_summary,expected_low_signal_rate,numeric,Decimal number,Source analytical field: expected low signal rate. Refer to the originating analytical script.,Source field - review,0,24,FALSE
+baseline_performance_summary,expected_two_sided_signal_rate,numeric,Decimal number,Source analytical field: expected two sided signal rate. Refer to the originating analytical script.,Source field - review,0,24,FALSE
+baseline_performance_summary,median_high_signal_rate,numeric,Decimal number,Source analytical field: median high signal rate. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+baseline_performance_summary,lower_performance_95,numeric,Decimal number,Source analytical field: lower performance 95. Refer to the originating analytical script.,Source field - review,0,21,FALSE
+baseline_performance_summary,upper_performance_95,numeric,Decimal number,Source analytical field: upper performance 95. Refer to the originating analytical script.,Source field - review,0,21,FALSE
+baseline_performance_summary,performance_interval_width_pp,numeric,Decimal number,Source analytical field: performance interval width pp. Refer to the originating analytical script.,Source field - review,0,21,FALSE
+baseline_performance_summary,primary_metric,character,Text,Source analytical field: primary metric. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+baseline_performance_summary,expected_missed_detection_rate,numeric,Decimal number,Source analytical field: expected missed detection rate. Refer to the originating analytical script.,Source field - review,8,16,TRUE
+baseline_performance_summary,known_reference_probability,numeric,Decimal number,Source analytical field: known reference probability. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+baseline_performance_summary,observed_reference_probability,numeric,Decimal number,Source analytical field: observed reference probability. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+baseline_performance_summary,difference_from_known_pp,numeric,Decimal number,Source analytical field: difference from known pp. Refer to the originating analytical script.,Source field - review,0,24,FALSE
+baseline_performance_summary,difference_from_observed_pp,numeric,Decimal number,Source analytical field: difference from observed pp. Refer to the originating analytical script.,Source field - review,0,24,FALSE
+baseline_target_reliability,baseline_days,numeric,Decimal number,Number of days used to estimate the baseline probability.,Defined,0,4,FALSE
+baseline_target_reliability,transfers_due,numeric,Decimal number,Number of eligible payments due for reconciliation.,Defined,0,2,FALSE
+baseline_target_reliability,true_probability,numeric,Decimal number,Underlying unmatched probability in the synthetic model.,Defined,0,2,FALSE
+baseline_target_reliability,target_detection_rate,numeric,Decimal number,Desired probability of detecting process deterioration.,Defined,0,3,FALSE
+baseline_target_reliability,probability_target_achieved,numeric,Decimal number,Source analytical field: probability target achieved. Refer to the originating analytical script.,Source field - review,0,41,FALSE
+baseline_target_reliability,probability_target_missed,numeric,Decimal number,Source analytical field: probability target missed. Refer to the originating analytical script.,Source field - review,0,35,FALSE
+baseline_target_reliability,process_condition,character,Text,"Stable, moderately deteriorated or severely deteriorated process.",Defined,0,2,FALSE
+baseline_target_reliability,is_deteriorated,logical,True/False,Indicates whether the simulated process is deteriorated.,Defined,0,1,FALSE
+baseline_management_summary,baseline_days,numeric,Decimal number,Number of days used to estimate the baseline probability.,Defined,0,4,FALSE
+baseline_management_summary,baseline_payments,numeric,Decimal number,Number of eligible payments used for baseline calibration.,Defined,0,4,FALSE
+baseline_management_summary,expected_high_signal_rate,numeric,Decimal number,Source analytical field: expected high signal rate. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+baseline_management_summary,lower_performance_95,numeric,Decimal number,Source analytical field: lower performance 95. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+baseline_management_summary,upper_performance_95,numeric,Decimal number,Source analytical field: upper performance 95. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+baseline_management_summary,known_reference_probability,numeric,Decimal number,Source analytical field: known reference probability. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+baseline_management_summary,observed_reference_probability,numeric,Decimal number,Source analytical field: observed reference probability. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+baseline_management_summary,performance_interval_width_pp,numeric,Decimal number,Source analytical field: performance interval width pp. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+baseline_management_summary,probability_90_percent_target,numeric,Decimal number,Source analytical field: probability 90 percent target. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+threshold_performance,reference_id,character,Text,Reference baseline or monitoring model identifier.,Defined,0,3,FALSE
+threshold_performance,sigma_multiplier,numeric,Decimal number,Multiplier applied to the binomial standard error.,Defined,0,61,FALSE
+threshold_performance,average_false_positive_rate,numeric,Decimal number,Source analytical field: average false positive rate. Refer to the originating analytical script.,Source field - review,0,110,FALSE
+threshold_performance,maximum_false_positive_rate,numeric,Decimal number,Largest marginal false-positive probability across evaluated volumes.,Defined,0,79,FALSE
+threshold_performance,moderate_detection_rate,numeric,Decimal number,Source analytical field: moderate detection rate. Refer to the originating analytical script.,Source field - review,0,110,FALSE
+threshold_performance,severe_detection_rate,numeric,Decimal number,Source analytical field: severe detection rate. Refer to the originating analytical script.,Source field - review,0,110,FALSE
+threshold_performance,average_detection_rate,numeric,Decimal number,Average detection probability under experimental scenario weights.,Defined,0,110,FALSE
+threshold_performance,minimum_detection_rate,numeric,Decimal number,Lowest detection probability across evaluated deterioration scenarios.,Defined,0,76,FALSE
+threshold_performance,specificity,numeric,Decimal number,Proportion of stable observations without high alerts.,Defined,0,110,FALSE
+threshold_performance,false_negative_rate,numeric,Decimal number,Proportion of deteriorated observations without high alerts.,Defined,0,110,FALSE
+threshold_performance,balanced_accuracy,numeric,Decimal number,Arithmetic mean of sensitivity and specificity.,Defined,0,110,FALSE
+threshold_performance,youden_index,numeric,Decimal number,Source analytical field: youden index. Refer to the originating analytical script.,Source field - review,0,110,FALSE
+threshold_performance,expected_false_alerts_per_10000,numeric,Decimal number,Source analytical field: expected false alerts per 10000. Refer to the originating analytical script.,Source field - review,0,110,FALSE
+threshold_optimal_configurations,reference_id,character,Text,Reference baseline or monitoring model identifier.,Defined,0,3,FALSE
+threshold_optimal_configurations,false_positive_limit,numeric,Decimal number,Maximum permitted high-alert false-positive probability.,Defined,0,4,FALSE
+threshold_optimal_configurations,optimal_sigma,numeric,Decimal number,Selected sigma threshold under the evaluated objective.,Defined,0,12,FALSE
+threshold_optimal_configurations,average_detection_rate,numeric,Decimal number,Average detection probability under experimental scenario weights.,Defined,0,12,FALSE
+threshold_optimal_configurations,minimum_detection_rate,numeric,Decimal number,Lowest detection probability across evaluated deterioration scenarios.,Defined,0,8,FALSE
+threshold_optimal_configurations,average_false_positive_rate,numeric,Decimal number,Source analytical field: average false positive rate. Refer to the originating analytical script.,Source field - review,0,12,FALSE
+threshold_optimal_configurations,maximum_false_positive_rate,numeric,Decimal number,Largest marginal false-positive probability across evaluated volumes.,Defined,0,8,FALSE
+threshold_optimal_configurations,balanced_accuracy,numeric,Decimal number,Arithmetic mean of sensitivity and specificity.,Defined,0,12,FALSE
+threshold_optimal_configurations,feasible_configurations,numeric,Decimal number,Source analytical field: feasible configurations. Refer to the originating analytical script.,Source field - review,0,8,FALSE
+threshold_optimal_configurations,optimization_status,character,Text,Source analytical field: optimization status. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+threshold_management_summary,reference_id,character,Text,Reference baseline or monitoring model identifier.,Defined,0,3,FALSE
+threshold_management_summary,false_positive_limit,numeric,Decimal number,Maximum permitted high-alert false-positive probability.,Defined,0,1,FALSE
+threshold_management_summary,optimal_sigma,numeric,Decimal number,Selected sigma threshold under the evaluated objective.,Defined,0,3,FALSE
+threshold_management_summary,average_detection_rate,numeric,Decimal number,Average detection probability under experimental scenario weights.,Defined,0,3,FALSE
+threshold_management_summary,minimum_detection_rate,numeric,Decimal number,Lowest detection probability across evaluated deterioration scenarios.,Defined,0,2,FALSE
+threshold_management_summary,average_false_positive_rate,numeric,Decimal number,Source analytical field: average false positive rate. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+threshold_management_summary,maximum_false_positive_rate,numeric,Decimal number,Largest marginal false-positive probability across evaluated volumes.,Defined,0,2,FALSE
+threshold_management_summary,balanced_accuracy,numeric,Decimal number,Arithmetic mean of sensitivity and specificity.,Defined,0,3,FALSE
+threshold_management_summary,feasible_configurations,numeric,Decimal number,Source analytical field: feasible configurations. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+threshold_management_summary,optimization_status,character,Text,Source analytical field: optimization status. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+threshold_management_summary,standard_detection_rate,numeric,Decimal number,Source analytical field: standard detection rate. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+threshold_management_summary,standard_average_false_positive_rate,numeric,Decimal number,Source analytical field: standard average false positive rate. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+threshold_management_summary,standard_maximum_false_positive_rate,numeric,Decimal number,Source analytical field: standard maximum false positive rate. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+threshold_management_summary,standard_balanced_accuracy,numeric,Decimal number,Source analytical field: standard balanced accuracy. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+threshold_management_summary,sigma_change,numeric,Decimal number,Source analytical field: sigma change. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+threshold_management_summary,detection_change_pp,numeric,Decimal number,Source analytical field: detection change pp. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+threshold_management_summary,false_positive_change_pp,numeric,Decimal number,Source analytical field: false positive change pp. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+threshold_management_summary,balanced_accuracy_change_pp,numeric,Decimal number,Source analytical field: balanced accuracy change pp. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+threshold_management_summary,standard_satisfies_constraint,logical,True/False,Source analytical field: standard satisfies constraint. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+threshold_management_summary,operational_role,character,Text,Source analytical field: operational role. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+threshold_policy_comparison,reference_id,character,Text,Reference baseline or monitoring model identifier.,Defined,0,3,FALSE
+threshold_policy_comparison,false_positive_limit,numeric,Decimal number,Maximum permitted high-alert false-positive probability.,Defined,0,4,FALSE
+threshold_policy_comparison,volume_specific_detection_rate,numeric,Decimal number,Source analytical field: volume specific detection rate. Refer to the originating analytical script.,Source field - review,0,8,FALSE
+threshold_policy_comparison,volume_specific_false_positive_rate,numeric,Decimal number,Source analytical field: volume specific false positive rate. Refer to the originating analytical script.,Source field - review,0,8,FALSE
+threshold_policy_comparison,volume_specific_maximum_fpr,numeric,Decimal number,Source analytical field: volume specific maximum fpr. Refer to the originating analytical script.,Source field - review,0,8,FALSE
+threshold_policy_comparison,all_volume_policies_feasible,logical,True/False,Source analytical field: all volume policies feasible. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+threshold_policy_comparison,shared_sigma,numeric,Decimal number,Source analytical field: shared sigma. Refer to the originating analytical script.,Source field - review,0,12,FALSE
+threshold_policy_comparison,shared_detection_rate,numeric,Decimal number,Source analytical field: shared detection rate. Refer to the originating analytical script.,Source field - review,0,12,FALSE
+threshold_policy_comparison,shared_false_positive_rate,numeric,Decimal number,Source analytical field: shared false positive rate. Refer to the originating analytical script.,Source field - review,0,12,FALSE
+threshold_policy_comparison,detection_gain_pp,numeric,Decimal number,Source analytical field: detection gain pp. Refer to the originating analytical script.,Source field - review,0,10,FALSE
+threshold_policy_comparison,false_positive_change_pp,numeric,Decimal number,Source analytical field: false positive change pp. Refer to the originating analytical script.,Source field - review,0,10,FALSE
+optimized_scenario_comparison,scenario_id,character,Text,Monte Carlo experimental scenario identifier.,Defined,0,6,FALSE
+optimized_scenario_comparison,reference_id,character,Text,Reference baseline or monitoring model identifier.,Defined,0,1,FALSE
+optimized_scenario_comparison,sigma_multiplier,numeric,Decimal number,Multiplier applied to the binomial standard error.,Defined,0,2,FALSE
+optimized_scenario_comparison,transfers_due,numeric,Decimal number,Number of eligible payments due for reconciliation.,Defined,0,2,FALSE
+optimized_scenario_comparison,volume_condition,character,Text,Experimental transaction-volume category.,Defined,0,2,FALSE
+optimized_scenario_comparison,process_condition,character,Text,"Stable, moderately deteriorated or severely deteriorated process.",Defined,0,3,FALSE
+optimized_scenario_comparison,true_probability,numeric,Decimal number,Underlying unmatched probability in the synthetic model.,Defined,0,3,FALSE
+optimized_scenario_comparison,is_deteriorated,logical,True/False,Indicates whether the simulated process is deteriorated.,Defined,0,2,FALSE
+optimized_scenario_comparison,high_signal_rate,numeric,Decimal number,Probability or observed frequency of an upper-limit signal.,Defined,0,12,FALSE
+optimized_scenario_comparison,low_signal_rate,numeric,Decimal number,Probability or observed frequency of a lower-limit signal.,Defined,0,12,FALSE
+optimized_scenario_comparison,two_sided_signal_rate,numeric,Decimal number,Source analytical field: two sided signal rate. Refer to the originating analytical script.,Source field - review,0,12,FALSE
+optimized_scenario_comparison,within_limits_rate,numeric,Decimal number,Source analytical field: within limits rate. Refer to the originating analytical script.,Source field - review,0,12,FALSE
+optimized_scenario_comparison,detection_rate,numeric,Decimal number,Source analytical field: detection rate. Refer to the originating analytical script.,Source field - review,4,8,TRUE
+optimized_scenario_comparison,false_positive_rate,numeric,Decimal number,Proportion of stable observations producing high alerts.,Defined,8,4,TRUE
+optimized_scenario_comparison,false_negative_rate,numeric,Decimal number,Proportion of deteriorated observations without high alerts.,Defined,4,8,TRUE
+optimized_scenario_comparison,policy,character,Text,Source analytical field: policy. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+optimized_scenario_comparison,metric,character,Text,Name of the reported analytical metric.,Defined,0,2,FALSE
+optimized_scenario_comparison,scenario_label,character,Text,Source analytical field: scenario label. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+cost_management_summary,reference_id,character,Text,Reference baseline or monitoring model identifier.,Defined,0,3,FALSE
+cost_management_summary,policy,character,Text,Source analytical field: policy. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+cost_management_summary,sigma_multiplier,numeric,Decimal number,Multiplier applied to the binomial standard error.,Defined,0,5,FALSE
+cost_management_summary,expected_annual_cost,numeric,Decimal number,Illustrative modeled annual monitoring and missed-event cost in USD.,Defined,0,8,FALSE
+cost_management_summary,annual_savings_vs_standard,numeric,Decimal number,Modeled annual cost reduction relative to the conventional policy.,Defined,0,6,FALSE
+cost_management_summary,relative_savings_vs_standard,numeric,Decimal number,Modeled annual savings divided by conventional annual cost.,Defined,0,6,FALSE
+cost_management_summary,weighted_detection_rate,numeric,Decimal number,Detection probability weighted by economic scenario assumptions.,Defined,0,8,FALSE
+cost_management_summary,minimum_detection_rate,numeric,Decimal number,Lowest detection probability across evaluated deterioration scenarios.,Defined,0,6,FALSE
+cost_management_summary,maximum_false_positive_rate,numeric,Decimal number,Largest marginal false-positive probability across evaluated volumes.,Defined,0,6,FALSE
+cost_management_summary,expected_annual_alerts,numeric,Decimal number,Source analytical field: expected annual alerts. Refer to the originating analytical script.,Source field - review,0,8,FALSE
+cost_management_summary,expected_annual_false_alerts,numeric,Decimal number,Source analytical field: expected annual false alerts. Refer to the originating analytical script.,Source field - review,0,8,FALSE
+cost_management_summary,expected_annual_missed_events,numeric,Decimal number,Source analytical field: expected annual missed events. Refer to the originating analytical script.,Source field - review,0,8,FALSE
+cost_management_summary,satisfies_false_positive_constraint,logical,True/False,Source analytical field: satisfies false positive constraint. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+cost_recommended_policy,reference_id,character,Text,Reference baseline or monitoring model identifier.,Defined,0,1,FALSE
+cost_recommended_policy,policy,character,Text,Source analytical field: policy. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+cost_recommended_policy,sigma_multiplier,numeric,Decimal number,Multiplier applied to the binomial standard error.,Defined,0,1,FALSE
+cost_recommended_policy,expected_annual_cost,numeric,Decimal number,Illustrative modeled annual monitoring and missed-event cost in USD.,Defined,0,1,FALSE
+cost_recommended_policy,annual_savings_vs_standard,numeric,Decimal number,Modeled annual cost reduction relative to the conventional policy.,Defined,0,1,FALSE
+cost_recommended_policy,relative_savings_vs_standard,numeric,Decimal number,Modeled annual savings divided by conventional annual cost.,Defined,0,1,FALSE
+cost_recommended_policy,weighted_detection_rate,numeric,Decimal number,Detection probability weighted by economic scenario assumptions.,Defined,0,1,FALSE
+cost_recommended_policy,minimum_detection_rate,numeric,Decimal number,Lowest detection probability across evaluated deterioration scenarios.,Defined,0,1,FALSE
+cost_recommended_policy,maximum_false_positive_rate,numeric,Decimal number,Largest marginal false-positive probability across evaluated volumes.,Defined,0,1,FALSE
+cost_recommended_policy,expected_annual_alerts,numeric,Decimal number,Source analytical field: expected annual alerts. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+cost_recommended_policy,expected_annual_false_alerts,numeric,Decimal number,Source analytical field: expected annual false alerts. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+cost_recommended_policy,expected_annual_missed_events,numeric,Decimal number,Source analytical field: expected annual missed events. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+cost_recommended_policy,satisfies_false_positive_constraint,logical,True/False,Source analytical field: satisfies false positive constraint. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+cost_constraint_tradeoff,economic_scenario_id,character,Text,Source analytical field: economic scenario id. Refer to the originating analytical script.,Source field - review,0,36,FALSE
+cost_constraint_tradeoff,reference_id,character,Text,Reference baseline or monitoring model identifier.,Defined,0,3,FALSE
+cost_constraint_tradeoff,constrained_sigma,numeric,Decimal number,Source analytical field: constrained sigma. Refer to the originating analytical script.,Source field - review,0,9,FALSE
+cost_constraint_tradeoff,constrained_annual_cost,numeric,Decimal number,Source analytical field: constrained annual cost. Refer to the originating analytical script.,Source field - review,0,108,FALSE
+cost_constraint_tradeoff,constrained_detection_rate,numeric,Decimal number,Source analytical field: constrained detection rate. Refer to the originating analytical script.,Source field - review,0,10,FALSE
+cost_constraint_tradeoff,constrained_maximum_fpr,numeric,Decimal number,Source analytical field: constrained maximum fpr. Refer to the originating analytical script.,Source field - review,0,8,FALSE
+cost_constraint_tradeoff,unconstrained_sigma,numeric,Decimal number,Source analytical field: unconstrained sigma. Refer to the originating analytical script.,Source field - review,0,25,FALSE
+cost_constraint_tradeoff,unconstrained_annual_cost,numeric,Decimal number,Source analytical field: unconstrained annual cost. Refer to the originating analytical script.,Source field - review,0,108,FALSE
+cost_constraint_tradeoff,unconstrained_detection_rate,numeric,Decimal number,Source analytical field: unconstrained detection rate. Refer to the originating analytical script.,Source field - review,0,32,FALSE
+cost_constraint_tradeoff,unconstrained_maximum_fpr,numeric,Decimal number,Source analytical field: unconstrained maximum fpr. Refer to the originating analytical script.,Source field - review,0,27,FALSE
+cost_constraint_tradeoff,annual_constraint_cost,numeric,Decimal number,Source analytical field: annual constraint cost. Refer to the originating analytical script.,Source field - review,0,100,FALSE
+cost_constraint_tradeoff,detection_tradeoff_pp,numeric,Decimal number,Source analytical field: detection tradeoff pp. Refer to the originating analytical script.,Source field - review,0,26,FALSE
+cost_constraint_tradeoff,false_positive_reduction_pp,numeric,Decimal number,Source analytical field: false positive reduction pp. Refer to the originating analytical script.,Source field - review,0,21,FALSE
+cost_constraint_tradeoff,investigation_cost,numeric,Decimal number,Illustrative cost of investigating an alert in USD.,Defined,0,3,FALSE
+cost_constraint_tradeoff,moderate_missed_cost,numeric,Decimal number,Source analytical field: moderate missed cost. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+cost_constraint_tradeoff,deterioration_prevalence,numeric,Decimal number,Assumed proportion of monitoring days experiencing deterioration.,Defined,0,4,FALSE
+cost_constraint_tradeoff,severe_missed_cost,numeric,Decimal number,Source analytical field: severe missed cost. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+cost_constraint_tradeoff,severe_share,numeric,Decimal number,Source analytical field: severe share. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+cost_constraint_tradeoff,moderate_share,numeric,Decimal number,Source analytical field: moderate share. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+cost_constraint_tradeoff,stable_probability,numeric,Decimal number,Source analytical field: stable probability. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+cost_constraint_tradeoff,moderate_probability,numeric,Decimal number,Source analytical field: moderate probability. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+cost_constraint_tradeoff,severe_probability,numeric,Decimal number,Source analytical field: severe probability. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+cost_constraint_tradeoff,moderate_cost_ratio,numeric,Decimal number,Source analytical field: moderate cost ratio. Refer to the originating analytical script.,Source field - review,0,7,FALSE
+cost_constraint_tradeoff,severe_cost_ratio,numeric,Decimal number,Source analytical field: severe cost ratio. Refer to the originating analytical script.,Source field - review,0,7,FALSE
+cost_constraint_tradeoff,is_primary_scenario,logical,True/False,Source analytical field: is primary scenario. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+cost_robust_policy,sigma_multiplier,numeric,Decimal number,Multiplier applied to the binomial standard error.,Defined,0,1,FALSE
+cost_robust_policy,economic_scenarios,numeric,Decimal number,Number of evaluated illustrative economic scenarios.,Defined,0,1,FALSE
+cost_robust_policy,average_annual_cost,numeric,Decimal number,Source analytical field: average annual cost. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+cost_robust_policy,average_annual_regret,numeric,Decimal number,Source analytical field: average annual regret. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+cost_robust_policy,maximum_annual_regret,numeric,Decimal number,Largest annual cost regret across evaluated economic scenarios.,Defined,0,1,FALSE
+cost_robust_policy,optimal_scenarios,numeric,Decimal number,Number of economic scenarios where the selected policy minimizes cost.,Defined,0,1,FALSE
+cost_robust_policy,selection_method,character,Text,Source analytical field: selection method. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+economic_policy_comparison,reference_id,character,Text,Reference baseline or monitoring model identifier.,Defined,0,1,FALSE
+economic_policy_comparison,policy,character,Text,Source analytical field: policy. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+economic_policy_comparison,sigma_multiplier,numeric,Decimal number,Multiplier applied to the binomial standard error.,Defined,0,3,FALSE
+economic_policy_comparison,expected_annual_cost,numeric,Decimal number,Illustrative modeled annual monitoring and missed-event cost in USD.,Defined,0,3,FALSE
+economic_policy_comparison,annual_savings_vs_standard,numeric,Decimal number,Modeled annual cost reduction relative to the conventional policy.,Defined,0,3,FALSE
+economic_policy_comparison,relative_savings_vs_standard,numeric,Decimal number,Modeled annual savings divided by conventional annual cost.,Defined,0,3,FALSE
+economic_policy_comparison,weighted_detection_rate,numeric,Decimal number,Detection probability weighted by economic scenario assumptions.,Defined,0,3,FALSE
+economic_policy_comparison,minimum_detection_rate,numeric,Decimal number,Lowest detection probability across evaluated deterioration scenarios.,Defined,0,3,FALSE
+economic_policy_comparison,maximum_false_positive_rate,numeric,Decimal number,Largest marginal false-positive probability across evaluated volumes.,Defined,0,3,FALSE
+economic_policy_comparison,expected_annual_alerts,numeric,Decimal number,Source analytical field: expected annual alerts. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+economic_policy_comparison,expected_annual_false_alerts,numeric,Decimal number,Source analytical field: expected annual false alerts. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+economic_policy_comparison,expected_annual_missed_events,numeric,Decimal number,Source analytical field: expected annual missed events. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+economic_policy_comparison,satisfies_false_positive_constraint,logical,True/False,Source analytical field: satisfies false positive constraint. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+economic_policy_comparison,constraint_label,character,Text,Source analytical field: constraint label. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+economic_robustness,economic_scenario_id,character,Text,Source analytical field: economic scenario id. Refer to the originating analytical script.,Source field - review,0,36,FALSE
+economic_robustness,reference_id,character,Text,Reference baseline or monitoring model identifier.,Defined,0,1,FALSE
+economic_robustness,optimal_sigma,numeric,Decimal number,Selected sigma threshold under the evaluated objective.,Defined,0,5,FALSE
+economic_robustness,expected_annual_cost,numeric,Decimal number,Illustrative modeled annual monitoring and missed-event cost in USD.,Defined,0,36,FALSE
+economic_robustness,weighted_detection_rate,numeric,Decimal number,Detection probability weighted by economic scenario assumptions.,Defined,0,5,FALSE
+economic_robustness,minimum_detection_rate,numeric,Decimal number,Lowest detection probability across evaluated deterioration scenarios.,Defined,0,5,FALSE
+economic_robustness,average_false_positive_rate,numeric,Decimal number,Source analytical field: average false positive rate. Refer to the originating analytical script.,Source field - review,0,5,FALSE
+economic_robustness,maximum_false_positive_rate,numeric,Decimal number,Largest marginal false-positive probability across evaluated volumes.,Defined,0,5,FALSE
+economic_robustness,expected_annual_alerts,numeric,Decimal number,Source analytical field: expected annual alerts. Refer to the originating analytical script.,Source field - review,0,8,FALSE
+economic_robustness,expected_annual_false_alerts,numeric,Decimal number,Source analytical field: expected annual false alerts. Refer to the originating analytical script.,Source field - review,0,8,FALSE
+economic_robustness,expected_annual_missed_events,numeric,Decimal number,Source analytical field: expected annual missed events. Refer to the originating analytical script.,Source field - review,0,8,FALSE
+economic_robustness,feasible_configurations,numeric,Decimal number,Source analytical field: feasible configurations. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+economic_robustness,optimization_status,character,Text,Source analytical field: optimization status. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+economic_robustness,policy_type,character,Text,Source analytical field: policy type. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+economic_robustness,investigation_cost,numeric,Decimal number,Illustrative cost of investigating an alert in USD.,Defined,0,3,FALSE
+economic_robustness,moderate_missed_cost,numeric,Decimal number,Source analytical field: moderate missed cost. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+economic_robustness,deterioration_prevalence,numeric,Decimal number,Assumed proportion of monitoring days experiencing deterioration.,Defined,0,4,FALSE
+economic_robustness,severe_missed_cost,numeric,Decimal number,Source analytical field: severe missed cost. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+economic_robustness,severe_share,numeric,Decimal number,Source analytical field: severe share. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+economic_robustness,moderate_share,numeric,Decimal number,Source analytical field: moderate share. Refer to the originating analytical script.,Source field - review,0,1,FALSE
+economic_robustness,stable_probability,numeric,Decimal number,Source analytical field: stable probability. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+economic_robustness,moderate_probability,numeric,Decimal number,Source analytical field: moderate probability. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+economic_robustness,severe_probability,numeric,Decimal number,Source analytical field: severe probability. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+economic_robustness,moderate_cost_ratio,numeric,Decimal number,Source analytical field: moderate cost ratio. Refer to the originating analytical script.,Source field - review,0,7,FALSE
+economic_robustness,severe_cost_ratio,numeric,Decimal number,Source analytical field: severe cost ratio. Refer to the originating analytical script.,Source field - review,0,7,FALSE
+economic_robustness,is_primary_scenario,logical,True/False,Source analytical field: is primary scenario. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+economic_robustness,standard_annual_cost,numeric,Decimal number,Source analytical field: standard annual cost. Refer to the originating analytical script.,Source field - review,0,36,FALSE
+economic_robustness,annual_savings,numeric,Decimal number,Source analytical field: annual savings. Refer to the originating analytical script.,Source field - review,0,36,FALSE
+economic_robustness,savings_percentage,numeric,Decimal number,Source analytical field: savings percentage. Refer to the originating analytical script.,Source field - review,0,32,FALSE
+economic_robustness,shared_policy_optimal,logical,True/False,Source analytical field: shared policy optimal. Refer to the originating analytical script.,Source field - review,0,2,FALSE
+economic_robustness,prevalence_label,character,Text,Source analytical field: prevalence label. Refer to the originating analytical script.,Source field - review,0,4,FALSE
+economic_robustness,investigation_label,character,Text,Source analytical field: investigation label. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+economic_robustness,missed_cost_label,character,Text,Source analytical field: missed cost label. Refer to the originating analytical script.,Source field - review,0,3,FALSE
+figure_catalog,figure_id,numeric,Decimal number,Source analytical field: figure id. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+figure_catalog,figure_name,character,Text,Source analytical field: figure name. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+figure_catalog,title,character,Text,Source analytical field: title. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+figure_catalog,analytical_purpose,character,Text,Source analytical field: analytical purpose. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+figure_catalog,intended_audience,character,Text,Source analytical field: intended audience. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+figure_catalog,png_path,character,Text,Source analytical field: png path. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+figure_catalog,pdf_path,character,Text,Source analytical field: pdf path. Refer to the originating analytical script.,Source field - review,0,6,FALSE
+quality_register,project_stage,character,Text,Source analytical field: project stage. Refer to the originating analytical script.,Source field - review,0,8,FALSE
+quality_register,test_category,character,Text,Source analytical field: test category. Refer to the originating analytical script.,Source field - review,0,44,FALSE
+quality_register,total_checks,numeric,Decimal number,Number of checks included in the quality report.,Defined,0,17,FALSE
+quality_register,passed_checks,numeric,Decimal number,Number of checks satisfying their validation criteria.,Defined,0,17,FALSE
+quality_register,source_file,character,Text,Source analytical field: source file. Refer to the originating analytical script.,Source field - review,0,9,FALSE
+quality_register,failed_checks,numeric,Decimal number,Number of checks not satisfying their validation criteria.,Defined,0,1,FALSE
+quality_register,pass_rate,numeric,Decimal number,Passed checks divided by total checks.,Defined,0,1,FALSE
+quality_register,status,character,Text,Reported validation or execution status.,Defined,0,1,FALSE
+historical_quality,project_stage,character,Text,Source analytical field: project stage. Refer to the originating analytical script.,Source field - review,0,8,FALSE
+historical_quality,report_rows,integer,Whole number,Source analytical field: report rows. Refer to the originating analytical script.,Source field - review,0,7,FALSE
+historical_quality,total_checks,numeric,Decimal number,Number of checks included in the quality report.,Defined,0,7,FALSE
+historical_quality,passed_checks,numeric,Decimal number,Number of checks satisfying their validation criteria.,Defined,0,7,FALSE
+historical_quality,failed_checks,numeric,Decimal number,Number of checks not satisfying their validation criteria.,Defined,0,1,FALSE
+historical_quality,pass_rate,numeric,Decimal number,Passed checks divided by total checks.,Defined,0,1,FALSE
+historical_quality,status,character,Text,Reported validation or execution status.,Defined,0,1,FALSE
+analytical_validation,check_id,integer,Whole number,Source analytical field: check id. Refer to the originating analytical script.,Source field - review,0,36,FALSE
+analytical_validation,check_name,character,Text,Source analytical field: check name. Refer to the originating analytical script.,Source field - review,0,36,FALSE
+analytical_validation,passed,logical,True/False,Logical result of an individual validation check.,Defined,0,1,FALSE
+analytical_validation,status,character,Text,Reported validation or execution status.,Defined,0,1,FALSE

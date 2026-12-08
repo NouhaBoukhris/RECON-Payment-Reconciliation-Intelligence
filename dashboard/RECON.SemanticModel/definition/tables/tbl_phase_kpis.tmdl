@@ -1,0 +1,89 @@
+table tbl_phase_kpis
+	lineageTag: aef98065-3e1b-4fca-8e39-440d9b4e5f2a
+
+	column phase
+		dataType: string
+		lineageTag: 20efd73a-c643-4ca5-bc2a-9c3992259584
+		summarizeBy: none
+		sourceColumn: phase
+
+		annotation SummarizationSetBy = Automatic
+
+	column days
+		dataType: int64
+		formatString: 0
+		lineageTag: 78bd8dc8-f921-46cf-b6cc-b46227ddaa9d
+		summarizeBy: sum
+		sourceColumn: days
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_transfers
+		dataType: int64
+		formatString: 0
+		lineageTag: 2dbf5379-129b-4bcc-abd1-4e188744b35d
+		summarizeBy: sum
+		sourceColumn: total_transfers
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_matched
+		dataType: int64
+		formatString: 0
+		lineageTag: 874015e6-e48b-4927-8e47-7713a7627588
+		summarizeBy: sum
+		sourceColumn: total_matched
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_unmatched
+		dataType: int64
+		formatString: 0
+		lineageTag: 85de75f9-d624-4a7b-b6f9-3b542916d163
+		summarizeBy: sum
+		sourceColumn: total_unmatched
+
+		annotation SummarizationSetBy = Automatic
+
+	column unmatched_rate
+		dataType: double
+		lineageTag: 144373ca-8d83-42e3-8cca-3dff51ccb515
+		summarizeBy: sum
+		sourceColumn: unmatched_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reconciliation_rate
+		dataType: double
+		lineageTag: fb752a61-3c73-4e45-9ace-79dc0d0c8a08
+		summarizeBy: sum
+		sourceColumn: reconciliation_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_daily_workload
+		dataType: double
+		lineageTag: 43ce888c-e8e1-4b52-ba32-280d3d0db418
+		summarizeBy: sum
+		sourceColumn: avg_daily_workload
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition tbl_phase_kpis = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_phase_kpis", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"phase", type text}, {"days", Int64.Type}, {"total_transfers", Int64.Type}, {"total_matched", Int64.Type}, {"total_unmatched", Int64.Type}, {"unmatched_rate", type number}, {"reconciliation_rate", type number}, {"avg_daily_workload", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

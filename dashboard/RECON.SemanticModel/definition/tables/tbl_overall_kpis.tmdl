@@ -1,0 +1,81 @@
+table tbl_overall_kpis
+	lineageTag: f4c87991-1dcd-4ca1-9576-c93ac8af1e56
+
+	column total_days
+		dataType: int64
+		formatString: 0
+		lineageTag: a61c5c3f-3885-4640-8a9a-9599a2057604
+		summarizeBy: sum
+		sourceColumn: total_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_transfers
+		dataType: int64
+		formatString: 0
+		lineageTag: 0ad1313b-e8b0-4334-9318-2d1d4a1943d6
+		summarizeBy: sum
+		sourceColumn: total_transfers
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_matched
+		dataType: int64
+		formatString: 0
+		lineageTag: 6fbb02ab-db2c-432d-8822-06d3cc004153
+		summarizeBy: sum
+		sourceColumn: total_matched
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_unmatched
+		dataType: int64
+		formatString: 0
+		lineageTag: a7d11601-5eae-48b5-9b2c-ff8401d84599
+		summarizeBy: sum
+		sourceColumn: total_unmatched
+
+		annotation SummarizationSetBy = Automatic
+
+	column overall_unmatched_rate
+		dataType: double
+		lineageTag: ec4ba59b-aa75-4796-94ea-3faf265972f5
+		summarizeBy: sum
+		sourceColumn: overall_unmatched_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column overall_reconciliation_rate
+		dataType: double
+		lineageTag: bf118c47-6ec7-4a6f-814e-004c913962f2
+		summarizeBy: sum
+		sourceColumn: overall_reconciliation_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_daily_workload
+		dataType: double
+		lineageTag: 9e05a938-7d70-430e-80a7-cc3d3e073133
+		summarizeBy: sum
+		sourceColumn: avg_daily_workload
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition tbl_overall_kpis = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_overall_kpis", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"total_days", Int64.Type}, {"total_transfers", Int64.Type}, {"total_matched", Int64.Type}, {"total_unmatched", Int64.Type}, {"overall_unmatched_rate", type number}, {"overall_reconciliation_rate", type number}, {"avg_daily_workload", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

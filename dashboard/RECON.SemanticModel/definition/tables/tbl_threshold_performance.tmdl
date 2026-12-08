@@ -1,0 +1,143 @@
+table tbl_threshold_performance
+	lineageTag: 78b7e6b7-23b3-411d-bc97-e42a0a9634b0
+
+	column reference_id
+		dataType: string
+		lineageTag: 4f6a4154-1269-4c24-bc25-a20b9d9869a4
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigma_multiplier
+		dataType: double
+		lineageTag: 958daf03-dd02-453d-86fc-3104dd66dd85
+		summarizeBy: sum
+		sourceColumn: sigma_multiplier
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_false_positive_rate
+		dataType: double
+		lineageTag: 4a4f662e-6330-4411-a776-2042de16b61f
+		summarizeBy: sum
+		sourceColumn: average_false_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column maximum_false_positive_rate
+		dataType: double
+		lineageTag: 2e1f3bf7-5dd4-4c11-a169-be2074494ab8
+		summarizeBy: sum
+		sourceColumn: maximum_false_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column moderate_detection_rate
+		dataType: double
+		lineageTag: 27bf1e14-2184-42f1-b0e2-c95c418dff35
+		summarizeBy: sum
+		sourceColumn: moderate_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column severe_detection_rate
+		dataType: double
+		lineageTag: b76bcded-f384-4611-89dc-11d9329e34f8
+		summarizeBy: sum
+		sourceColumn: severe_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_detection_rate
+		dataType: double
+		lineageTag: 738f5f48-12cc-4f46-a765-491abfbdfab7
+		summarizeBy: sum
+		sourceColumn: average_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column minimum_detection_rate
+		dataType: double
+		lineageTag: 47bc2d94-5faf-4f26-a5af-d8c6a5214c9e
+		summarizeBy: sum
+		sourceColumn: minimum_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column specificity
+		dataType: double
+		lineageTag: 479728cf-9794-4a7e-8084-18ab6de9fc61
+		summarizeBy: sum
+		sourceColumn: specificity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column false_negative_rate
+		dataType: double
+		lineageTag: 1e339faa-a336-4c36-bf4d-2ee7b9e01119
+		summarizeBy: sum
+		sourceColumn: false_negative_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column balanced_accuracy
+		dataType: double
+		lineageTag: 754e84c6-ec57-495f-894b-a2e155aa2ac4
+		summarizeBy: sum
+		sourceColumn: balanced_accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column youden_index
+		dataType: double
+		lineageTag: de2a2ad8-9b84-483b-8a0a-60d8fe9533b0
+		summarizeBy: sum
+		sourceColumn: youden_index
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_false_alerts_per_10000
+		dataType: double
+		lineageTag: b4e4b043-a60c-4c4a-a7ae-aa5492924fac
+		summarizeBy: sum
+		sourceColumn: expected_false_alerts_per_10000
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition tbl_threshold_performance = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_threshold_performance", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"reference_id", type text}, {"sigma_multiplier", type number}, {"average_false_positive_rate", type number}, {"maximum_false_positive_rate", type number}, {"moderate_detection_rate", type number}, {"severe_detection_rate", type number}, {"average_detection_rate", type number}, {"minimum_detection_rate", type number}, {"specificity", type number}, {"false_negative_rate", type number}, {"balanced_accuracy", type number}, {"youden_index", type number}, {"expected_false_alerts_per_10000", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

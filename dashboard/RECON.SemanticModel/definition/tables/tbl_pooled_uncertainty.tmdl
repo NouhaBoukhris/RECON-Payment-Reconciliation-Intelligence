@@ -1,0 +1,146 @@
+table tbl_pooled_uncertainty
+	lineageTag: 8326a43c-5221-4728-b59e-d9011a86bf11
+
+	column reference_id
+		dataType: string
+		lineageTag: 91be0845-31ee-4f8b-a7b8-817f83c50d78
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric
+		dataType: string
+		lineageTag: 9138d965-c6fc-4d98-91bd-738c789b6cef
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column scenarios
+		dataType: int64
+		formatString: 0
+		lineageTag: d9dbf17a-78ee-4f0f-aed1-29675f123432
+		summarizeBy: sum
+		sourceColumn: scenarios
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_trials
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c080620-b889-4ca9-a902-93a9f581508b
+		summarizeBy: sum
+		sourceColumn: total_trials
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_successes
+		dataType: int64
+		formatString: 0
+		lineageTag: 6d55be3c-e6ca-4d7d-9d56-a9c91bdbc9d8
+		summarizeBy: sum
+		sourceColumn: total_successes
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimate
+		dataType: double
+		lineageTag: f28489ed-2afe-4aae-9b0e-39196d664cd9
+		summarizeBy: sum
+		sourceColumn: estimate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column theoretical_probability
+		dataType: double
+		lineageTag: f2e0045d-aaca-40a8-a64d-a013412fc148
+		summarizeBy: sum
+		sourceColumn: theoretical_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column monte_carlo_variance
+		dataType: double
+		lineageTag: ad0ac878-1b38-4a9b-9790-acc42811b634
+		summarizeBy: sum
+		sourceColumn: monte_carlo_variance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column monte_carlo_se
+		dataType: double
+		lineageTag: 5d1b7a22-8114-4bc3-9b8f-9d89667e9b76
+		summarizeBy: sum
+		sourceColumn: monte_carlo_se
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_lower
+		dataType: double
+		lineageTag: 4a640ec3-0579-4d97-8fd3-e74623019547
+		summarizeBy: sum
+		sourceColumn: ci_lower
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_upper
+		dataType: double
+		lineageTag: 5f35058c-4901-4353-a08c-872439bee1c8
+		summarizeBy: sum
+		sourceColumn: ci_upper
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column interval_width_pp
+		dataType: double
+		lineageTag: ac7eecba-4b8d-4824-ac74-447a17c576ff
+		summarizeBy: sum
+		sourceColumn: interval_width_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column confidence_level
+		dataType: double
+		lineageTag: d22912d7-a577-480d-9b60-fb34f341d5fe
+		summarizeBy: sum
+		sourceColumn: confidence_level
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column interval_method
+		dataType: string
+		lineageTag: efd20e65-f05c-4399-9571-40f21fa80024
+		summarizeBy: none
+		sourceColumn: interval_method
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_pooled_uncertainty = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_pooled_uncertainty", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"reference_id", type text}, {"metric", type text}, {"scenarios", Int64.Type}, {"total_trials", Int64.Type}, {"total_successes", Int64.Type}, {"estimate", type number}, {"theoretical_probability", type number}, {"monte_carlo_variance", type number}, {"monte_carlo_se", type number}, {"ci_lower", type number}, {"ci_upper", type number}, {"interval_width_pp", type number}, {"confidence_level", type number}, {"interval_method", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

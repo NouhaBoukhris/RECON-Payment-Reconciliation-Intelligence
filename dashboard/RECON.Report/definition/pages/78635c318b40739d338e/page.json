@@ -1,0 +1,83 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+    "name": "78635c318b40739d338e",
+    "displayName": "03 | Operational Monitoring",
+    "displayOption": "FitToPage",
+    "height": 900,
+    "width": 1600,
+    "objects": {
+        "background": [
+            {
+                "properties": {
+                    "color": {
+                        "solid": {
+                            "color": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "'#F4F6F9'"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "transparency": {
+                        "expr": {
+                            "Literal": {
+                                "Value": "0D"
+                            }
+                        }
+                    }
+                }
+            }
+        ],
+        "outspace": [
+            {
+                "properties": {
+                    "color": {
+                        "solid": {
+                            "color": {
+                                "expr": {
+                                    "Literal": {
+                                        "Value": "'#F4F6F9'"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        ]
+    },
+    "visualInteractions": [
+        {
+            "source": "26fb9302fcb5de5b0bf7",
+            "target": "e718747e8406c90cd891",
+            "type": "DataFilter"
+        },
+        {
+            "source": "26fb9302fcb5de5b0bf7",
+            "target": "a6d05fef56059fa6b258",
+            "type": "DataFilter"
+        },
+        {
+            "source": "26fb9302fcb5de5b0bf7",
+            "target": "206e235f2d8d5b53cc62",
+            "type": "DataFilter"
+        },
+        {
+            "source": "26fb9302fcb5de5b0bf7",
+            "target": "c19bcd649d17545b2b9b",
+            "type": "DataFilter"
+        },
+        {
+            "source": "26fb9302fcb5de5b0bf7",
+            "target": "e4df7044637f148ccea9",
+            "type": "DataFilter"
+        },
+        {
+            "source": "26fb9302fcb5de5b0bf7",
+            "target": "bea6f00ae026d0262ff8",
+            "type": "DataFilter"
+        }
+    ]
+}

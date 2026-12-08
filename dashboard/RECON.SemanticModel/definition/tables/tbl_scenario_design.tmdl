@@ -1,0 +1,105 @@
+table tbl_scenario_design
+	lineageTag: d852665c-7c3c-498b-bee3-6b243fb586cc
+
+	column scenario_id
+		dataType: string
+		lineageTag: c885bf15-db9f-4602-bf68-12c16f8c1271
+		summarizeBy: none
+		sourceColumn: scenario_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume_condition
+		dataType: string
+		lineageTag: 356c5e03-4955-4c68-9d12-864b1c9e8357
+		summarizeBy: none
+		sourceColumn: volume_condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column process_condition
+		dataType: string
+		lineageTag: 23677c7c-25f7-4055-9d55-a4074ac15116
+		summarizeBy: none
+		sourceColumn: process_condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column true_probability
+		dataType: double
+		lineageTag: 3e594c1c-58c2-4390-beb2-f7b81bbea4b9
+		summarizeBy: sum
+		sourceColumn: true_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column transfers_due
+		dataType: int64
+		formatString: 0
+		lineageTag: e2b15cab-ab08-4243-8209-b46ad98a1eef
+		summarizeBy: sum
+		sourceColumn: transfers_due
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_deteriorated
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3ef373ee-7ceb-4bd0-959f-d2bb246ac6ea
+		summarizeBy: none
+		sourceColumn: is_deteriorated
+
+		annotation SummarizationSetBy = Automatic
+
+	column replications
+		dataType: int64
+		formatString: 0
+		lineageTag: 8509f05b-a76d-4207-811c-0d41f795c829
+		summarizeBy: sum
+		sourceColumn: replications
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_unmatched
+		dataType: int64
+		formatString: 0
+		lineageTag: c712eb24-3c1f-4859-b577-515cc22140de
+		summarizeBy: sum
+		sourceColumn: expected_unmatched
+
+		annotation SummarizationSetBy = Automatic
+
+	column theoretical_count_sd
+		dataType: double
+		lineageTag: 4b87d82b-3679-4bdc-9c1d-f07aabe85765
+		summarizeBy: sum
+		sourceColumn: theoretical_count_sd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column theoretical_rate_sd
+		dataType: double
+		lineageTag: c5dcc75d-b2ab-4274-ba8e-e9809f28ee8a
+		summarizeBy: sum
+		sourceColumn: theoretical_rate_sd
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition tbl_scenario_design = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_scenario_design", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"scenario_id", type text}, {"volume_condition", type text}, {"process_condition", type text}, {"true_probability", type number}, {"transfers_due", Int64.Type}, {"is_deteriorated", type logical}, {"replications", Int64.Type}, {"expected_unmatched", Int64.Type}, {"theoretical_count_sd", type number}, {"theoretical_rate_sd", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

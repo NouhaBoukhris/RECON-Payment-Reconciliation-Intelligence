@@ -1,0 +1,2 @@
+monitoring_days,statistical_investigation_days,capacity_review_days,combined_escalation_days,total_action_days,routine_monitoring_days,action_rate,total_capacity_excess,maximum_capacity_utilization
+20,1,1,0,2,18,0.1,20,1.5

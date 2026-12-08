@@ -1,0 +1,13 @@
+reference_id,process_condition,target_detection_rate,first_crossing_volume,first_crossing_power,sustained_required_volume,sustained_minimum_power,maximum_evaluated_volume,additional_sustained_volume,target_status
+Estimated,Moderate deterioration,0.8,1765,0.8000842329593676,1849,0.8006561227567441,10000,84,Achieved
+Estimated,Moderate deterioration,0.9,2275,0.900518823045679,2360,0.9005657866225156,10000,85,Achieved
+Estimated,Moderate deterioration,0.95,2719,0.9502058384216566,2805,0.9502633913540808,10000,86,Achieved
+Known,Moderate deterioration,0.8,1177,0.8006360806343145,1262,0.8016068287697286,10000,85,Achieved
+Known,Moderate deterioration,0.9,1527,0.900829158061369,1591,0.9002529032499185,10000,64,Achieved
+Known,Moderate deterioration,0.95,1832,0.95026546363406,1897,0.950031235710877,10000,65,Achieved
+Estimated,Severe deterioration,0.8,398,0.8021945274126662,429,0.802450678695966,10000,31,Achieved
+Estimated,Severe deterioration,0.9,528,0.9015151541946556,560,0.9019408212108164,10000,32,Achieved
+Estimated,Severe deterioration,0.95,641,0.9500750284189284,674,0.95073401536496,10000,33,Achieved
+Known,Severe deterioration,0.8,320,0.8013654311685172,351,0.8005650632573433,10000,31,Achieved
+Known,Severe deterioration,0.9,416,0.9019184999579718,448,0.9014240476162306,10000,32,Achieved
+Known,Severe deterioration,0.95,511,0.9508694626637428,544,0.950987691768397,10000,33,Achieved

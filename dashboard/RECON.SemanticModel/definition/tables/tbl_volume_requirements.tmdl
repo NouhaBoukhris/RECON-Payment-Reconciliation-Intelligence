@@ -1,0 +1,105 @@
+table tbl_volume_requirements
+	lineageTag: a50fbed6-a883-4e69-884d-94dafb9c147b
+
+	column reference_id
+		dataType: string
+		lineageTag: 78207f5a-fb78-4575-ae1d-b8fa4fea4fa4
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column process_condition
+		dataType: string
+		lineageTag: 04ff2364-9886-4d1d-9958-5cff2599bf9d
+		summarizeBy: none
+		sourceColumn: process_condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_detection_rate
+		dataType: double
+		lineageTag: df139e57-9ad9-409b-8719-956985cbbf2a
+		summarizeBy: sum
+		sourceColumn: target_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column first_crossing_volume
+		dataType: int64
+		formatString: 0
+		lineageTag: e9b47080-12dd-45d3-858a-5a6a8ea7a2d2
+		summarizeBy: sum
+		sourceColumn: first_crossing_volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_crossing_power
+		dataType: double
+		lineageTag: e84977e5-0ca0-4701-a823-c17443f25dc4
+		summarizeBy: sum
+		sourceColumn: first_crossing_power
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sustained_required_volume
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e6cad6b-4758-4b41-bf58-455319ef94e1
+		summarizeBy: sum
+		sourceColumn: sustained_required_volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column sustained_minimum_power
+		dataType: double
+		lineageTag: c92da188-8258-4b05-83b7-86a9b70ee151
+		summarizeBy: sum
+		sourceColumn: sustained_minimum_power
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column maximum_evaluated_volume
+		dataType: int64
+		formatString: 0
+		lineageTag: 963235ee-9b03-4ed2-bbca-e658b824dd6e
+		summarizeBy: sum
+		sourceColumn: maximum_evaluated_volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column additional_sustained_volume
+		dataType: int64
+		formatString: 0
+		lineageTag: 671afaa0-e01c-4d98-b907-56a6a5032b19
+		summarizeBy: sum
+		sourceColumn: additional_sustained_volume
+
+		annotation SummarizationSetBy = Automatic
+
+	column target_status
+		dataType: string
+		lineageTag: 6f112b25-99f0-4a61-bd34-60f45d63fb03
+		summarizeBy: none
+		sourceColumn: target_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_volume_requirements = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_volume_requirements", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"reference_id", type text}, {"process_condition", type text}, {"target_detection_rate", type number}, {"first_crossing_volume", Int64.Type}, {"first_crossing_power", type number}, {"sustained_required_volume", Int64.Type}, {"sustained_minimum_power", type number}, {"maximum_evaluated_volume", Int64.Type}, {"additional_sustained_volume", Int64.Type}, {"target_status", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

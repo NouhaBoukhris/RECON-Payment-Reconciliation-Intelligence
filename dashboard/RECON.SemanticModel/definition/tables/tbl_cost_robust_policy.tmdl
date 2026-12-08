@@ -1,0 +1,140 @@
+table tbl_cost_robust_policy
+	lineageTag: 93b1c694-bda8-4802-b8e5-316dcf1da690
+
+	measure 'Robust Policy Sigma' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_cost_robust_policy'[sigma_multiplier]
+			        )
+			```
+		lineageTag: d323f396-ffe0-4432-a69f-43e873ce6e1b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Robust Economic Scenarios' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_cost_robust_policy'[economic_scenarios]
+			        )
+			```
+		formatString: 0
+		lineageTag: 8114219f-3bc8-4544-956a-688ada63a371
+
+	measure 'Robust Optimal Scenarios' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_cost_robust_policy'[optimal_scenarios]
+			        )
+			```
+		formatString: 0
+		lineageTag: 607a45de-56f6-4430-90f4-94279f7ac3a4
+
+	measure 'Robust Optimal Scenario Rate' = ```
+			
+			        DIVIDE(
+			            [Robust Optimal Scenarios],
+			            [Robust Economic Scenarios]
+			        )
+			```
+		lineageTag: d36210c3-d191-40e6-8973-fb976378d942
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Robust Average Annual Regret' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_cost_robust_policy'[average_annual_regret]
+			        )
+			```
+		lineageTag: f5e1b25e-bdff-46bf-bc55-59db1ac08b67
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Robust Maximum Annual Regret' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_cost_robust_policy'[maximum_annual_regret]
+			        )
+			```
+		lineageTag: 64098e95-4f21-4433-8244-4a9cda962912
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sigma_multiplier
+		dataType: double
+		lineageTag: 8b20c6a0-3e17-4b47-a7b8-9712e8517c7a
+		summarizeBy: sum
+		sourceColumn: sigma_multiplier
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column economic_scenarios
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f0bc067-d3ab-4264-9993-10a537cfa791
+		summarizeBy: sum
+		sourceColumn: economic_scenarios
+
+		annotation SummarizationSetBy = Automatic
+
+	column average_annual_cost
+		dataType: double
+		lineageTag: 19147210-e74b-401e-974e-707e8c04be78
+		summarizeBy: sum
+		sourceColumn: average_annual_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_annual_regret
+		dataType: double
+		lineageTag: d503b717-43fa-4467-837c-9b552dbd8027
+		summarizeBy: sum
+		sourceColumn: average_annual_regret
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column maximum_annual_regret
+		dataType: double
+		lineageTag: 252828a7-7993-4947-aba9-7184e32d57d9
+		summarizeBy: sum
+		sourceColumn: maximum_annual_regret
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column optimal_scenarios
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c01163a-e38c-4cf7-9f18-977968f6a099
+		summarizeBy: sum
+		sourceColumn: optimal_scenarios
+
+		annotation SummarizationSetBy = Automatic
+
+	column selection_method
+		dataType: string
+		lineageTag: 93062b79-5bb4-4c2f-8fde-09274a2f5b5f
+		summarizeBy: none
+		sourceColumn: selection_method
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_cost_robust_policy = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_cost_robust_policy", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"sigma_multiplier", type number}, {"economic_scenarios", Int64.Type}, {"average_annual_cost", type number}, {"average_annual_regret", type number}, {"maximum_annual_regret", type number}, {"optimal_scenarios", Int64.Type}, {"selection_method", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

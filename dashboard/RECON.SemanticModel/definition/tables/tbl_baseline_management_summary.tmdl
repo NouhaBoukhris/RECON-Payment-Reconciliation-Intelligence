@@ -1,0 +1,103 @@
+table tbl_baseline_management_summary
+	lineageTag: c63bf8a5-a229-41e7-85bb-b0e35ac8337f
+
+	column baseline_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 8aab5f94-9edd-4332-b60d-c8110a2e82d8
+		summarizeBy: sum
+		sourceColumn: baseline_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column baseline_payments
+		dataType: int64
+		formatString: 0
+		lineageTag: dc1e5789-9a6f-494b-bd48-a775a03cb952
+		summarizeBy: sum
+		sourceColumn: baseline_payments
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_high_signal_rate
+		dataType: double
+		lineageTag: 6645ed38-b3a3-4f44-b7a9-ef68caefa572
+		summarizeBy: sum
+		sourceColumn: expected_high_signal_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lower_performance_95
+		dataType: double
+		lineageTag: b4515213-6b3d-4701-83b7-544a98c46a71
+		summarizeBy: sum
+		sourceColumn: lower_performance_95
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column upper_performance_95
+		dataType: double
+		lineageTag: 26ab2000-9974-4915-b1ea-7e3cc5f4dc61
+		summarizeBy: sum
+		sourceColumn: upper_performance_95
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column known_reference_probability
+		dataType: double
+		lineageTag: 238fbd54-04da-426e-9f03-0d3fb5d63a0a
+		summarizeBy: sum
+		sourceColumn: known_reference_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column observed_reference_probability
+		dataType: double
+		lineageTag: d9a341eb-6631-4284-8fcf-2f9243d47c3d
+		summarizeBy: sum
+		sourceColumn: observed_reference_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column performance_interval_width_pp
+		dataType: double
+		lineageTag: 17034ef1-0e9d-43cf-b299-479951c7eb92
+		summarizeBy: sum
+		sourceColumn: performance_interval_width_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column probability_90_percent_target
+		dataType: double
+		lineageTag: 01e449cd-7f7d-45fe-aeab-3671b6906930
+		summarizeBy: sum
+		sourceColumn: probability_90_percent_target
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition tbl_baseline_management_summary = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_baseline_management_summary", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"baseline_days", Int64.Type}, {"baseline_payments", Int64.Type}, {"expected_high_signal_rate", type number}, {"lower_performance_95", type number}, {"upper_performance_95", type number}, {"known_reference_probability", type number}, {"observed_reference_probability", type number}, {"performance_interval_width_pp", type number}, {"probability_90_percent_target", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

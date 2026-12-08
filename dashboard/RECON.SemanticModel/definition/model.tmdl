@@ -1,0 +1,58 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["tbl_executive_kpis","tbl_executive_findings","tbl_daily_monitoring","tbl_action_days","tbl_overall_kpis","tbl_phase_kpis","tbl_management_kpis","tbl_scenario_design","tbl_reference_design","tbl_experiment_summary","tbl_performance_by_scenario","tbl_performance_by_volume","tbl_performance_overall","tbl_performance_reference_comparison","tbl_scenario_uncertainty","tbl_pooled_uncertainty","tbl_paired_scenario_uncertainty","tbl_paired_pooled_uncertainty","tbl_volume_requirements","tbl_volume_requirement_comparison","tbl_baseline_performance_summary","tbl_baseline_target_reliability","tbl_baseline_management_summary","tbl_threshold_performance","tbl_threshold_optimal_configurations","tbl_threshold_management_summary","tbl_threshold_policy_comparison","tbl_optimized_scenario_comparison","tbl_cost_management_summary","tbl_cost_recommended_policy","tbl_cost_constraint_tradeoff","tbl_cost_robust_policy","tbl_economic_policy_comparison","tbl_economic_robustness","tbl_figure_catalog","tbl_quality_register","tbl_historical_quality","tbl_analytical_validation"]
+
+annotation PBI_ProTooling = ["WebModelingEdit","DaxQueryView_Desktop"]
+
+ref table tbl_executive_kpis
+ref table tbl_executive_findings
+ref table tbl_daily_monitoring
+ref table DateTableTemplate_0aee603b-fb1e-4049-bfcd-bf353ae3bcd6
+ref table LocalDateTable_7801515a-e23d-4c3c-9af2-d167a2cf9206
+ref table tbl_action_days
+ref table LocalDateTable_06fc0db0-9b15-4662-b131-55ac85b2bb8e
+ref table tbl_overall_kpis
+ref table tbl_phase_kpis
+ref table tbl_management_kpis
+ref table tbl_scenario_design
+ref table tbl_reference_design
+ref table tbl_experiment_summary
+ref table tbl_performance_by_scenario
+ref table tbl_performance_by_volume
+ref table tbl_performance_overall
+ref table tbl_performance_reference_comparison
+ref table tbl_scenario_uncertainty
+ref table tbl_pooled_uncertainty
+ref table tbl_paired_scenario_uncertainty
+ref table tbl_paired_pooled_uncertainty
+ref table tbl_volume_requirements
+ref table tbl_volume_requirement_comparison
+ref table tbl_baseline_performance_summary
+ref table tbl_baseline_target_reliability
+ref table tbl_baseline_management_summary
+ref table tbl_threshold_performance
+ref table tbl_threshold_optimal_configurations
+ref table tbl_threshold_management_summary
+ref table tbl_threshold_policy_comparison
+ref table tbl_optimized_scenario_comparison
+ref table tbl_cost_management_summary
+ref table tbl_cost_recommended_policy
+ref table tbl_cost_constraint_tradeoff
+ref table tbl_cost_robust_policy
+ref table tbl_economic_policy_comparison
+ref table tbl_economic_robustness
+ref table tbl_figure_catalog
+ref table tbl_quality_register
+ref table tbl_historical_quality
+ref table tbl_analytical_validation
+ref table 'Economic Policy Display'
+
+ref expression WorkbookPath

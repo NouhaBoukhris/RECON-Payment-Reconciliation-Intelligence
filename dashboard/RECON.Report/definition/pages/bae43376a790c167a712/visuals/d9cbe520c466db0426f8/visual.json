@@ -1,0 +1,40 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+    "name": "d9cbe520c466db0426f8",
+    "position": {
+        "x": 944,
+        "y": 356,
+        "width": 595,
+        "height": 171,
+        "z": 3060,
+        "tabOrder": 3802
+    },
+    "visual": {
+        "visualType": "textbox",
+        "drillFilterOtherVisuals": true,
+        "objects": {
+            "general": [
+                {
+                    "properties": {
+                        "paragraphs": [
+                            {
+                                "textRuns": [
+                                    {
+                                        "value": "The recommended threshold lowers modeled cost relative to conventional monitoring. Its worst-case false-positive rate sits just below the ceiling, so a change in operating conditions warrants a fresh check.",
+                                        "textStyle": {
+                                            "fontFamily": "Segoe UI",
+                                            "fontSize": "14pt",
+                                            "color": "#334B60",
+                                            "fontWeight": "normal"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {}
+    }
+}

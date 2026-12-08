@@ -1,0 +1,62 @@
+table 'Economic Policy Display'
+	lineageTag: b44da29a-4ab5-49f5-814a-bbe2f2985746
+
+	measure 'Annual Cost by Policy' = ```
+			
+			        SWITCH(
+			            SELECTEDVALUE('Economic Policy Display'[Policy]),
+			            "Conventional", [Conventional Annual Cost],
+			            "Recommended", [Recommended Annual Cost],
+			            BLANK()
+			        )
+			```
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 27d04cbf-773f-4c74-97d9-4b5564ce3b48
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Economic Policy Color' = ```
+			
+			        SWITCH(
+			            SELECTEDVALUE('Economic Policy Display'[Policy]),
+			            "Conventional", "#94A3B8",
+			            "Recommended", "#0D9488",
+			            "#94A3B8"
+			        )
+			```
+		lineageTag: 8e7d02ac-b31a-49e1-94aa-88319ee16c29
+
+	column Policy
+		lineageTag: e50baf44-4ca1-4081-8b85-106fbfa75e3c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Policy]
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sort Order'
+		formatString: 0
+		lineageTag: 585bd54e-698c-4333-bb14-1c247546bb80
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Sort Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Economic Policy Display' = calculated
+		mode: import
+		source = ```
+				
+				DATATABLE(
+				    "Policy", STRING,
+				    "Sort Order", INTEGER,
+				    {
+				        {"Conventional", 1},
+				        {"Recommended", 2}
+				    }
+				)
+				
+				```
+
+	annotation PBI_Id = d2fdaf303cea4053ad8cad5125b8fd7d
+

@@ -1,0 +1,110 @@
+table tbl_threshold_optimal_configurations
+	lineageTag: ca2fcb88-7d8a-48a0-a7d8-14c074119360
+
+	column reference_id
+		dataType: string
+		lineageTag: 3e1a99cb-b4c4-4d95-9e1e-6635010dc67a
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column false_positive_limit
+		dataType: double
+		lineageTag: 5407a15b-5201-4d79-a98c-5de443bd1aa3
+		summarizeBy: sum
+		sourceColumn: false_positive_limit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column optimal_sigma
+		dataType: double
+		lineageTag: e21be257-b97f-43ab-9ce8-9cb7b63dbb4e
+		summarizeBy: sum
+		sourceColumn: optimal_sigma
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_detection_rate
+		dataType: double
+		lineageTag: 390c6c22-27a4-4454-b3a5-65e9f5d18a5f
+		summarizeBy: sum
+		sourceColumn: average_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column minimum_detection_rate
+		dataType: double
+		lineageTag: 7c13f0e0-aa25-45d5-8567-125de0aeca39
+		summarizeBy: sum
+		sourceColumn: minimum_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_false_positive_rate
+		dataType: double
+		lineageTag: 01812e24-0305-4549-b52b-784013c5b786
+		summarizeBy: sum
+		sourceColumn: average_false_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column maximum_false_positive_rate
+		dataType: double
+		lineageTag: b5f7ac84-ca85-426e-80e4-fae747a7603f
+		summarizeBy: sum
+		sourceColumn: maximum_false_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column balanced_accuracy
+		dataType: double
+		lineageTag: cc5bd309-84af-419a-b724-b8ac11d5cb44
+		summarizeBy: sum
+		sourceColumn: balanced_accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column feasible_configurations
+		dataType: int64
+		formatString: 0
+		lineageTag: 4d51c6bf-5dec-4ce8-b4f3-2e252cd33663
+		summarizeBy: sum
+		sourceColumn: feasible_configurations
+
+		annotation SummarizationSetBy = Automatic
+
+	column optimization_status
+		dataType: string
+		lineageTag: df5c2ded-e6e6-457e-8a3e-3bc859f139e2
+		summarizeBy: none
+		sourceColumn: optimization_status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_threshold_optimal_configurations = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_threshold_optimal_configurations", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"reference_id", type text}, {"false_positive_limit", type number}, {"optimal_sigma", type number}, {"average_detection_rate", type number}, {"minimum_detection_rate", type number}, {"average_false_positive_rate", type number}, {"maximum_false_positive_rate", type number}, {"balanced_accuracy", type number}, {"feasible_configurations", Int64.Type}, {"optimization_status", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,8 @@
+metric_id,expected_value,actual_value,passed,status
+case_days,50,50,TRUE,PASS
+case_payments,26500,26500,TRUE,PASS
+case_unmatched,881,881,TRUE,PASS
+simulated_days,300000,300000,TRUE,PASS
+monitoring_evaluations,600000,600000,TRUE,PASS
+recommended_sigma,2.9,2.9,TRUE,PASS
+optimal_scenarios,32,32,TRUE,PASS

@@ -1,0 +1,896 @@
+DEFINE
+
+MEASURE 'Economic Policy Display'[Annual Cost by Policy] =
+SWITCH(
+            SELECTEDVALUE('Economic Policy Display'[Policy]),
+            "Conventional", [Conventional Annual Cost],
+            "Recommended", [Recommended Annual Cost],
+            BLANK()
+        )
+
+MEASURE 'Economic Policy Display'[Economic Policy Color] =
+SWITCH(
+            SELECTEDVALUE('Economic Policy Display'[Policy]),
+            "Conventional", "#94A3B8",
+            "Recommended", "#0D9488",
+            "#94A3B8"
+        )
+
+MEASURE 'tbl_analytical_validation'[QA Analytical Validation Entries] =
+COUNTROWS('tbl_analytical_validation')
+
+MEASURE 'tbl_cost_management_summary'[Economic Annual Savings] =
+SELECTEDVALUE(
+            'tbl_cost_management_summary'[annual_savings_vs_standard]
+        )
+
+MEASURE 'tbl_cost_management_summary'[Economic Expected Annual Cost] =
+SELECTEDVALUE(
+            'tbl_cost_management_summary'[expected_annual_cost]
+        )
+
+MEASURE 'tbl_cost_management_summary'[Economic Policy Sigma] =
+SELECTEDVALUE(
+            'tbl_cost_management_summary'[sigma_multiplier]
+        )
+
+MEASURE 'tbl_cost_management_summary'[Economic Relative Savings] =
+SELECTEDVALUE(
+            'tbl_cost_management_summary'[relative_savings_vs_standard]
+        )
+
+MEASURE 'tbl_cost_management_summary'[Economic Weighted Detection] =
+SELECTEDVALUE(
+            'tbl_cost_management_summary'[weighted_detection_rate]
+        )
+
+MEASURE 'tbl_cost_recommended_policy'[Calculated Relative Savings] =
+DIVIDE(
+            [Recommended Annual Savings],
+            [Conventional Annual Cost]
+        )
+
+MEASURE 'tbl_cost_recommended_policy'[Conventional Annual Cost] =
+[Recommended Annual Cost]
+            + [Recommended Annual Savings]
+
+MEASURE 'tbl_cost_recommended_policy'[Economic Savings Validation] =
+IF(
+            ABS(
+                [Calculated Relative Savings]
+                    - [Recommended Relative Savings]
+            ) < 0.00000001,
+            "PASS",
+            "FAIL"
+        )
+
+MEASURE 'tbl_cost_recommended_policy'[Expected Monthly Savings] =
+DIVIDE(
+            [Recommended Annual Savings],
+            12
+        )
+
+MEASURE 'tbl_cost_recommended_policy'[Recommended Annual Cost] =
+SELECTEDVALUE(
+            'tbl_cost_recommended_policy'[expected_annual_cost]
+        )
+
+MEASURE 'tbl_cost_recommended_policy'[Recommended Annual Savings] =
+SELECTEDVALUE(
+            'tbl_cost_recommended_policy'[annual_savings_vs_standard]
+        )
+
+MEASURE 'tbl_cost_recommended_policy'[Recommended Economic Sigma] =
+SELECTEDVALUE(
+            'tbl_cost_recommended_policy'[sigma_multiplier]
+        )
+
+MEASURE 'tbl_cost_recommended_policy'[Recommended Relative Savings] =
+SELECTEDVALUE(
+            'tbl_cost_recommended_policy'[relative_savings_vs_standard]
+        )
+
+MEASURE 'tbl_cost_recommended_policy'[Recommended Weighted Detection] =
+SELECTEDVALUE(
+            'tbl_cost_recommended_policy'[weighted_detection_rate]
+        )
+
+MEASURE 'tbl_cost_robust_policy'[Robust Average Annual Regret] =
+SELECTEDVALUE(
+            'tbl_cost_robust_policy'[average_annual_regret]
+        )
+
+MEASURE 'tbl_cost_robust_policy'[Robust Economic Scenarios] =
+SELECTEDVALUE(
+            'tbl_cost_robust_policy'[economic_scenarios]
+        )
+
+MEASURE 'tbl_cost_robust_policy'[Robust Maximum Annual Regret] =
+SELECTEDVALUE(
+            'tbl_cost_robust_policy'[maximum_annual_regret]
+        )
+
+MEASURE 'tbl_cost_robust_policy'[Robust Optimal Scenario Rate] =
+DIVIDE(
+            [Robust Optimal Scenarios],
+            [Robust Economic Scenarios]
+        )
+
+MEASURE 'tbl_cost_robust_policy'[Robust Optimal Scenarios] =
+SELECTEDVALUE(
+            'tbl_cost_robust_policy'[optimal_scenarios]
+        )
+
+MEASURE 'tbl_cost_robust_policy'[Robust Policy Sigma] =
+SELECTEDVALUE(
+            'tbl_cost_robust_policy'[sigma_multiplier]
+        )
+
+MEASURE 'tbl_daily_monitoring'[Average Daily Volume] =
+DIVIDE(
+            [Total Eligible Payments],
+            [Total Observation Days]
+        )
+
+MEASURE 'tbl_daily_monitoring'[Average Daily Workload] =
+DIVIDE(
+            [Total Unmatched Payments],
+            [Total Observation Days]
+        )
+
+MEASURE 'tbl_daily_monitoring'[Baseline Eligible Payments] =
+CALCULATE(
+            [Total Eligible Payments],
+            'tbl_daily_monitoring'[phase] = "Baseline"
+        )
+
+MEASURE 'tbl_daily_monitoring'[Baseline Observation Days] =
+CALCULATE(
+            [Total Observation Days],
+            'tbl_daily_monitoring'[phase] = "Baseline"
+        )
+
+MEASURE 'tbl_daily_monitoring'[Baseline Statistical Signals] =
+COALESCE(
+            CALCULATE(
+                COUNTROWS('tbl_daily_monitoring'),
+                'tbl_daily_monitoring'[phase] = "Baseline",
+                FILTER(
+                    'tbl_daily_monitoring',
+                    'tbl_daily_monitoring'[high_signal] = TRUE()
+                    || 'tbl_daily_monitoring'[low_signal] = TRUE()
+                )
+            ),
+            0
+        )
+
+MEASURE 'tbl_daily_monitoring'[Baseline Unmatched Rate] =
+CALCULATE(
+            [Unmatched Payment Rate],
+            REMOVEFILTERS('tbl_daily_monitoring'),
+            'tbl_daily_monitoring'[phase] = "Baseline"
+        )
+
+MEASURE 'tbl_daily_monitoring'[Capacity Exceedance Days] =
+[Capacity Review Days]
+        + [Combined Escalation Days]
+
+MEASURE 'tbl_daily_monitoring'[Capacity Exceedance Rate] =
+DIVIDE(
+            [Capacity Exceedance Days],
+            [Monitoring Observation Days]
+        )
+
+MEASURE 'tbl_daily_monitoring'[Capacity Review Days] =
+COALESCE(
+            CALCULATE(
+                COUNTROWS('tbl_daily_monitoring'),
+                'tbl_daily_monitoring'[phase] = "Monitoring",
+                'tbl_daily_monitoring'[capacity_exceeded] = TRUE(),
+                'tbl_daily_monitoring'[high_signal] = FALSE(),
+                'tbl_daily_monitoring'[low_signal] = FALSE()
+            ),
+            0
+        )
+
+MEASURE 'tbl_daily_monitoring'[Capacity Review Marker] =
+IF(
+            SELECTEDVALUE('tbl_daily_monitoring'[day_id]) = 36,
+            [Daily Observed Rate],
+            BLANK()
+        )
+
+MEASURE 'tbl_daily_monitoring'[Combined Escalation Days] =
+COALESCE(
+            CALCULATE(
+                COUNTROWS('tbl_daily_monitoring'),
+                'tbl_daily_monitoring'[phase] = "Monitoring",
+                'tbl_daily_monitoring'[capacity_exceeded] = TRUE(),
+                FILTER(
+                    'tbl_daily_monitoring',
+                    'tbl_daily_monitoring'[high_signal] = TRUE()
+                    || 'tbl_daily_monitoring'[low_signal] = TRUE()
+                )
+            ),
+            0
+        )
+
+MEASURE 'tbl_daily_monitoring'[Daily Capacity Excess] =
+SELECTEDVALUE(
+            'tbl_daily_monitoring'[capacity_excess]
+        )
+
+MEASURE 'tbl_daily_monitoring'[Daily Capacity Utilization] =
+DIVIDE(
+            [Total Unmatched Payments],
+            [Daily Investigation Capacity]
+        )
+
+MEASURE 'tbl_daily_monitoring'[Daily Investigation Capacity] =
+40
+
+MEASURE 'tbl_daily_monitoring'[Daily Lower Control Limit] =
+SELECTEDVALUE(
+            'tbl_daily_monitoring'[lower_control_limit]
+        )
+
+MEASURE 'tbl_daily_monitoring'[Daily Observed Rate] =
+[Unmatched Payment Rate]
+
+MEASURE 'tbl_daily_monitoring'[Daily Operational Action] =
+SELECTEDVALUE(
+            'tbl_daily_monitoring'[action]
+        )
+
+MEASURE 'tbl_daily_monitoring'[Daily Standardized Deviation] =
+SELECTEDVALUE(
+            'tbl_daily_monitoring'[z_score]
+        )
+
+MEASURE 'tbl_daily_monitoring'[Daily Upper Control Limit] =
+SELECTEDVALUE(
+            'tbl_daily_monitoring'[upper_control_limit]
+        )
+
+MEASURE 'tbl_daily_monitoring'[First Monitoring Signal Day] =
+CALCULATE(
+            MIN('tbl_daily_monitoring'[day_id]),
+            'tbl_daily_monitoring'[phase] = "Monitoring",
+            FILTER(
+                'tbl_daily_monitoring',
+                'tbl_daily_monitoring'[high_signal] = TRUE()
+                || 'tbl_daily_monitoring'[low_signal] = TRUE()
+            )
+        )
+
+MEASURE 'tbl_daily_monitoring'[Maximum Daily Volume] =
+MAX('tbl_daily_monitoring'[transfers_due])
+
+MEASURE 'tbl_daily_monitoring'[Maximum Daily Workload] =
+MAX('tbl_daily_monitoring'[unmatched_count])
+
+MEASURE 'tbl_daily_monitoring'[Maximum Monitoring Capacity Excess] =
+CALCULATE(
+            MAX('tbl_daily_monitoring'[capacity_excess]),
+            'tbl_daily_monitoring'[phase] = "Monitoring"
+        )
+
+MEASURE 'tbl_daily_monitoring'[Maximum Monitoring Capacity Utilization] =
+DIVIDE(
+            [Maximum Monitoring Workload],
+            [Daily Investigation Capacity]
+        )
+
+MEASURE 'tbl_daily_monitoring'[Maximum Monitoring Workload] =
+CALCULATE(
+            MAX('tbl_daily_monitoring'[unmatched_count]),
+            'tbl_daily_monitoring'[phase] = "Monitoring"
+        )
+
+MEASURE 'tbl_daily_monitoring'[Maximum Monitoring Z Score] =
+CALCULATE(
+            MAX('tbl_daily_monitoring'[z_score]),
+            'tbl_daily_monitoring'[phase] = "Monitoring"
+        )
+
+MEASURE 'tbl_daily_monitoring'[Maximum Unmatched Rate] =
+MAX('tbl_daily_monitoring'[unmatched_rate])
+
+MEASURE 'tbl_daily_monitoring'[Monitoring Action Rate] =
+DIVIDE(
+            [Total Action Days],
+            [Monitoring Observation Days]
+        )
+
+MEASURE 'tbl_daily_monitoring'[Monitoring Average Capacity Utilization] =
+DIVIDE(
+            [Monitoring Average Daily Workload],
+            [Daily Investigation Capacity]
+        )
+
+MEASURE 'tbl_daily_monitoring'[Monitoring Average Daily Workload] =
+DIVIDE(
+            [Monitoring Unmatched Payments],
+            [Monitoring Observation Days]
+        )
+
+MEASURE 'tbl_daily_monitoring'[Monitoring Days Within Limits] =
+[Monitoring Observation Days] - [Total Monitoring Signals]
+
+MEASURE 'tbl_daily_monitoring'[Monitoring Eligible Payments] =
+CALCULATE(
+            [Total Eligible Payments],
+            'tbl_daily_monitoring'[phase] = "Monitoring"
+        )
+
+MEASURE 'tbl_daily_monitoring'[Monitoring High Signals] =
+COALESCE(
+            CALCULATE(
+                COUNTROWS('tbl_daily_monitoring'),
+                'tbl_daily_monitoring'[phase] = "Monitoring",
+                'tbl_daily_monitoring'[high_signal] = TRUE()
+            ),
+            0
+        )
+
+MEASURE 'tbl_daily_monitoring'[Monitoring Low Signals] =
+COALESCE(
+            CALCULATE(
+                COUNTROWS('tbl_daily_monitoring'),
+                'tbl_daily_monitoring'[phase] = "Monitoring",
+                'tbl_daily_monitoring'[low_signal] = TRUE()
+            ),
+            0
+        )
+
+MEASURE 'tbl_daily_monitoring'[Monitoring Observation Days] =
+CALCULATE(
+            [Total Observation Days],
+            'tbl_daily_monitoring'[phase] = "Monitoring"
+        )
+
+MEASURE 'tbl_daily_monitoring'[Monitoring Signal Rate] =
+DIVIDE(
+            [Total Monitoring Signals],
+            [Monitoring Observation Days]
+        )
+
+MEASURE 'tbl_daily_monitoring'[Monitoring Unmatched Payments] =
+CALCULATE(
+            [Total Unmatched Payments],
+            'tbl_daily_monitoring'[phase] = "Monitoring"
+        )
+
+MEASURE 'tbl_daily_monitoring'[Monitoring Unmatched Rate] =
+DIVIDE(
+            [Monitoring Unmatched Payments],
+            [Monitoring Eligible Payments]
+        )
+
+MEASURE 'tbl_daily_monitoring'[Reconciliation Rate] =
+DIVIDE(
+            [Total Matched Payments],
+            [Total Eligible Payments]
+        )
+
+MEASURE 'tbl_daily_monitoring'[Routine Monitoring Days] =
+COALESCE(
+            CALCULATE(
+                COUNTROWS('tbl_daily_monitoring'),
+                'tbl_daily_monitoring'[phase] = "Monitoring",
+                'tbl_daily_monitoring'[capacity_exceeded] = FALSE(),
+                'tbl_daily_monitoring'[high_signal] = FALSE(),
+                'tbl_daily_monitoring'[low_signal] = FALSE()
+            ),
+            0
+        )
+
+MEASURE 'tbl_daily_monitoring'[Statistical Investigation Days] =
+COALESCE(
+            CALCULATE(
+                COUNTROWS('tbl_daily_monitoring'),
+                'tbl_daily_monitoring'[phase] = "Monitoring",
+                'tbl_daily_monitoring'[capacity_exceeded] = FALSE(),
+                FILTER(
+                    'tbl_daily_monitoring',
+                    'tbl_daily_monitoring'[high_signal] = TRUE()
+                    || 'tbl_daily_monitoring'[low_signal] = TRUE()
+                )
+            ),
+            0
+        )
+
+MEASURE 'tbl_daily_monitoring'[Statistical Investigation Marker] =
+IF(
+            SELECTEDVALUE('tbl_daily_monitoring'[day_id]) = 43,
+            [Daily Observed Rate],
+            BLANK()
+        )
+
+MEASURE 'tbl_daily_monitoring'[Total Action Days] =
+[Statistical Investigation Days]
+        + [Capacity Review Days]
+        + [Combined Escalation Days]
+
+MEASURE 'tbl_daily_monitoring'[Total Eligible Payments] =
+SUM('tbl_daily_monitoring'[transfers_due])
+
+MEASURE 'tbl_daily_monitoring'[Total Matched Payments] =
+SUM('tbl_daily_monitoring'[matched_count])
+
+MEASURE 'tbl_daily_monitoring'[Total Monitoring Capacity Excess] =
+COALESCE(
+            CALCULATE(
+                SUM('tbl_daily_monitoring'[capacity_excess]),
+                'tbl_daily_monitoring'[phase] = "Monitoring"
+            ),
+            0
+        )
+
+MEASURE 'tbl_daily_monitoring'[Total Monitoring Signals] =
+[Monitoring High Signals] + [Monitoring Low Signals]
+
+MEASURE 'tbl_daily_monitoring'[Total Observation Days] =
+DISTINCTCOUNT('tbl_daily_monitoring'[day_id])
+
+MEASURE 'tbl_daily_monitoring'[Total Unmatched Payments] =
+SUM('tbl_daily_monitoring'[unmatched_count])
+
+MEASURE 'tbl_daily_monitoring'[Unmatched Payment Rate] =
+DIVIDE(
+            [Total Unmatched Payments],
+            [Total Eligible Payments]
+        )
+
+MEASURE 'tbl_executive_kpis'[Executive Annual Cost] =
+CALCULATE(
+            SELECTEDVALUE('tbl_executive_kpis'[value]),
+            'tbl_executive_kpis'[metric_id] = "annual_cost"
+        )
+
+MEASURE 'tbl_executive_kpis'[Executive Annual Savings] =
+CALCULATE(
+            SELECTEDVALUE('tbl_executive_kpis'[value]),
+            'tbl_executive_kpis'[metric_id] = "annual_savings"
+        )
+
+MEASURE 'tbl_executive_kpis'[Executive Baseline Rate] =
+CALCULATE(
+            SELECTEDVALUE('tbl_executive_kpis'[value]),
+            'tbl_executive_kpis'[metric_id] = "baseline_rate"
+        )
+
+MEASURE 'tbl_executive_kpis'[Executive Case Study Days] =
+CALCULATE(
+            SELECTEDVALUE('tbl_executive_kpis'[value]),
+            'tbl_executive_kpis'[metric_id] = "case_days"
+        )
+
+MEASURE 'tbl_executive_kpis'[Executive Economic Detection] =
+CALCULATE(
+            SELECTEDVALUE('tbl_executive_kpis'[value]),
+            'tbl_executive_kpis'[metric_id] = "economic_detection"
+        )
+
+MEASURE 'tbl_executive_kpis'[Executive Eligible Payments] =
+CALCULATE(
+            SELECTEDVALUE('tbl_executive_kpis'[value]),
+            'tbl_executive_kpis'[metric_id] = "case_payments"
+        )
+
+MEASURE 'tbl_executive_kpis'[Executive Maximum FPR] =
+CALCULATE(
+            SELECTEDVALUE('tbl_executive_kpis'[value]),
+            'tbl_executive_kpis'[metric_id] = "maximum_fpr"
+        )
+
+MEASURE 'tbl_executive_kpis'[Executive Maximum Regret] =
+CALCULATE(
+            SELECTEDVALUE('tbl_executive_kpis'[value]),
+            'tbl_executive_kpis'[metric_id] = "maximum_regret"
+        )
+
+MEASURE 'tbl_executive_kpis'[Executive Minimum Detection] =
+CALCULATE(
+            SELECTEDVALUE('tbl_executive_kpis'[value]),
+            'tbl_executive_kpis'[metric_id] = "minimum_detection"
+        )
+
+MEASURE 'tbl_executive_kpis'[Executive Monitoring Evaluations] =
+CALCULATE(
+            SELECTEDVALUE('tbl_executive_kpis'[value]),
+            'tbl_executive_kpis'[metric_id] = "monitoring_evaluations"
+        )
+
+MEASURE 'tbl_executive_kpis'[Executive Optimal Scenarios] =
+CALCULATE(
+            SELECTEDVALUE('tbl_executive_kpis'[value]),
+            'tbl_executive_kpis'[metric_id] = "optimal_scenarios"
+        )
+
+MEASURE 'tbl_executive_kpis'[Executive Recommended Sigma] =
+CALCULATE(
+            SELECTEDVALUE('tbl_executive_kpis'[value]),
+            'tbl_executive_kpis'[metric_id] = "recommended_sigma"
+        )
+
+MEASURE 'tbl_executive_kpis'[Executive Relative Savings] =
+CALCULATE(
+            SELECTEDVALUE('tbl_executive_kpis'[value]),
+            'tbl_executive_kpis'[metric_id] = "relative_savings"
+        )
+
+MEASURE 'tbl_executive_kpis'[Executive Simulated Observations] =
+CALCULATE(
+            SELECTEDVALUE('tbl_executive_kpis'[value]),
+            'tbl_executive_kpis'[metric_id] = "simulated_days"
+        )
+
+MEASURE 'tbl_executive_kpis'[Executive Statistical Detection] =
+CALCULATE(
+            SELECTEDVALUE('tbl_executive_kpis'[value]),
+            'tbl_executive_kpis'[metric_id] = "statistical_detection"
+        )
+
+MEASURE 'tbl_executive_kpis'[Executive Unmatched Payments] =
+CALCULATE(
+            SELECTEDVALUE('tbl_executive_kpis'[value]),
+            'tbl_executive_kpis'[metric_id] = "case_unmatched"
+        )
+
+MEASURE 'tbl_executive_kpis'[QA Executive KPI Count] =
+DISTINCTCOUNT('tbl_executive_kpis'[metric_id])
+
+MEASURE 'tbl_historical_quality'[QA Historical Report Entries] =
+COUNTROWS('tbl_historical_quality')
+
+MEASURE 'tbl_performance_by_scenario'[MC Accuracy] =
+DIVIDE(
+            [MC True Positives] + [MC True Negatives],
+            [MC Evaluated Observations]
+        )
+
+MEASURE 'tbl_performance_by_scenario'[MC Actual Negatives] =
+[MC True Negatives] + [MC False Positives]
+
+MEASURE 'tbl_performance_by_scenario'[MC Actual Positives] =
+[MC True Positives] + [MC False Negatives]
+
+MEASURE 'tbl_performance_by_scenario'[MC Additional False Positives] =
+VAR __KnownCount =
+            CALCULATE(
+                [MC False Positives],
+                REMOVEFILTERS('tbl_reference_design'),
+                'tbl_reference_design'[reference_id] = "Known"
+            )
+
+        VAR __EstimatedCount =
+            CALCULATE(
+                [MC False Positives],
+                REMOVEFILTERS('tbl_reference_design'),
+                'tbl_reference_design'[reference_id] = "Estimated"
+            )
+
+        RETURN
+            IF(
+                NOT ISBLANK(__KnownCount)
+                    && NOT ISBLANK(__EstimatedCount),
+                __KnownCount - __EstimatedCount
+            )
+
+MEASURE 'tbl_performance_by_scenario'[MC Additional True Positives] =
+VAR __KnownCount =
+            CALCULATE(
+                [MC True Positives],
+                REMOVEFILTERS('tbl_reference_design'),
+                'tbl_reference_design'[reference_id] = "Known"
+            )
+
+        VAR __EstimatedCount =
+            CALCULATE(
+                [MC True Positives],
+                REMOVEFILTERS('tbl_reference_design'),
+                'tbl_reference_design'[reference_id] = "Estimated"
+            )
+
+        RETURN
+            IF(
+                NOT ISBLANK(__KnownCount)
+                    && NOT ISBLANK(__EstimatedCount),
+                __KnownCount - __EstimatedCount
+            )
+
+MEASURE 'tbl_performance_by_scenario'[MC Balanced Accuracy] =
+IF(
+            [MC Actual Positives] > 0
+                && [MC Actual Negatives] > 0,
+            DIVIDE(
+                [MC Detection Rate] + [MC Specificity],
+                2
+            )
+        )
+
+MEASURE 'tbl_performance_by_scenario'[MC Classification Consistency] =
+IF(
+            NOT ISBLANK([MC Evaluated Observations])
+                && [MC Evaluated Observations]
+                    = [MC True Positives]
+                    + [MC True Negatives]
+                    + [MC False Positives]
+                    + [MC False Negatives],
+            "PASS",
+            "FAIL"
+        )
+
+MEASURE 'tbl_performance_by_scenario'[MC Detection Improvement PP] =
+VAR __EstimatedRate =
+            [MC Estimated Detection Rate]
+
+        VAR __KnownRate =
+            [MC Known Detection Rate]
+
+        RETURN
+            IF(
+                NOT ISBLANK(__EstimatedRate)
+                    && NOT ISBLANK(__KnownRate),
+                100 * (__KnownRate - __EstimatedRate)
+            )
+
+MEASURE 'tbl_performance_by_scenario'[MC Detection Rate] =
+DIVIDE(
+            [MC True Positives],
+            [MC Actual Positives]
+        )
+
+MEASURE 'tbl_performance_by_scenario'[MC Detection Rate by Reference] =
+SWITCH(
+            SELECTEDVALUE('tbl_reference_design'[reference_id]),
+            "Estimated", [MC Estimated Detection Rate],
+            "Known", [MC Known Detection Rate],
+            BLANK()
+        )
+
+MEASURE 'tbl_performance_by_scenario'[MC Estimated Detection Rate] =
+CALCULATE(
+            [MC Detection Rate],
+            REMOVEFILTERS('tbl_reference_design'),
+            'tbl_reference_design'[reference_id] = "Estimated"
+        )
+
+MEASURE 'tbl_performance_by_scenario'[MC Estimated False Positive Rate] =
+CALCULATE(
+            [MC False Positive Rate],
+            REMOVEFILTERS('tbl_reference_design'),
+            'tbl_reference_design'[reference_id] = "Estimated"
+        )
+
+MEASURE 'tbl_performance_by_scenario'[MC Evaluated Observations] =
+SUM('tbl_performance_by_scenario'[observations])
+
+MEASURE 'tbl_performance_by_scenario'[MC F1 Score] =
+DIVIDE(
+            2 * [MC True Positives],
+            2 * [MC True Positives]
+                + [MC False Positives]
+                + [MC False Negatives]
+        )
+
+MEASURE 'tbl_performance_by_scenario'[MC False Negative Rate] =
+DIVIDE(
+            [MC False Negatives],
+            [MC Actual Positives]
+        )
+
+MEASURE 'tbl_performance_by_scenario'[MC False Negatives] =
+SUM('tbl_performance_by_scenario'[false_negatives])
+
+MEASURE 'tbl_performance_by_scenario'[MC False Positive Difference PP] =
+VAR __EstimatedRate =
+            [MC Estimated False Positive Rate]
+
+        VAR __KnownRate =
+            [MC Known False Positive Rate]
+
+        RETURN
+            IF(
+                NOT ISBLANK(__EstimatedRate)
+                    && NOT ISBLANK(__KnownRate),
+                100 * (__KnownRate - __EstimatedRate)
+            )
+
+MEASURE 'tbl_performance_by_scenario'[MC False Positive Rate] =
+DIVIDE(
+            [MC False Positives],
+            [MC Actual Negatives]
+        )
+
+MEASURE 'tbl_performance_by_scenario'[MC False Positives] =
+SUM('tbl_performance_by_scenario'[false_positives])
+
+MEASURE 'tbl_performance_by_scenario'[MC Known Detection Rate] =
+CALCULATE(
+            [MC Detection Rate],
+            REMOVEFILTERS('tbl_reference_design'),
+            'tbl_reference_design'[reference_id] = "Known"
+        )
+
+MEASURE 'tbl_performance_by_scenario'[MC Known False Positive Rate] =
+CALCULATE(
+            [MC False Positive Rate],
+            REMOVEFILTERS('tbl_reference_design'),
+            'tbl_reference_design'[reference_id] = "Known"
+        )
+
+MEASURE 'tbl_performance_by_scenario'[MC Matthews Correlation] =
+VAR __TruePositiveCount =
+            CONVERT([MC True Positives], DOUBLE)
+
+        VAR __TrueNegativeCount =
+            CONVERT([MC True Negatives], DOUBLE)
+
+        VAR __FalsePositiveCount =
+            CONVERT([MC False Positives], DOUBLE)
+
+        VAR __FalseNegativeCount =
+            CONVERT([MC False Negatives], DOUBLE)
+
+        VAR __Numerator =
+            __TruePositiveCount * __TrueNegativeCount
+                - __FalsePositiveCount * __FalseNegativeCount
+
+        VAR __Denominator =
+            SQRT(
+                (__TruePositiveCount + __FalsePositiveCount)
+                    * (__TruePositiveCount + __FalseNegativeCount)
+                    * (__TrueNegativeCount + __FalsePositiveCount)
+                    * (__TrueNegativeCount + __FalseNegativeCount)
+            )
+
+        RETURN
+            DIVIDE(
+                __Numerator,
+                __Denominator
+            )
+
+MEASURE 'tbl_performance_by_scenario'[MC Negative Predictive Value] =
+DIVIDE(
+            [MC True Negatives],
+            [MC Predicted Negatives]
+        )
+
+MEASURE 'tbl_performance_by_scenario'[MC Precision] =
+DIVIDE(
+            [MC True Positives],
+            [MC Predicted Positives]
+        )
+
+MEASURE 'tbl_performance_by_scenario'[MC Predicted Negatives] =
+[MC True Negatives] + [MC False Negatives]
+
+MEASURE 'tbl_performance_by_scenario'[MC Predicted Positives] =
+[MC True Positives] + [MC False Positives]
+
+MEASURE 'tbl_performance_by_scenario'[MC Reference Count] =
+DISTINCTCOUNT(
+            'tbl_performance_by_scenario'[reference_id]
+        )
+
+MEASURE 'tbl_performance_by_scenario'[MC Scenario Count] =
+DISTINCTCOUNT(
+            'tbl_performance_by_scenario'[scenario_id]
+        )
+
+MEASURE 'tbl_performance_by_scenario'[MC Specificity] =
+DIVIDE(
+            [MC True Negatives],
+            [MC Actual Negatives]
+        )
+
+MEASURE 'tbl_performance_by_scenario'[MC Total Monitoring Evaluations] =
+CALCULATE(
+            [MC Evaluated Observations],
+            REMOVEFILTERS('tbl_reference_design')
+        )
+
+MEASURE 'tbl_performance_by_scenario'[MC True Negatives] =
+SUM('tbl_performance_by_scenario'[true_negatives])
+
+MEASURE 'tbl_performance_by_scenario'[MC True Positives] =
+SUM('tbl_performance_by_scenario'[true_positives])
+
+MEASURE 'tbl_performance_by_scenario'[MC Unique Simulated Observations] =
+CALCULATE(
+            [MC Evaluated Observations],
+            REMOVEFILTERS('tbl_reference_design'),
+            'tbl_reference_design'[reference_id] = "Estimated"
+        )
+
+MEASURE 'tbl_quality_register'[QA Register Entries] =
+COUNTROWS('tbl_quality_register')
+
+MEASURE 'tbl_threshold_management_summary'[Conventional Sigma] =
+3.0
+
+MEASURE 'tbl_threshold_management_summary'[FPR Constraint Headroom] =
+IF(
+            NOT ISBLANK([Optimal Maximum FPR]),
+            [Management FPR Constraint]
+                - [Optimal Maximum FPR]
+        )
+
+MEASURE 'tbl_threshold_management_summary'[FPR Constraint Status] =
+IF(
+            NOT ISBLANK([Optimal Maximum FPR])
+                && NOT ISBLANK([Management FPR Constraint]),
+            IF(
+                [Optimal Maximum FPR]
+                    <= [Management FPR Constraint] + 0.0000000001,
+                "SATISFIED",
+                "EXCEEDED"
+            )
+        )
+
+MEASURE 'tbl_threshold_management_summary'[Management FPR Constraint] =
+SELECTEDVALUE(
+            'tbl_threshold_management_summary'[false_positive_limit]
+        )
+
+MEASURE 'tbl_threshold_management_summary'[Optimal Average Detection] =
+SELECTEDVALUE(
+            'tbl_threshold_management_summary'[average_detection_rate]
+        )
+
+MEASURE 'tbl_threshold_management_summary'[Optimal Average FPR] =
+SELECTEDVALUE(
+            'tbl_threshold_management_summary'[average_false_positive_rate]
+        )
+
+MEASURE 'tbl_threshold_management_summary'[Optimal Balanced Accuracy] =
+SELECTEDVALUE(
+            'tbl_threshold_management_summary'[balanced_accuracy]
+        )
+
+MEASURE 'tbl_threshold_management_summary'[Optimal Maximum FPR] =
+SELECTEDVALUE(
+            'tbl_threshold_management_summary'[maximum_false_positive_rate]
+        )
+
+MEASURE 'tbl_threshold_management_summary'[Optimal Minimum Detection] =
+SELECTEDVALUE(
+            'tbl_threshold_management_summary'[minimum_detection_rate]
+        )
+
+MEASURE 'tbl_threshold_management_summary'[Optimal Sigma] =
+SELECTEDVALUE(
+            'tbl_threshold_management_summary'[optimal_sigma]
+        )
+
+MEASURE 'tbl_threshold_management_summary'[Recommended Maximum FPR] =
+CALCULATE(
+            [Optimal Maximum FPR],
+            'tbl_threshold_management_summary'[reference_id]
+                = "Uncertainty-adjusted"
+        )
+
+MEASURE 'tbl_threshold_management_summary'[Recommended Statistical Detection] =
+CALCULATE(
+            [Optimal Average Detection],
+            'tbl_threshold_management_summary'[reference_id]
+                = "Uncertainty-adjusted"
+        )
+
+MEASURE 'tbl_threshold_management_summary'[Recommended Statistical Sigma] =
+CALCULATE(
+            [Optimal Sigma],
+            'tbl_threshold_management_summary'[reference_id]
+                = "Uncertainty-adjusted"
+        )
+
+MEASURE 'tbl_threshold_management_summary'[Sigma Reduction] =
+IF(
+            NOT ISBLANK([Optimal Sigma]),
+            [Conventional Sigma] - [Optimal Sigma]
+        )
+
+EVALUATE
+ROW("Status", "RECON measures loaded")

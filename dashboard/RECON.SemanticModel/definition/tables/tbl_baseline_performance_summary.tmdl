@@ -1,0 +1,206 @@
+table tbl_baseline_performance_summary
+	lineageTag: 2dccd923-77e9-4597-9c5d-da7afbf4619d
+
+	column baseline_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 9d934e5f-ec94-497a-86c2-1584cb5bf7a9
+		summarizeBy: sum
+		sourceColumn: baseline_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column baseline_payments
+		dataType: int64
+		formatString: 0
+		lineageTag: eee702d1-b4ef-492f-aa87-3f7232797133
+		summarizeBy: sum
+		sourceColumn: baseline_payments
+
+		annotation SummarizationSetBy = Automatic
+
+	column transfers_due
+		dataType: int64
+		formatString: 0
+		lineageTag: caa2c39d-68ef-42bd-97c5-e1b4d40bff4e
+		summarizeBy: sum
+		sourceColumn: transfers_due
+
+		annotation SummarizationSetBy = Automatic
+
+	column true_probability
+		dataType: double
+		lineageTag: aa36da20-e859-46f8-822b-0e9f0003fc99
+		summarizeBy: sum
+		sourceColumn: true_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column process_condition
+		dataType: string
+		lineageTag: e3867aa9-240f-4b8a-9c69-2b1de05df9eb
+		summarizeBy: none
+		sourceColumn: process_condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_deteriorated
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b5a1fa1c-588e-455a-bcc1-4b5e4ae8a39c
+		summarizeBy: none
+		sourceColumn: is_deteriorated
+
+		annotation SummarizationSetBy = Automatic
+
+	column probability_sum
+		dataType: int64
+		formatString: 0
+		lineageTag: 38b8387e-35ce-4d69-9ab2-50c7378b9272
+		summarizeBy: sum
+		sourceColumn: probability_sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_high_signal_rate
+		dataType: double
+		lineageTag: 588f6229-3728-4c37-9763-47aab5808da3
+		summarizeBy: sum
+		sourceColumn: expected_high_signal_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_low_signal_rate
+		dataType: double
+		lineageTag: a66d7c90-d324-4da7-9c6a-c68ebe21c2b1
+		summarizeBy: sum
+		sourceColumn: expected_low_signal_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_two_sided_signal_rate
+		dataType: double
+		lineageTag: 4ef30c9d-91fe-49e7-af86-3092b6da7892
+		summarizeBy: sum
+		sourceColumn: expected_two_sided_signal_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column median_high_signal_rate
+		dataType: double
+		lineageTag: 8fd620df-531e-4525-a9f5-66aaa52378f1
+		summarizeBy: sum
+		sourceColumn: median_high_signal_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lower_performance_95
+		dataType: double
+		lineageTag: 7a12c96f-34ef-42f7-b2e2-bfbdf6123961
+		summarizeBy: sum
+		sourceColumn: lower_performance_95
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column upper_performance_95
+		dataType: double
+		lineageTag: 5e238356-0d07-4d2f-adfa-e2475759165e
+		summarizeBy: sum
+		sourceColumn: upper_performance_95
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column performance_interval_width_pp
+		dataType: double
+		lineageTag: ba8349d3-a937-4674-b50f-3c112062b530
+		summarizeBy: sum
+		sourceColumn: performance_interval_width_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column primary_metric
+		dataType: string
+		lineageTag: 1dc42692-0ece-42b4-a12d-0231b260f358
+		summarizeBy: none
+		sourceColumn: primary_metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column expected_missed_detection_rate
+		dataType: double
+		lineageTag: e52643ff-0df6-46c8-87d2-51f0a4bf6df6
+		summarizeBy: sum
+		sourceColumn: expected_missed_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column known_reference_probability
+		dataType: double
+		lineageTag: d072482b-9089-44f1-afa2-fed06b020a74
+		summarizeBy: sum
+		sourceColumn: known_reference_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column observed_reference_probability
+		dataType: double
+		lineageTag: 6f8b614b-41cb-439b-9ebd-824f72c51596
+		summarizeBy: sum
+		sourceColumn: observed_reference_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column difference_from_known_pp
+		dataType: double
+		lineageTag: d6749bf8-9faf-4b16-b2d9-98445b4ccf0c
+		summarizeBy: sum
+		sourceColumn: difference_from_known_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column difference_from_observed_pp
+		dataType: double
+		lineageTag: d8773a41-7669-4584-b842-7c478d393ffb
+		summarizeBy: sum
+		sourceColumn: difference_from_observed_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition tbl_baseline_performance_summary = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_baseline_performance_summary", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"baseline_days", Int64.Type}, {"baseline_payments", Int64.Type}, {"transfers_due", Int64.Type}, {"true_probability", type number}, {"process_condition", type text}, {"is_deteriorated", type logical}, {"probability_sum", Int64.Type}, {"expected_high_signal_rate", type number}, {"expected_low_signal_rate", type number}, {"expected_two_sided_signal_rate", type number}, {"median_high_signal_rate", type number}, {"lower_performance_95", type number}, {"upper_performance_95", type number}, {"performance_interval_width_pp", type number}, {"primary_metric", type text}, {"expected_missed_detection_rate", type number}, {"known_reference_probability", type number}, {"observed_reference_probability", type number}, {"difference_from_known_pp", type number}, {"difference_from_observed_pp", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

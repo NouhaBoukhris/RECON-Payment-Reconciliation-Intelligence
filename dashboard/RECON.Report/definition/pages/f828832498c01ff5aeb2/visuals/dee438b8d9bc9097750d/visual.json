@@ -1,0 +1,288 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+    "name": "dee438b8d9bc9097750d",
+    "position": {
+        "x": 820,
+        "y": 289,
+        "width": 750,
+        "height": 338,
+        "z": 1000,
+        "tabOrder": 2966
+    },
+    "visual": {
+        "visualType": "clusteredBarChart",
+        "drillFilterOtherVisuals": true,
+        "query": {
+            "queryState": {
+                "Category": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_economic_policy_comparison"
+                                        }
+                                    },
+                                    "Property": "policy"
+                                }
+                            },
+                            "queryRef": "tbl_economic_policy_comparison.policy",
+                            "nativeQueryRef": "policy",
+                            "displayName": "policy"
+                        }
+                    ]
+                },
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "tbl_economic_policy_comparison"
+                                                }
+                                            },
+                                            "Property": "expected_annual_missed_events"
+                                        }
+                                    },
+                                    "Function": 1
+                                }
+                            },
+                            "queryRef": "Avg(tbl_economic_policy_comparison.expected_annual_missed_events)",
+                            "nativeQueryRef": "Expected annual missed events",
+                            "displayName": "Expected annual missed events"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "tbl_economic_policy_comparison"
+                                                }
+                                            },
+                                            "Property": "expected_annual_false_alerts"
+                                        }
+                                    },
+                                    "Function": 1
+                                }
+                            },
+                            "queryRef": "Avg(tbl_economic_policy_comparison.expected_annual_false_alerts)",
+                            "nativeQueryRef": "Expected annual false alerts",
+                            "displayName": "Expected annual false alerts"
+                        }
+                    ]
+                },
+                "Tooltips": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "tbl_economic_policy_comparison"
+                                                }
+                                            },
+                                            "Property": "weighted_detection_rate"
+                                        }
+                                    },
+                                    "Function": 1
+                                }
+                            },
+                            "queryRef": "Avg(tbl_economic_policy_comparison.weighted_detection_rate)",
+                            "nativeQueryRef": "Weighted detection rate",
+                            "displayName": "Weighted detection rate",
+                            "format": "0.00%"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "dataPoint": [
+                {
+                    "selector": {
+                        "metadata": "Avg(tbl_economic_policy_comparison.expected_annual_missed_events)"
+                    },
+                    "properties": {
+                        "fill": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#BD4D42'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "selector": {
+                        "metadata": "Avg(tbl_economic_policy_comparison.expected_annual_false_alerts)"
+                    },
+                    "properties": {
+                        "fill": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#BE831D'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Expected missed events and false alerts per year'"
+                                }
+                            }
+                        },
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "18D"
+                                }
+                            }
+                        },
+                        "fontFamily": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                                }
+                            }
+                        },
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "fontColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#172B4D'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "background": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "color": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#FFFFFF'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "transparency": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "0D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "border": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "color": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#D7E1E8'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "radius": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "6D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "subTitle": [
+                {
+                    "properties": {
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Modeled annual counts under each policy'"
+                                }
+                            }
+                        },
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "11D"
+                                }
+                            }
+                        },
+                        "fontColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#64748B'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    }
+}

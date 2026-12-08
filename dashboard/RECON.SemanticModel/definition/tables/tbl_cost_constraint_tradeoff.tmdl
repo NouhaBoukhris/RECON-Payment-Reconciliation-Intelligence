@@ -1,0 +1,255 @@
+table tbl_cost_constraint_tradeoff
+	lineageTag: 7c973141-2f57-477a-8da4-90c03f1d1837
+
+	column economic_scenario_id
+		dataType: string
+		lineageTag: adedb20e-965c-4d98-8bf1-4048b39c9b81
+		summarizeBy: none
+		sourceColumn: economic_scenario_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_id
+		dataType: string
+		lineageTag: c0166028-82a5-44df-89f2-f4ad6461414c
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column constrained_sigma
+		dataType: double
+		lineageTag: 5955ad69-a595-4480-ab3f-6de6fbf1e1c5
+		summarizeBy: sum
+		sourceColumn: constrained_sigma
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column constrained_annual_cost
+		dataType: double
+		lineageTag: 97ca39f7-217f-4163-a590-5a8e328b1ca4
+		summarizeBy: sum
+		sourceColumn: constrained_annual_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column constrained_detection_rate
+		dataType: double
+		lineageTag: 00f782e2-8852-44a4-b656-b7e1efbc91b7
+		summarizeBy: sum
+		sourceColumn: constrained_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column constrained_maximum_fpr
+		dataType: double
+		lineageTag: a0c595c6-48f2-49a3-b781-4ed86809ae58
+		summarizeBy: sum
+		sourceColumn: constrained_maximum_fpr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unconstrained_sigma
+		dataType: double
+		lineageTag: d1eb259e-c55c-464d-9798-2b246250b24b
+		summarizeBy: sum
+		sourceColumn: unconstrained_sigma
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unconstrained_annual_cost
+		dataType: double
+		lineageTag: c7bb8c72-8f11-45b3-acd4-8f8240c8c426
+		summarizeBy: sum
+		sourceColumn: unconstrained_annual_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unconstrained_detection_rate
+		dataType: double
+		lineageTag: ea6aa051-9719-433f-87fa-5de7c81a255d
+		summarizeBy: sum
+		sourceColumn: unconstrained_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unconstrained_maximum_fpr
+		dataType: double
+		lineageTag: 50ba0f16-b6f0-4f08-846a-a8f27d7bde05
+		summarizeBy: sum
+		sourceColumn: unconstrained_maximum_fpr
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column annual_constraint_cost
+		dataType: double
+		lineageTag: 489c3b5a-1cf3-4688-9b70-ac9433f98bf2
+		summarizeBy: sum
+		sourceColumn: annual_constraint_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column detection_tradeoff_pp
+		dataType: double
+		lineageTag: 3f681fae-9872-4bd0-b308-b9c694de3730
+		summarizeBy: sum
+		sourceColumn: detection_tradeoff_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column false_positive_reduction_pp
+		dataType: double
+		lineageTag: 0039ae10-6e5b-4d99-b855-970c65e0a09f
+		summarizeBy: sum
+		sourceColumn: false_positive_reduction_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column investigation_cost
+		dataType: int64
+		formatString: 0
+		lineageTag: 7994b0ff-8229-4137-93a9-612cbf14c1ab
+		summarizeBy: sum
+		sourceColumn: investigation_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column moderate_missed_cost
+		dataType: int64
+		formatString: 0
+		lineageTag: a2b24e81-7246-43f9-a9f3-c8a2086c1255
+		summarizeBy: sum
+		sourceColumn: moderate_missed_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column deterioration_prevalence
+		dataType: double
+		lineageTag: 59495b31-f7b7-4293-b98e-821b41b3482c
+		summarizeBy: sum
+		sourceColumn: deterioration_prevalence
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column severe_missed_cost
+		dataType: int64
+		formatString: 0
+		lineageTag: 82799359-0bf3-4736-8e06-cf8a2abd7ebf
+		summarizeBy: sum
+		sourceColumn: severe_missed_cost
+
+		annotation SummarizationSetBy = Automatic
+
+	column severe_share
+		dataType: double
+		lineageTag: 8d3a29f6-652a-45a4-8a83-e2193907a61c
+		summarizeBy: sum
+		sourceColumn: severe_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column moderate_share
+		dataType: double
+		lineageTag: bcbe8980-74d6-4bdb-a8c7-1bd69cffae7d
+		summarizeBy: sum
+		sourceColumn: moderate_share
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column stable_probability
+		dataType: double
+		lineageTag: 1d0135d1-2db6-4c46-9ed9-4767634e2a2e
+		summarizeBy: sum
+		sourceColumn: stable_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column moderate_probability
+		dataType: double
+		lineageTag: 6efdfc31-c60b-419e-9665-e7358e280417
+		summarizeBy: sum
+		sourceColumn: moderate_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column severe_probability
+		dataType: double
+		lineageTag: 8c2e06b0-5720-44c9-9e77-105c74e9d57f
+		summarizeBy: sum
+		sourceColumn: severe_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column moderate_cost_ratio
+		dataType: int64
+		formatString: 0
+		lineageTag: cb833209-8d9c-4fd1-a7ab-460293417540
+		summarizeBy: sum
+		sourceColumn: moderate_cost_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	column severe_cost_ratio
+		dataType: int64
+		formatString: 0
+		lineageTag: 570d0cb9-c23a-4976-88f7-7b1546f658ae
+		summarizeBy: sum
+		sourceColumn: severe_cost_ratio
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_primary_scenario
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0215b382-8001-4acd-b1c6-db9c1d0f9881
+		summarizeBy: none
+		sourceColumn: is_primary_scenario
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_cost_constraint_tradeoff = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_cost_constraint_tradeoff", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"economic_scenario_id", type text}, {"reference_id", type text}, {"constrained_sigma", type number}, {"constrained_annual_cost", type number}, {"constrained_detection_rate", type number}, {"constrained_maximum_fpr", type number}, {"unconstrained_sigma", type number}, {"unconstrained_annual_cost", type number}, {"unconstrained_detection_rate", type number}, {"unconstrained_maximum_fpr", type number}, {"annual_constraint_cost", type number}, {"detection_tradeoff_pp", type number}, {"false_positive_reduction_pp", type number}, {"investigation_cost", Int64.Type}, {"moderate_missed_cost", Int64.Type}, {"deterioration_prevalence", type number}, {"severe_missed_cost", Int64.Type}, {"severe_share", type number}, {"moderate_share", type number}, {"stable_probability", type number}, {"moderate_probability", type number}, {"severe_probability", type number}, {"moderate_cost_ratio", Int64.Type}, {"severe_cost_ratio", Int64.Type}, {"is_primary_scenario", type logical}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

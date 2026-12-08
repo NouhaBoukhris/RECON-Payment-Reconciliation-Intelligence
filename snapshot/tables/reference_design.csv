@@ -1,0 +1,3 @@
+reference_id,reference_rate,description
+Estimated,0.03306666666666667,Baseline estimated from the 30-day case study
+Known,0.03,Known true probability used as theoretical benchmark

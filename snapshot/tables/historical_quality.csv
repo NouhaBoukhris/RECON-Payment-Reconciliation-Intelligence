@@ -1,0 +1,9 @@
+project_stage,report_rows,total_checks,passed_checks,failed_checks,pass_rate,status
+Baseline sensitivity,5,55,55,0,1,PASS
+Case study and Monte Carlo,22,201,201,0,1,PASS
+Economic decision support,5,254,254,0,1,PASS
+Professional visualizations,3,47,47,0,1,PASS
+Statistical performance,2,25,25,0,1,PASS
+Threshold optimization,8,88,88,0,1,PASS
+Uncertainty analysis,1,15,15,0,1,PASS
+Volume sensitivity,6,55,55,0,1,PASS

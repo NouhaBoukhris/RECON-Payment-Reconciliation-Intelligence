@@ -1,0 +1,206 @@
+table tbl_action_days
+	lineageTag: 8f18ee4e-d8b0-48f0-ad80-eb5921bd4aad
+
+	column day_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 21824616-d97e-494f-877a-fe0ce5cf5e8f
+		summarizeBy: sum
+		sourceColumn: day_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: dbccbd0c-5713-458f-9308-074bb95c2f55
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: 5e200790-0070-41f5-83b1-85186ceca6d5
+			defaultHierarchy: LocalDateTable_06fc0db0-9b15-4662-b131-55ac85b2bb8e.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column phase
+		dataType: string
+		lineageTag: d72ba94d-4724-4ba0-a476-90d023856757
+		summarizeBy: none
+		sourceColumn: phase
+
+		annotation SummarizationSetBy = Automatic
+
+	column transfers_due
+		dataType: int64
+		formatString: 0
+		lineageTag: 617472f1-4e15-48c7-807e-9a39ac0c8f85
+		summarizeBy: sum
+		sourceColumn: transfers_due
+
+		annotation SummarizationSetBy = Automatic
+
+	column true_probability
+		dataType: string
+		lineageTag: 27237812-c740-4f79-bc99-a92a92de545f
+		summarizeBy: none
+		sourceColumn: true_probability
+
+		annotation SummarizationSetBy = Automatic
+
+	column unmatched_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 58e12ec7-9916-41fb-83b6-f41fe25977d9
+		summarizeBy: sum
+		sourceColumn: unmatched_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_constructed
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 676c9bb7-0a2e-49ad-9da3-1a82788efd79
+		summarizeBy: none
+		sourceColumn: is_constructed
+
+		annotation SummarizationSetBy = Automatic
+
+	column matched_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ee727ec-ebdb-439e-98ac-1150e8cc7f34
+		summarizeBy: sum
+		sourceColumn: matched_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column unmatched_rate
+		dataType: double
+		lineageTag: 9be849a6-1fe2-495f-98b6-01f686fab035
+		summarizeBy: sum
+		sourceColumn: unmatched_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reconciliation_rate
+		dataType: double
+		lineageTag: 477cd100-4d7f-4903-b2d9-4ccac61c15d0
+		summarizeBy: sum
+		sourceColumn: reconciliation_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column standard_error
+		dataType: double
+		lineageTag: a20815b7-843c-4a1d-9155-b3874793708a
+		summarizeBy: sum
+		sourceColumn: standard_error
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lower_control_limit
+		dataType: double
+		lineageTag: ed4be930-6b0e-459f-86d6-470e832413ea
+		summarizeBy: sum
+		sourceColumn: lower_control_limit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column upper_control_limit
+		dataType: double
+		lineageTag: 2f0c30c9-5060-4ef3-9cd5-204009d8989f
+		summarizeBy: sum
+		sourceColumn: upper_control_limit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column z_score
+		dataType: double
+		lineageTag: 90699fcd-4353-4275-8581-da226cc2cfb0
+		summarizeBy: sum
+		sourceColumn: z_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column capacity_utilization
+		dataType: double
+		lineageTag: c6f3dde4-356f-47af-8437-0fed513bbca3
+		summarizeBy: sum
+		sourceColumn: capacity_utilization
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column capacity_excess
+		dataType: int64
+		formatString: 0
+		lineageTag: 62bc7b05-8abf-4f36-8c8a-9dd4884e178b
+		summarizeBy: sum
+		sourceColumn: capacity_excess
+
+		annotation SummarizationSetBy = Automatic
+
+	column high_signal
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 92660113-b65c-4b9a-965c-b002fe52eed7
+		summarizeBy: none
+		sourceColumn: high_signal
+
+		annotation SummarizationSetBy = Automatic
+
+	column low_signal
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d9ed293f-69a5-43ab-a467-56e049ad527e
+		summarizeBy: none
+		sourceColumn: low_signal
+
+		annotation SummarizationSetBy = Automatic
+
+	column capacity_exceeded
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b66ae557-4c17-41e6-84c6-13d3954dd798
+		summarizeBy: none
+		sourceColumn: capacity_exceeded
+
+		annotation SummarizationSetBy = Automatic
+
+	column action
+		dataType: string
+		lineageTag: 52dd6843-fe8b-42d4-8825-79fb4220a913
+		summarizeBy: none
+		sourceColumn: action
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_action_days = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_action_days", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"day_id", Int64.Type}, {"date", type date}, {"phase", type text}, {"transfers_due", Int64.Type}, {"unmatched_count", Int64.Type}, {"is_constructed", type logical}, {"matched_count", Int64.Type}, {"unmatched_rate", type number}, {"reconciliation_rate", type number}, {"standard_error", type number}, {"lower_control_limit", type number}, {"upper_control_limit", type number}, {"z_score", type number}, {"capacity_utilization", type number}, {"capacity_excess", Int64.Type}, {"high_signal", type logical}, {"low_signal", type logical}, {"capacity_exceeded", type logical}, {"action", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

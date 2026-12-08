@@ -1,0 +1,148 @@
+table tbl_economic_policy_comparison
+	lineageTag: 571c3fbc-7335-4bf8-af88-5893ebd11538
+
+	column reference_id
+		dataType: string
+		lineageTag: fca6867d-172f-4324-8904-ea67c5363a43
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column policy
+		dataType: string
+		lineageTag: 39ac1498-c329-471c-949e-877ab4d1921d
+		summarizeBy: none
+		sourceColumn: policy
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigma_multiplier
+		dataType: double
+		lineageTag: 20de73a6-05e3-4dfe-bb76-3efbfae21fe7
+		summarizeBy: sum
+		sourceColumn: sigma_multiplier
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_annual_cost
+		dataType: double
+		lineageTag: fd9ac7d9-6f17-46e0-8d8b-0ce897c36a23
+		summarizeBy: sum
+		sourceColumn: expected_annual_cost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column annual_savings_vs_standard
+		dataType: double
+		lineageTag: 65b2981a-9f8e-4a7c-bd0f-0d295be033bc
+		summarizeBy: sum
+		sourceColumn: annual_savings_vs_standard
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column relative_savings_vs_standard
+		dataType: double
+		lineageTag: e27b6733-164e-424c-a2d3-e92cc5240503
+		summarizeBy: sum
+		sourceColumn: relative_savings_vs_standard
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column weighted_detection_rate
+		dataType: double
+		lineageTag: 32b3767a-8cd2-4068-84e0-0d826517affb
+		summarizeBy: sum
+		sourceColumn: weighted_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column minimum_detection_rate
+		dataType: double
+		lineageTag: 41cf63f6-eb68-4d27-afa2-613c3adcd21f
+		summarizeBy: sum
+		sourceColumn: minimum_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column maximum_false_positive_rate
+		dataType: double
+		lineageTag: 910e34ec-1995-43ec-92e3-906c8da40c8a
+		summarizeBy: sum
+		sourceColumn: maximum_false_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_annual_alerts
+		dataType: double
+		lineageTag: cbe00a2d-6418-424b-8585-46f44d939121
+		summarizeBy: sum
+		sourceColumn: expected_annual_alerts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_annual_false_alerts
+		dataType: double
+		lineageTag: 061285f8-0cc9-48fc-9f62-e7a6492ea231
+		summarizeBy: sum
+		sourceColumn: expected_annual_false_alerts
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_annual_missed_events
+		dataType: double
+		lineageTag: 00855559-cf3f-4670-8c13-948f24801372
+		summarizeBy: sum
+		sourceColumn: expected_annual_missed_events
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column satisfies_false_positive_constraint
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 51e148c2-88b6-4d4d-9966-e3fc9954234c
+		summarizeBy: none
+		sourceColumn: satisfies_false_positive_constraint
+
+		annotation SummarizationSetBy = Automatic
+
+	column constraint_label
+		dataType: string
+		lineageTag: 2403779a-eb06-4fb2-aa33-7c3b11607ad7
+		summarizeBy: none
+		sourceColumn: constraint_label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_economic_policy_comparison = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_economic_policy_comparison", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"reference_id", type text}, {"policy", type text}, {"sigma_multiplier", type number}, {"expected_annual_cost", type number}, {"annual_savings_vs_standard", type number}, {"relative_savings_vs_standard", type number}, {"weighted_detection_rate", type number}, {"minimum_detection_rate", type number}, {"maximum_false_positive_rate", type number}, {"expected_annual_alerts", type number}, {"expected_annual_false_alerts", type number}, {"expected_annual_missed_events", type number}, {"satisfies_false_positive_constraint", type logical}, {"constraint_label", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

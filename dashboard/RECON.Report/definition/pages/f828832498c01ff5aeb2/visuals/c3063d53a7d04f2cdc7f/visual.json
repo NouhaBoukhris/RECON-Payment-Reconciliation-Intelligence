@@ -1,0 +1,40 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+    "name": "c3063d53a7d04f2cdc7f",
+    "position": {
+        "x": 1080,
+        "y": 25,
+        "z": 1000,
+        "height": 59,
+        "width": 488,
+        "tabOrder": 1000
+    },
+    "visual": {
+        "visualType": "textbox",
+        "objects": {
+            "general": [
+                {
+                    "properties": {
+                        "paragraphs": [
+                            {
+                                "textRuns": [
+                                    {
+                                        "value": "Policy & Economics",
+                                        "textStyle": {
+                                            "fontWeight": "bold",
+                                            "fontSize": "24pt",
+                                            "color": "#ffffff"
+                                        }
+                                    }
+                                ],
+                                "horizontalTextAlignment": "right"
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true,
+        "visualContainerObjects": {}
+    }
+}

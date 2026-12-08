@@ -1,0 +1,7 @@
+scenario_id,volume_condition,process_condition,true_probability,transfers_due,is_deteriorated,replications,expected_unmatched,theoretical_count_sd,theoretical_rate_sd
+S01,Standard volume,Stable,0.03,500,FALSE,50000,15,3.81444622455213,0.00762889244910426
+S02,High volume,Stable,0.03,2000,FALSE,50000,60,7.62889244910426,0.00381444622455213
+S03,Standard volume,Moderate deterioration,0.05,500,TRUE,50000,25,4.873397172404482,0.00974679434480896
+S04,High volume,Moderate deterioration,0.05,2000,TRUE,50000,100,9.746794344808963,0.00487339717240448
+S05,Standard volume,Severe deterioration,0.07,500,TRUE,50000,35,5.705260730238365,0.01141052146047673
+S06,High volume,Severe deterioration,0.07,2000,TRUE,50000,140,11.41052146047673,0.00570526073023836

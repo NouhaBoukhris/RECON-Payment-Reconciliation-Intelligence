@@ -1,0 +1,75 @@
+{
+  "pages": [
+    {
+      "page": "01 | Executive Overview",
+      "interactions": 52,
+      "visuals": 23,
+      "filters": 10,
+      "slicers": 0,
+      "tooltip_fields": 18
+    },
+    {
+      "page": "02 | Executive Decision",
+      "interactions": 0,
+      "visuals": 18,
+      "filters": 0,
+      "slicers": 0,
+      "tooltip_fields": 3
+    },
+    {
+      "page": "03 | Operational Monitoring",
+      "interactions": 6,
+      "visuals": 13,
+      "filters": 11,
+      "slicers": 1,
+      "tooltip_fields": 10
+    },
+    {
+      "page": "04 | Detection & Reliability",
+      "interactions": 10,
+      "visuals": 14,
+      "filters": 0,
+      "slicers": 2,
+      "tooltip_fields": 6
+    },
+    {
+      "page": "05 | Policy & Economics",
+      "interactions": 3,
+      "visuals": 13,
+      "filters": 0,
+      "slicers": 1,
+      "tooltip_fields": 2
+    }
+  ],
+  "refs": {
+    "Column": 112,
+    "Measure": 74
+  },
+  "original_fields": 532,
+  "added_measures": [
+    [
+      "Economic Policy Display",
+      "Annual Cost by Policy"
+    ],
+    [
+      "Economic Policy Display",
+      "Economic Policy Color"
+    ],
+    [
+      "tbl_daily_monitoring",
+      "Capacity Review Marker"
+    ],
+    [
+      "tbl_daily_monitoring",
+      "Statistical Investigation Marker"
+    ],
+    [
+      "tbl_performance_by_scenario",
+      "MC Detection Rate by Reference"
+    ]
+  ],
+  "historical_dax_differences": [],
+  "model_matches_initial_export": true,
+  "embedded_DataModel_bytes": 458639,
+  "pbix_different_json": []
+}

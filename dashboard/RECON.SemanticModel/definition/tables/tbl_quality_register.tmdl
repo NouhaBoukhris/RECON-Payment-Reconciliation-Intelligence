@@ -1,0 +1,92 @@
+table tbl_quality_register
+	lineageTag: 0679f1e7-fe69-4374-890c-773456d7af97
+
+	measure 'QA Register Entries' = ```
+			
+			        COUNTROWS('tbl_quality_register')
+			```
+		formatString: 0
+		lineageTag: e7ad771f-3a24-4154-a5a0-aa45cd011ef3
+
+	column project_stage
+		dataType: string
+		lineageTag: 6a0105dc-70b6-4881-9e59-2789402f79af
+		summarizeBy: none
+		sourceColumn: project_stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column test_category
+		dataType: string
+		lineageTag: 8cf1c1f8-67a4-4f38-898f-720ed6df6d9b
+		summarizeBy: none
+		sourceColumn: test_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_checks
+		dataType: int64
+		formatString: 0
+		lineageTag: 40380415-faf9-4d01-8bec-f157250ec6a4
+		summarizeBy: sum
+		sourceColumn: total_checks
+
+		annotation SummarizationSetBy = Automatic
+
+	column passed_checks
+		dataType: int64
+		formatString: 0
+		lineageTag: 1c778937-25d3-4a87-b44a-43c49cef50b6
+		summarizeBy: sum
+		sourceColumn: passed_checks
+
+		annotation SummarizationSetBy = Automatic
+
+	column source_file
+		dataType: string
+		lineageTag: 35a72739-b899-43de-a562-8c4112ecd4b6
+		summarizeBy: none
+		sourceColumn: source_file
+
+		annotation SummarizationSetBy = Automatic
+
+	column failed_checks
+		dataType: int64
+		formatString: 0
+		lineageTag: 75432828-6554-4cbc-85ff-c440f5c8a56d
+		summarizeBy: sum
+		sourceColumn: failed_checks
+
+		annotation SummarizationSetBy = Automatic
+
+	column pass_rate
+		dataType: double
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: f1d5a2a1-cc1e-411e-aa75-db642df64e58
+		summarizeBy: none
+		sourceColumn: pass_rate
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = User
+
+	column status
+		dataType: string
+		lineageTag: 6f0612a7-abe7-45b9-80ce-9ce0c3b37095
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_quality_register = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_quality_register", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"project_stage", type text}, {"test_category", type text}, {"total_checks", Int64.Type}, {"passed_checks", Int64.Type}, {"source_file", type text}, {"failed_checks", Int64.Type}, {"pass_rate", Int64.Type}, {"status", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

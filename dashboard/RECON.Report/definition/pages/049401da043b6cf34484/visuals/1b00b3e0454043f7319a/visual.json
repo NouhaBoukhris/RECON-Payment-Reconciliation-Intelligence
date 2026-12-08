@@ -1,0 +1,40 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+    "name": "1b00b3e0454043f7319a",
+    "position": {
+        "x": 208.58505564387917,
+        "y": 821.6216216216217,
+        "z": 22000,
+        "height": 42,
+        "width": 540,
+        "tabOrder": 22000
+    },
+    "visual": {
+        "visualType": "textbox",
+        "drillFilterOtherVisuals": true,
+        "objects": {
+            "general": [
+                {
+                    "properties": {
+                        "paragraphs": [
+                            {
+                                "textRuns": [
+                                    {
+                                        "value": "Detection gain with a known baseline",
+                                        "textStyle": {
+                                            "fontFamily": "Segoe UI",
+                                            "fontSize": "12pt",
+                                            "color": "#475569",
+                                            "fontWeight": "normal"
+                                        }
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {}
+    }
+}

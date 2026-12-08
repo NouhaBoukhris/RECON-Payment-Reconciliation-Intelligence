@@ -1,0 +1,72 @@
+table tbl_figure_catalog
+	lineageTag: 2cfaaa4d-640c-431c-984b-acc181b07161
+
+	column figure_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 24bb61b3-6301-482d-a5e1-c3073d641531
+		summarizeBy: sum
+		sourceColumn: figure_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column figure_name
+		dataType: string
+		lineageTag: c35eca80-0a0d-4e9c-a710-b05d7d3580b6
+		summarizeBy: none
+		sourceColumn: figure_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column title
+		dataType: string
+		lineageTag: ab0cf166-3d94-443b-a879-95b31c6ba761
+		summarizeBy: none
+		sourceColumn: title
+
+		annotation SummarizationSetBy = Automatic
+
+	column analytical_purpose
+		dataType: string
+		lineageTag: 0a81f89d-a56e-4612-97e4-9ff90c08bff5
+		summarizeBy: none
+		sourceColumn: analytical_purpose
+
+		annotation SummarizationSetBy = Automatic
+
+	column intended_audience
+		dataType: string
+		lineageTag: 461a1231-4eff-4bbc-bf96-3e167b2c9f86
+		summarizeBy: none
+		sourceColumn: intended_audience
+
+		annotation SummarizationSetBy = Automatic
+
+	column png_path
+		dataType: string
+		lineageTag: 2d94caf3-ba3b-4864-9d4d-c200a157461e
+		summarizeBy: none
+		sourceColumn: png_path
+
+		annotation SummarizationSetBy = Automatic
+
+	column pdf_path
+		dataType: string
+		lineageTag: dd911997-c994-4655-a6d8-66ead08c327c
+		summarizeBy: none
+		sourceColumn: pdf_path
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_figure_catalog = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_figure_catalog", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"figure_id", Int64.Type}, {"figure_name", type text}, {"title", type text}, {"analytical_purpose", type text}, {"intended_audience", type text}, {"png_path", type text}, {"pdf_path", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

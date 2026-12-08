@@ -1,0 +1,205 @@
+table tbl_paired_scenario_uncertainty
+	lineageTag: 00bf04f9-e5c8-4c45-a48a-8b73a889cd46
+
+	column scenario_id
+		dataType: string
+		lineageTag: d3d3ae13-4a23-43ae-b4f8-68345956f27b
+		summarizeBy: none
+		sourceColumn: scenario_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_deteriorated
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c6c08092-b59e-45dc-b941-c0ed185b1fd8
+		summarizeBy: none
+		sourceColumn: is_deteriorated
+
+		annotation SummarizationSetBy = Automatic
+
+	column observations
+		dataType: int64
+		formatString: 0
+		lineageTag: 6be1fd03-12fa-49ef-b07b-780ddec7e0a9
+		summarizeBy: sum
+		sourceColumn: observations
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimated_alert_rate
+		dataType: double
+		lineageTag: de3842bc-7029-43a6-99b7-a30c28df4543
+		summarizeBy: sum
+		sourceColumn: estimated_alert_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column known_alert_rate
+		dataType: double
+		lineageTag: 7d88aa41-39c5-4f28-9530-e6a00c85ef5d
+		summarizeBy: sum
+		sourceColumn: known_alert_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column known_only
+		dataType: int64
+		formatString: 0
+		lineageTag: be6ecd68-ba29-47e1-9473-683541b29b4a
+		summarizeBy: sum
+		sourceColumn: known_only
+
+		annotation SummarizationSetBy = Automatic
+
+	column estimated_only
+		dataType: int64
+		formatString: 0
+		lineageTag: fa278973-d34d-49b2-9ecf-45535d0b974d
+		summarizeBy: sum
+		sourceColumn: estimated_only
+
+		annotation SummarizationSetBy = Automatic
+
+	column difference
+		dataType: double
+		lineageTag: b6c19a24-4220-4495-8a03-ac84a5187416
+		summarizeBy: sum
+		sourceColumn: difference
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column paired_variance
+		dataType: double
+		lineageTag: a68a64cb-f41f-4a57-bee2-e63beeb071a1
+		summarizeBy: sum
+		sourceColumn: paired_variance
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column monte_carlo_se
+		dataType: double
+		lineageTag: 2ac76c15-ce30-4d3e-ac22-6f512b63c7be
+		summarizeBy: sum
+		sourceColumn: monte_carlo_se
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_lower
+		dataType: double
+		lineageTag: c8ce58ea-9a7d-44c1-acb8-a6d5c335c239
+		summarizeBy: sum
+		sourceColumn: ci_lower
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_upper
+		dataType: double
+		lineageTag: ae27d4dd-4e3a-479a-b6a8-6acc0cf74d34
+		summarizeBy: sum
+		sourceColumn: ci_upper
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column difference_pp
+		dataType: double
+		lineageTag: 5a3b7648-11e7-49b8-b336-207b1f872be4
+		summarizeBy: sum
+		sourceColumn: difference_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_lower_pp
+		dataType: double
+		lineageTag: bf7f4323-e3eb-4908-a98f-342be10e08d5
+		summarizeBy: sum
+		sourceColumn: ci_lower_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_upper_pp
+		dataType: double
+		lineageTag: 9ad5363f-6f5d-4414-88d1-8600e07f7b84
+		summarizeBy: sum
+		sourceColumn: ci_upper_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column metric
+		dataType: string
+		lineageTag: c523e571-e0f3-4f9e-9be8-58a71ec02469
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column interval_method
+		dataType: string
+		lineageTag: aead88ad-bafb-4012-bfbb-fa41ca4a4f9d
+		summarizeBy: none
+		sourceColumn: interval_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column exact_difference
+		dataType: double
+		lineageTag: 5f0501b9-a0ce-446e-9cd3-3569883d1980
+		summarizeBy: sum
+		sourceColumn: exact_difference
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column exact_lower
+		dataType: double
+		lineageTag: cb65c3e0-e269-4a27-ab02-f663a203e825
+		summarizeBy: sum
+		sourceColumn: exact_lower
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column exact_upper
+		dataType: double
+		lineageTag: a518e38a-ce95-4c49-bda6-b14aa94bcffe
+		summarizeBy: sum
+		sourceColumn: exact_upper
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition tbl_paired_scenario_uncertainty = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_paired_scenario_uncertainty", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"scenario_id", type text}, {"is_deteriorated", type logical}, {"observations", Int64.Type}, {"estimated_alert_rate", type number}, {"known_alert_rate", type number}, {"known_only", Int64.Type}, {"estimated_only", Int64.Type}, {"difference", type number}, {"paired_variance", type number}, {"monte_carlo_se", type number}, {"ci_lower", type number}, {"ci_upper", type number}, {"difference_pp", type number}, {"ci_lower_pp", type number}, {"ci_upper_pp", type number}, {"metric", type text}, {"interval_method", type text}, {"exact_difference", type number}, {"exact_lower", type number}, {"exact_upper", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

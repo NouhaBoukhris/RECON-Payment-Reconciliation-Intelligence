@@ -1,0 +1,1151 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+    "name": "e4df7044637f148ccea9",
+    "position": {
+        "x": 32,
+        "y": 280,
+        "z": 13000,
+        "height": 288,
+        "width": 756,
+        "tabOrder": 13000
+    },
+    "visual": {
+        "visualType": "lineChart",
+        "query": {
+            "queryState": {
+                "Category": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_daily_monitoring"
+                                        }
+                                    },
+                                    "Property": "day_id"
+                                }
+                            },
+                            "queryRef": "tbl_daily_monitoring.day_id",
+                            "nativeQueryRef": "day_id",
+                            "active": true
+                        }
+                    ]
+                },
+                "Tooltips": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_daily_monitoring"
+                                        }
+                                    },
+                                    "Property": "Daily Standardized Deviation"
+                                }
+                            },
+                            "queryRef": "tbl_daily_monitoring.Daily Standardized Deviation",
+                            "nativeQueryRef": "Z-score",
+                            "displayName": "Z-score"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "tbl_daily_monitoring"
+                                                }
+                                            },
+                                            "Property": "transfers_due"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(tbl_daily_monitoring.transfers_due)",
+                            "nativeQueryRef": "Eligible Payment",
+                            "displayName": "Eligible Payment"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "tbl_daily_monitoring"
+                                                }
+                                            },
+                                            "Property": "unmatched_count"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(tbl_daily_monitoring.unmatched_count)",
+                            "nativeQueryRef": "Unmatched Payments",
+                            "displayName": "Unmatched Payments"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "tbl_daily_monitoring"
+                                                }
+                                            },
+                                            "Property": "capacity_utilization"
+                                        }
+                                    },
+                                    "Function": 0
+                                }
+                            },
+                            "queryRef": "Sum(tbl_daily_monitoring.capacity_utilization)",
+                            "nativeQueryRef": "Capacity Utilization",
+                            "displayName": "Capacity Utilization",
+                            "format": "0%"
+                        },
+                        {
+                            "field": {
+                                "Aggregation": {
+                                    "Expression": {
+                                        "Column": {
+                                            "Expression": {
+                                                "SourceRef": {
+                                                    "Entity": "tbl_daily_monitoring"
+                                                }
+                                            },
+                                            "Property": "action"
+                                        }
+                                    },
+                                    "Function": 3
+                                }
+                            },
+                            "queryRef": "Min(tbl_daily_monitoring.action)",
+                            "nativeQueryRef": "Recommended Action",
+                            "displayName": "Recommended Action"
+                        }
+                    ]
+                },
+                "Y": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_daily_monitoring"
+                                        }
+                                    },
+                                    "Property": "Daily Observed Rate"
+                                }
+                            },
+                            "queryRef": "tbl_daily_monitoring.Daily Observed Rate",
+                            "nativeQueryRef": "Observed Rate",
+                            "displayName": "Observed Rate",
+                            "format": "0.00%"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_daily_monitoring"
+                                        }
+                                    },
+                                    "Property": "Baseline Unmatched Rate"
+                                }
+                            },
+                            "queryRef": "tbl_daily_monitoring.Baseline Unmatched Rate",
+                            "nativeQueryRef": "Baseline",
+                            "displayName": "Baseline",
+                            "format": "0.00%"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_daily_monitoring"
+                                        }
+                                    },
+                                    "Property": "Daily Upper Control Limit"
+                                }
+                            },
+                            "queryRef": "tbl_daily_monitoring.Daily Upper Control Limit",
+                            "nativeQueryRef": "UCL",
+                            "displayName": "UCL",
+                            "format": "0.00%"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_daily_monitoring"
+                                        }
+                                    },
+                                    "Property": "Daily Lower Control Limit"
+                                }
+                            },
+                            "queryRef": "tbl_daily_monitoring.Daily Lower Control Limit",
+                            "nativeQueryRef": "LCL",
+                            "displayName": "LCL",
+                            "format": "0.00%"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_daily_monitoring"
+                                        }
+                                    },
+                                    "Property": "Capacity Review Marker"
+                                }
+                            },
+                            "queryRef": "tbl_daily_monitoring.Capacity Review Marker",
+                            "nativeQueryRef": "Capacity",
+                            "format": "\"Day 36: \"0.00%",
+                            "displayName": "Capacity"
+                        },
+                        {
+                            "field": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_daily_monitoring"
+                                        }
+                                    },
+                                    "Property": "Statistical Investigation Marker"
+                                }
+                            },
+                            "queryRef": "tbl_daily_monitoring.Statistical Investigation Marker",
+                            "nativeQueryRef": "Signal",
+                            "format": "\"Day 43: \"0.00%",
+                            "displayName": "Signal"
+                        }
+                    ]
+                }
+            },
+            "sortDefinition": {
+                "sort": [
+                    {
+                        "field": {
+                            "Measure": {
+                                "Expression": {
+                                    "SourceRef": {
+                                        "Entity": "tbl_daily_monitoring"
+                                    }
+                                },
+                                "Property": "Daily Observed Rate"
+                            }
+                        },
+                        "direction": "Descending"
+                    }
+                ],
+                "isDefaultSort": true
+            }
+        },
+        "objects": {
+            "lineStyles": [
+                {
+                    "properties": {
+                        "strokeWidth": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "2.5D"
+                                }
+                            }
+                        },
+                        "showMarker": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "markerSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "4D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "tbl_daily_monitoring.Daily Observed Rate"
+                    }
+                },
+                {
+                    "properties": {
+                        "lineStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'dashed'"
+                                }
+                            }
+                        },
+                        "strokeWidth": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "1.5D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "tbl_daily_monitoring.Baseline Unmatched Rate"
+                    }
+                },
+                {
+                    "properties": {
+                        "lineStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'dashed'"
+                                }
+                            }
+                        },
+                        "strokeWidth": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "1.5D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "tbl_daily_monitoring.Daily Upper Control Limit"
+                    }
+                },
+                {
+                    "properties": {
+                        "lineStyle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'dashed'"
+                                }
+                            }
+                        },
+                        "strokeWidth": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "1.5D"
+                                }
+                            }
+                        },
+                        "lineChartType": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'linear'"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "tbl_daily_monitoring.Daily Lower Control Limit"
+                    }
+                },
+                {
+                    "properties": {
+                        "lineChartType": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'linear'"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "properties": {
+                        "showMarker": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "markerColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#D97706'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "markerSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "8D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "tbl_daily_monitoring.Capacity Review Marker"
+                    }
+                },
+                {
+                    "properties": {
+                        "showMarker": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "markerColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#DC2626'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "markerSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "8D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "tbl_daily_monitoring.Statistical Investigation Marker"
+                    }
+                }
+            ],
+            "dataPoint": [
+                {
+                    "properties": {
+                        "fill": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#337AB7'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "tbl_daily_monitoring.Daily Observed Rate"
+                    }
+                },
+                {
+                    "properties": {
+                        "fill": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#0D9488'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "tbl_daily_monitoring.Baseline Unmatched Rate"
+                    }
+                },
+                {
+                    "properties": {
+                        "fill": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#D97706'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "tbl_daily_monitoring.Daily Upper Control Limit"
+                    }
+                },
+                {
+                    "properties": {
+                        "fill": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#D97706'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "tbl_daily_monitoring.Daily Lower Control Limit"
+                    }
+                },
+                {
+                    "properties": {
+                        "fill": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#D97706'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "tbl_daily_monitoring.Capacity Review Marker"
+                    }
+                },
+                {
+                    "properties": {
+                        "fill": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#DC2626'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "tbl_daily_monitoring.Statistical Investigation Marker"
+                    }
+                }
+            ],
+            "categoryAxis": [
+                {
+                    "properties": {
+                        "start": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "1D"
+                                }
+                            }
+                        },
+                        "end": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "50D"
+                                }
+                            }
+                        },
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "10D"
+                                }
+                            }
+                        },
+                        "labelColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#64748B'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "labelDisplayUnits": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "1D"
+                                }
+                            }
+                        },
+                        "showAxisTitle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "titleText": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Observation Day'"
+                                }
+                            }
+                        },
+                        "titleFontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "8D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "valueAxis": [
+                {
+                    "properties": {
+                        "start": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "0D"
+                                }
+                            }
+                        },
+                        "end": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "0.08D"
+                                }
+                            }
+                        },
+                        "showAxisTitle": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "titleText": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Unmatched Payment Rate'"
+                                }
+                            }
+                        },
+                        "titleFontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "8D"
+                                }
+                            }
+                        },
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "10D"
+                                }
+                            }
+                        },
+                        "labelColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#64748B'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "labelDisplayUnits": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "1D"
+                                }
+                            }
+                        },
+                        "gridlineColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#E2E8F0'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "legend": [
+                {
+                    "properties": {
+                        "position": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'BottomCenter'"
+                                }
+                            }
+                        },
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "10D"
+                                }
+                            }
+                        },
+                        "labelColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#64748B'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "labels": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "labelPosition": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Above'"
+                                }
+                            }
+                        },
+                        "labelDensity": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "100L"
+                                }
+                            }
+                        },
+                        "minimumOffset": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "5D"
+                                }
+                            }
+                        },
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "12D"
+                                }
+                            }
+                        },
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "color": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#DC2626'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "labelPrecision": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "2L"
+                                }
+                            }
+                        },
+                        "labelDisplayUnits": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "1D"
+                                }
+                            }
+                        },
+                        "enableBackground": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "backgroundColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#FEE2E2'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "properties": {
+                        "showSeries": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "tbl_daily_monitoring.Daily Observed Rate"
+                    }
+                },
+                {
+                    "properties": {
+                        "showSeries": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "tbl_daily_monitoring.Baseline Unmatched Rate"
+                    }
+                },
+                {
+                    "properties": {
+                        "showSeries": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "tbl_daily_monitoring.Daily Lower Control Limit"
+                    }
+                },
+                {
+                    "properties": {
+                        "showSeries": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "tbl_daily_monitoring.Daily Upper Control Limit"
+                    }
+                },
+                {
+                    "properties": {
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "12D"
+                                }
+                            }
+                        },
+                        "color": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#D97706'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "labelPrecision": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "2L"
+                                }
+                            }
+                        },
+                        "labelPosition": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Above'"
+                                }
+                            }
+                        },
+                        "backgroundTransparency": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "0D"
+                                }
+                            }
+                        },
+                        "labelContentLayout": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'SingleLine'"
+                                }
+                            }
+                        },
+                        "enableTitleDataLabel": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        },
+                        "titleContentType": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Series name'"
+                                }
+                            }
+                        },
+                        "backgroundColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#FFF1D9'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "tbl_daily_monitoring.Capacity Review Marker"
+                    }
+                },
+                {
+                    "properties": {
+                        "labelPosition": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Above'"
+                                }
+                            }
+                        },
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "11D"
+                                }
+                            }
+                        },
+                        "color": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#DC2626'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "labelPrecision": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "2L"
+                                }
+                            }
+                        },
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "backgroundTransparency": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "0D"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "metadata": "tbl_daily_monitoring.Statistical Investigation Marker"
+                    }
+                },
+                {
+                    "properties": {
+                        "dynamicLabelValue": {
+                            "expr": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_daily_monitoring"
+                                        }
+                                    },
+                                    "Property": "Statistical Investigation Marker"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "data": [
+                            {
+                                "dataViewWildcard": {
+                                    "matchingOption": 1
+                                }
+                            }
+                        ],
+                        "highlightMatching": 1
+                    }
+                },
+                {
+                    "properties": {
+                        "dynamicLabelValue": {
+                            "expr": {
+                                "Measure": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_daily_monitoring"
+                                        }
+                                    },
+                                    "Property": "Capacity Review Marker"
+                                }
+                            }
+                        }
+                    },
+                    "selector": {
+                        "data": [
+                            {
+                                "dataViewWildcard": {
+                                    "matchingOption": 1
+                                }
+                            }
+                        ],
+                        "metadata": "tbl_daily_monitoring.Capacity Review Marker",
+                        "highlightMatching": 1
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Statistical Monitoring'"
+                                }
+                            }
+                        },
+                        "fontFamily": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                                }
+                            }
+                        },
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "18D"
+                                }
+                            }
+                        },
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "fontColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#172B4D'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "subTitle": [
+                {
+                    "properties": {
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Volume-adjusted three-sigma control chart'"
+                                }
+                            }
+                        },
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "11D"
+                                }
+                            }
+                        },
+                        "fontColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#64748B'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "border": [
+                {
+                    "properties": {
+                        "color": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#E2E8F0'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "drillFilterOtherVisuals": true
+    }
+}

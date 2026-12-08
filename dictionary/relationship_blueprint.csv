@@ -1,0 +1,8 @@
+dimension_table,dimension_key,fact_table,fact_key,cardinality,cross_filter_direction,implementation_status
+scenario_design,scenario_id,performance_by_scenario,scenario_id,One-to-many,Single,Proposed
+scenario_design,scenario_id,scenario_uncertainty,scenario_id,One-to-many,Single,Proposed
+scenario_design,scenario_id,paired_scenario_uncertainty,scenario_id,One-to-many,Single,Proposed
+reference_design,reference_id,performance_by_scenario,reference_id,One-to-many,Single,Proposed
+reference_design,reference_id,performance_by_volume,reference_id,One-to-many,Single,Proposed
+reference_design,reference_id,performance_overall,reference_id,One-to-many,Single,Proposed
+reference_design,reference_id,scenario_uncertainty,reference_id,One-to-many,Single,Proposed

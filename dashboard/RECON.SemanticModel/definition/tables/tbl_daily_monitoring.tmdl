@@ -1,0 +1,742 @@
+table tbl_daily_monitoring
+	lineageTag: 0a90685f-9cc8-4219-bf51-496e815c9790
+
+	measure 'Total Observation Days' = ```
+			
+			        DISTINCTCOUNT('tbl_daily_monitoring'[day_id])
+			```
+		formatString: 0
+		lineageTag: c395735e-d764-44ff-93b8-bc4eaf9000bc
+
+	measure 'Total Eligible Payments' = ```
+			
+			        SUM('tbl_daily_monitoring'[transfers_due])
+			```
+		formatString: 0
+		lineageTag: 30e79cf1-7d88-4053-b2bf-8c29de1fbde7
+
+	measure 'Total Unmatched Payments' = ```
+			
+			        SUM('tbl_daily_monitoring'[unmatched_count])
+			```
+		formatString: 0
+		lineageTag: cad32457-613f-44f8-b674-10b6a39fd3c1
+
+	measure 'Total Matched Payments' = ```
+			
+			        SUM('tbl_daily_monitoring'[matched_count])
+			```
+		formatString: 0
+		lineageTag: 258f6abc-2b88-4fa2-abf2-6a321a386f44
+
+	measure 'Unmatched Payment Rate' = ```
+			
+			        DIVIDE(
+			            [Total Unmatched Payments],
+			            [Total Eligible Payments]
+			        )
+			```
+		lineageTag: db11a199-b15b-4065-9d74-2f34549233a7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Reconciliation Rate' = ```
+			
+			        DIVIDE(
+			            [Total Matched Payments],
+			            [Total Eligible Payments]
+			        )
+			```
+		lineageTag: b1e9ad7b-ad5d-4829-8c65-3676a4222f04
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Daily Volume' = ```
+			
+			        DIVIDE(
+			            [Total Eligible Payments],
+			            [Total Observation Days]
+			        )
+			```
+		lineageTag: a6809d6f-dbb3-476c-9c31-746ebc0cdd8c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Daily Workload' = ```
+			
+			        DIVIDE(
+			            [Total Unmatched Payments],
+			            [Total Observation Days]
+			        )
+			```
+		lineageTag: 0e2ad81d-edb2-4e0d-bddc-e9af593b480e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Maximum Daily Volume' = ```
+			
+			        MAX('tbl_daily_monitoring'[transfers_due])
+			```
+		formatString: 0
+		lineageTag: 86ffe709-9b5b-457e-8669-2bf8ce9e73a4
+
+	measure 'Maximum Daily Workload' = ```
+			
+			        MAX('tbl_daily_monitoring'[unmatched_count])
+			```
+		formatString: 0
+		lineageTag: a7642f02-4a02-439e-bc4e-62569ededa60
+
+	measure 'Maximum Unmatched Rate' = ```
+			
+			        MAX('tbl_daily_monitoring'[unmatched_rate])
+			```
+		lineageTag: 2b7b480c-e80c-4414-a867-851c4dfcc71e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Baseline Unmatched Rate' = ```
+			
+			        CALCULATE(
+			            [Unmatched Payment Rate],
+			            REMOVEFILTERS('tbl_daily_monitoring'),
+			            'tbl_daily_monitoring'[phase] = "Baseline"
+			        )
+			```
+		lineageTag: bb04cfc1-97ef-42e3-ac53-a55b2dc723a4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Baseline Observation Days' = ```
+			
+			        CALCULATE(
+			            [Total Observation Days],
+			            'tbl_daily_monitoring'[phase] = "Baseline"
+			        )
+			```
+		formatString: 0
+		lineageTag: 9ad52c90-c178-4b0f-b09b-a4d0164856d1
+
+	measure 'Monitoring Observation Days' = ```
+			
+			        CALCULATE(
+			            [Total Observation Days],
+			            'tbl_daily_monitoring'[phase] = "Monitoring"
+			        )
+			```
+		formatString: 0
+		lineageTag: 48ce2ef3-6884-4ede-b041-56a133725815
+
+	measure 'Baseline Eligible Payments' = ```
+			
+			        CALCULATE(
+			            [Total Eligible Payments],
+			            'tbl_daily_monitoring'[phase] = "Baseline"
+			        )
+			```
+		formatString: 0
+		lineageTag: 88630bd8-0053-4b30-b324-00b2d4d31dab
+
+	measure 'Monitoring Eligible Payments' = ```
+			
+			        CALCULATE(
+			            [Total Eligible Payments],
+			            'tbl_daily_monitoring'[phase] = "Monitoring"
+			        )
+			```
+		formatString: 0
+		lineageTag: 4b836576-29c8-40d0-a76f-504f504b2f03
+
+	measure 'Monitoring Unmatched Payments' = ```
+			
+			        CALCULATE(
+			            [Total Unmatched Payments],
+			            'tbl_daily_monitoring'[phase] = "Monitoring"
+			        )
+			```
+		formatString: 0
+		lineageTag: d00aa7fc-8ae5-45b0-b9d2-b0ad15507abd
+
+	measure 'Monitoring Unmatched Rate' = ```
+			
+			        DIVIDE(
+			            [Monitoring Unmatched Payments],
+			            [Monitoring Eligible Payments]
+			        )
+			```
+		lineageTag: ee3cfad1-1058-4779-99c0-bcdaee306d17
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Baseline Statistical Signals' = ```
+			
+			        COALESCE(
+			            CALCULATE(
+			                COUNTROWS('tbl_daily_monitoring'),
+			                'tbl_daily_monitoring'[phase] = "Baseline",
+			                FILTER(
+			                    'tbl_daily_monitoring',
+			                    'tbl_daily_monitoring'[high_signal] = TRUE()
+			                    || 'tbl_daily_monitoring'[low_signal] = TRUE()
+			                )
+			            ),
+			            0
+			        )
+			```
+		formatString: 0
+		lineageTag: fa01641c-9dca-4ea2-98e5-1f8d1ce548f9
+
+	measure 'Monitoring High Signals' = ```
+			
+			        COALESCE(
+			            CALCULATE(
+			                COUNTROWS('tbl_daily_monitoring'),
+			                'tbl_daily_monitoring'[phase] = "Monitoring",
+			                'tbl_daily_monitoring'[high_signal] = TRUE()
+			            ),
+			            0
+			        )
+			```
+		formatString: 0
+		lineageTag: abe6337f-6d69-479e-b430-41af3f7552d3
+
+	measure 'Monitoring Low Signals' = ```
+			
+			        COALESCE(
+			            CALCULATE(
+			                COUNTROWS('tbl_daily_monitoring'),
+			                'tbl_daily_monitoring'[phase] = "Monitoring",
+			                'tbl_daily_monitoring'[low_signal] = TRUE()
+			            ),
+			            0
+			        )
+			```
+		formatString: 0
+		lineageTag: 6ce2340a-97db-41e3-be71-8a4758ce837b
+
+	measure 'Total Monitoring Signals' = ```
+			
+			        [Monitoring High Signals] + [Monitoring Low Signals]
+			```
+		formatString: 0
+		lineageTag: c98988b8-27d6-4b01-9730-b2171ea65166
+
+	measure 'Monitoring Days Within Limits' = ```
+			
+			        [Monitoring Observation Days] - [Total Monitoring Signals]
+			```
+		formatString: 0
+		lineageTag: ac12b0cc-166c-4f0c-9600-3e4621752684
+
+	measure 'Monitoring Signal Rate' = ```
+			
+			        DIVIDE(
+			            [Total Monitoring Signals],
+			            [Monitoring Observation Days]
+			        )
+			```
+		lineageTag: 6f02972b-668b-41de-a033-29d0206aea0b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'First Monitoring Signal Day' = ```
+			
+			        CALCULATE(
+			            MIN('tbl_daily_monitoring'[day_id]),
+			            'tbl_daily_monitoring'[phase] = "Monitoring",
+			            FILTER(
+			                'tbl_daily_monitoring',
+			                'tbl_daily_monitoring'[high_signal] = TRUE()
+			                || 'tbl_daily_monitoring'[low_signal] = TRUE()
+			            )
+			        )
+			```
+		formatString: 0
+		lineageTag: ffe49bb8-6b63-499b-9d96-6cda5bcbb75a
+
+	measure 'Daily Observed Rate' = ```
+			
+			        [Unmatched Payment Rate]
+			```
+		lineageTag: 20899c6f-182d-423c-b4f2-bf2b543d454a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Daily Upper Control Limit' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_daily_monitoring'[upper_control_limit]
+			        )
+			```
+		lineageTag: 1be7fad1-04ab-461d-8f4e-b1b0f576a3f3
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Daily Lower Control Limit' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_daily_monitoring'[lower_control_limit]
+			        )
+			```
+		lineageTag: 42dd60c7-9cf5-4e8a-9a65-3fe435ef89a4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Daily Standardized Deviation' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_daily_monitoring'[z_score]
+			        )
+			```
+		lineageTag: 96a804f7-df8d-4b26-9022-acdab6cd7b41
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Maximum Monitoring Z Score' = ```
+			
+			        CALCULATE(
+			            MAX('tbl_daily_monitoring'[z_score]),
+			            'tbl_daily_monitoring'[phase] = "Monitoring"
+			        )
+			```
+		lineageTag: 784015d3-80d7-4c87-a834-a419a23b5a9d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Daily Investigation Capacity' = ```
+			
+			        40
+			```
+		formatString: 0
+		lineageTag: 797ebdfe-598f-4220-8118-8974fbded4b6
+
+	measure 'Daily Capacity Utilization' = ```
+			
+			        DIVIDE(
+			            [Total Unmatched Payments],
+			            [Daily Investigation Capacity]
+			        )
+			```
+		lineageTag: 18392873-dfcf-48f0-9134-b481aa8feb40
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Daily Capacity Excess' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_daily_monitoring'[capacity_excess]
+			        )
+			```
+		formatString: 0
+		lineageTag: 5e5f06cb-e46d-4eb3-8f21-2d58231b8d66
+
+	measure 'Daily Operational Action' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_daily_monitoring'[action]
+			        )
+			```
+		lineageTag: fc54ce23-7b4e-4450-bef3-7a71218a47a6
+
+	measure 'Monitoring Average Daily Workload' = ```
+			
+			        DIVIDE(
+			            [Monitoring Unmatched Payments],
+			            [Monitoring Observation Days]
+			        )
+			```
+		lineageTag: 70ab7cd5-0134-48e3-b656-9993ee98e417
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Monitoring Average Capacity Utilization' = ```
+			
+			        DIVIDE(
+			            [Monitoring Average Daily Workload],
+			            [Daily Investigation Capacity]
+			        )
+			```
+		lineageTag: 0e10a5ed-b5ed-4b8b-9e07-4741b4c86564
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Maximum Monitoring Workload' = ```
+			
+			        CALCULATE(
+			            MAX('tbl_daily_monitoring'[unmatched_count]),
+			            'tbl_daily_monitoring'[phase] = "Monitoring"
+			        )
+			```
+		formatString: 0
+		lineageTag: c7e65ad0-8e42-4f80-8487-ef824f3748ca
+
+	measure 'Maximum Monitoring Capacity Utilization' = ```
+			
+			        DIVIDE(
+			            [Maximum Monitoring Workload],
+			            [Daily Investigation Capacity]
+			        )
+			```
+		lineageTag: 8d883f79-187d-4cee-91e8-12c8b899bb0e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Statistical Investigation Days' = ```
+			
+			        COALESCE(
+			            CALCULATE(
+			                COUNTROWS('tbl_daily_monitoring'),
+			                'tbl_daily_monitoring'[phase] = "Monitoring",
+			                'tbl_daily_monitoring'[capacity_exceeded] = FALSE(),
+			                FILTER(
+			                    'tbl_daily_monitoring',
+			                    'tbl_daily_monitoring'[high_signal] = TRUE()
+			                    || 'tbl_daily_monitoring'[low_signal] = TRUE()
+			                )
+			            ),
+			            0
+			        )
+			```
+		formatString: 0
+		lineageTag: 2462f974-46be-47ef-815c-da28a159c421
+
+	measure 'Capacity Review Days' = ```
+			
+			        COALESCE(
+			            CALCULATE(
+			                COUNTROWS('tbl_daily_monitoring'),
+			                'tbl_daily_monitoring'[phase] = "Monitoring",
+			                'tbl_daily_monitoring'[capacity_exceeded] = TRUE(),
+			                'tbl_daily_monitoring'[high_signal] = FALSE(),
+			                'tbl_daily_monitoring'[low_signal] = FALSE()
+			            ),
+			            0
+			        )
+			```
+		formatString: 0
+		lineageTag: e0b6629f-b563-4889-86b4-af6c8c73a910
+
+	measure 'Combined Escalation Days' = ```
+			
+			        COALESCE(
+			            CALCULATE(
+			                COUNTROWS('tbl_daily_monitoring'),
+			                'tbl_daily_monitoring'[phase] = "Monitoring",
+			                'tbl_daily_monitoring'[capacity_exceeded] = TRUE(),
+			                FILTER(
+			                    'tbl_daily_monitoring',
+			                    'tbl_daily_monitoring'[high_signal] = TRUE()
+			                    || 'tbl_daily_monitoring'[low_signal] = TRUE()
+			                )
+			            ),
+			            0
+			        )
+			```
+		formatString: 0
+		lineageTag: 7cab3a64-0bc4-430f-89da-f047573c70e1
+
+	measure 'Routine Monitoring Days' = ```
+			
+			        COALESCE(
+			            CALCULATE(
+			                COUNTROWS('tbl_daily_monitoring'),
+			                'tbl_daily_monitoring'[phase] = "Monitoring",
+			                'tbl_daily_monitoring'[capacity_exceeded] = FALSE(),
+			                'tbl_daily_monitoring'[high_signal] = FALSE(),
+			                'tbl_daily_monitoring'[low_signal] = FALSE()
+			            ),
+			            0
+			        )
+			```
+		formatString: 0
+		lineageTag: d90c5c49-4138-4489-88b3-d6344ce98f37
+
+	measure 'Total Action Days' = ```
+			
+			        [Statistical Investigation Days]
+			        + [Capacity Review Days]
+			        + [Combined Escalation Days]
+			```
+		formatString: 0
+		lineageTag: a2f06ca4-ce4d-4907-ab85-7bd6abbb8e25
+
+	measure 'Monitoring Action Rate' = ```
+			
+			        DIVIDE(
+			            [Total Action Days],
+			            [Monitoring Observation Days]
+			        )
+			```
+		lineageTag: 89d02657-cd01-4bdd-a15e-d16dc7a0ff65
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Capacity Exceedance Days' = ```
+			
+			        [Capacity Review Days]
+			        + [Combined Escalation Days]
+			```
+		formatString: 0
+		lineageTag: 0725ee19-1423-4a0d-a6b6-f70854e64eca
+
+	measure 'Capacity Exceedance Rate' = ```
+			
+			        DIVIDE(
+			            [Capacity Exceedance Days],
+			            [Monitoring Observation Days]
+			        )
+			```
+		lineageTag: 7e3345b3-4b3a-4ac1-9b1b-44e951714aac
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Monitoring Capacity Excess' = ```
+			
+			        COALESCE(
+			            CALCULATE(
+			                SUM('tbl_daily_monitoring'[capacity_excess]),
+			                'tbl_daily_monitoring'[phase] = "Monitoring"
+			            ),
+			            0
+			        )
+			```
+		formatString: 0
+		lineageTag: 7c934371-4d01-4c6a-a19e-ca10e03baf21
+
+	measure 'Maximum Monitoring Capacity Excess' = ```
+			
+			        CALCULATE(
+			            MAX('tbl_daily_monitoring'[capacity_excess]),
+			            'tbl_daily_monitoring'[phase] = "Monitoring"
+			        )
+			```
+		formatString: 0
+		lineageTag: b75d76dc-4b8f-44ee-ae18-830521c4b690
+
+	measure 'Capacity Review Marker' = ```
+			
+			        IF(
+			            SELECTEDVALUE('tbl_daily_monitoring'[day_id]) = 36,
+			            [Daily Observed Rate],
+			            BLANK()
+			        )
+			```
+		lineageTag: 235ee8d2-6314-4338-bb6e-ca3e55ca6065
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Statistical Investigation Marker' = ```
+			
+			        IF(
+			            SELECTEDVALUE('tbl_daily_monitoring'[day_id]) = 43,
+			            [Daily Observed Rate],
+			            BLANK()
+			        )
+			```
+		lineageTag: 6d52be87-fb1c-4678-8d28-4cf18a1970eb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column day_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 28209b33-855d-47f6-b316-f924accddc5f
+		summarizeBy: sum
+		sourceColumn: day_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 12321356-fac3-4d65-9a73-2daa97f33381
+		summarizeBy: none
+		sourceColumn: date
+
+		variation Variation
+			isDefault
+			relationship: fd73aae0-e973-41b1-8dd6-5d213d6ec0c2
+			defaultHierarchy: LocalDateTable_7801515a-e23d-4c3c-9af2-d167a2cf9206.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column phase
+		dataType: string
+		lineageTag: 731164f8-241e-4bac-a6ca-e6bba15f66d0
+		summarizeBy: none
+		sourceColumn: phase
+
+		annotation SummarizationSetBy = Automatic
+
+	column transfers_due
+		dataType: int64
+		formatString: 0
+		lineageTag: b1c9a36c-7b96-444d-8384-b4fc3babb3b5
+		summarizeBy: sum
+		sourceColumn: transfers_due
+
+		annotation SummarizationSetBy = Automatic
+
+	column true_probability
+		dataType: double
+		lineageTag: 33f89ca4-df8a-4e58-b6b4-0417f1568977
+		summarizeBy: sum
+		sourceColumn: true_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column unmatched_count
+		dataType: int64
+		formatString: 0
+		lineageTag: d0ab1160-7fe3-42a9-80fb-7fee8a0855af
+		summarizeBy: sum
+		sourceColumn: unmatched_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_constructed
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 34f9aceb-65be-4599-9264-3288c9bc70a8
+		summarizeBy: none
+		sourceColumn: is_constructed
+
+		annotation SummarizationSetBy = Automatic
+
+	column matched_count
+		dataType: int64
+		formatString: 0
+		lineageTag: da12f8b2-b9af-47cb-be1a-e712f27c20ee
+		summarizeBy: sum
+		sourceColumn: matched_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column unmatched_rate
+		dataType: double
+		lineageTag: c008ded2-24ad-437d-a113-f27ec24f0548
+		summarizeBy: sum
+		sourceColumn: unmatched_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reconciliation_rate
+		dataType: double
+		lineageTag: e31d3226-440d-4010-bac7-321c6f5e6752
+		summarizeBy: sum
+		sourceColumn: reconciliation_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column standard_error
+		dataType: double
+		lineageTag: 218ebfdc-5b27-428b-b539-c482d8168489
+		summarizeBy: sum
+		sourceColumn: standard_error
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lower_control_limit
+		dataType: double
+		lineageTag: 8333d4cd-278f-4fa2-9255-874a43b94277
+		summarizeBy: sum
+		sourceColumn: lower_control_limit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column upper_control_limit
+		dataType: double
+		lineageTag: f96307d8-6ec8-41f1-8320-a1cd4f6c2716
+		summarizeBy: sum
+		sourceColumn: upper_control_limit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column z_score
+		dataType: double
+		lineageTag: b370ab75-ca84-47b2-aca6-83c26c7d08a7
+		summarizeBy: sum
+		sourceColumn: z_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column capacity_utilization
+		dataType: double
+		lineageTag: 3b0e18b5-eec7-45ba-b133-32516095c595
+		summarizeBy: sum
+		sourceColumn: capacity_utilization
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column capacity_excess
+		dataType: int64
+		formatString: 0
+		lineageTag: 846c2024-4fb0-4eb8-96fd-74a5e44657b2
+		summarizeBy: sum
+		sourceColumn: capacity_excess
+
+		annotation SummarizationSetBy = Automatic
+
+	column high_signal
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b1290d97-4440-40a8-8434-317bf54f1540
+		summarizeBy: none
+		sourceColumn: high_signal
+
+		annotation SummarizationSetBy = Automatic
+
+	column low_signal
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c01cbd95-ff17-4fde-837c-330a2dbdc12d
+		summarizeBy: none
+		sourceColumn: low_signal
+
+		annotation SummarizationSetBy = Automatic
+
+	column capacity_exceeded
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f829891d-9058-4a33-a8e0-00fe8330f3b0
+		summarizeBy: none
+		sourceColumn: capacity_exceeded
+
+		annotation SummarizationSetBy = Automatic
+
+	column action
+		dataType: string
+		lineageTag: 2b62efbb-0318-4520-bf24-42c62bc9604b
+		summarizeBy: none
+		sourceColumn: action
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_daily_monitoring = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_daily_monitoring", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"day_id", Int64.Type}, {"date", type date}, {"phase", type text}, {"transfers_due", Int64.Type}, {"true_probability", type number}, {"unmatched_count", Int64.Type}, {"is_constructed", type logical}, {"matched_count", Int64.Type}, {"unmatched_rate", type number}, {"reconciliation_rate", type number}, {"standard_error", type number}, {"lower_control_limit", type number}, {"upper_control_limit", type number}, {"z_score", type number}, {"capacity_utilization", type number}, {"capacity_excess", Int64.Type}, {"high_signal", type logical}, {"low_signal", type logical}, {"capacity_exceeded", type logical}, {"action", type text}})
+				in
+				  #"Changed column type"
+

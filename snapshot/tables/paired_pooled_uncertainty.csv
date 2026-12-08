@@ -1,0 +1,3 @@
+metric,scenarios,observations,additional_known_alerts,additional_estimated_alerts,difference,monte_carlo_variance,monte_carlo_se,ci_lower,ci_upper,difference_pp,ci_lower_pp,ci_upper_pp,confidence_level,interval_method
+Detection rate difference,4,200000,16382,0,0.08191,9.017871982441076e-8,3.0029771864669694e-4,0.08132142728681292,0.08249857271318707,8.190999999999999,8.132142728681293,8.249857271318707,0.95,Stratified paired normal approximation
+False-positive rate difference,2,100000,233,0,0.00232999999999999,1.1623063461267352e-8,1.0781031240687206e-4,0.00211869567052051,0.00254130432947948,0.23299999999999996,0.21186956705205187,0.25413043294794807,0.95,Stratified paired normal approximation

@@ -1,0 +1,53 @@
+project_stage,test_category,total_checks,passed_checks,source_file,failed_checks,pass_rate,status
+Case study and Monte Carlo,Data quality validation,15,15,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Negative testing,6,6,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Reproducibility testing,1,1,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,CSV round-trip consistency,1,1,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Imported data validation,15,15,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Independent QCC validation,5,5,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Business decision rule testing,6,6,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Business decision validation,7,7,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Power BI export validation,9,9,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Experimental design,10,10,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Pilot structural validation,10,10,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Pilot statistical diagnostics,2,2,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Pilot reproducibility,1,1,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Full-scale structural validation,15,15,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Full-scale statistical diagnostics,12,12,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Full-scale reproducibility,1,1,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Monitoring implementation validation,15,15,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Exact binomial probability diagnostics,36,36,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Final deterministic validation,12,12,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Complete RDS round-trip validation,3,3,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Power BI CSV round-trip validation,7,7,project_quality_master.csv,0,1,PASS
+Case study and Monte Carlo,Power BI analytical consistency,12,12,project_quality_master.csv,0,1,PASS
+Statistical performance,performance_function_tests,10,10,performance_function_tests.csv,0,1,PASS
+Statistical performance,performance_validation,15,15,performance_validation.csv,0,1,PASS
+Uncertainty analysis,uncertainty_validation,15,15,uncertainty_validation.csv,0,1,PASS
+Volume sensitivity,Source file integrity,4,4,volume_quality_summary.csv,0,1,PASS
+Volume sensitivity,Exact probability function testing,10,10,volume_quality_summary.csv,0,1,PASS
+Volume sensitivity,Original theoretical benchmark agreement,12,12,volume_quality_summary.csv,0,1,PASS
+Volume sensitivity,Target volume requirement validation,12,12,volume_quality_summary.csv,0,1,PASS
+Volume sensitivity,Volume sensitivity validation,15,15,volume_quality_summary.csv,0,1,PASS
+Volume sensitivity,RDS round-trip validation,2,2,volume_quality_summary.csv,0,1,PASS
+Baseline sensitivity,Source file integrity,4,4,baseline_quality_summary.csv,0,1,PASS
+Baseline sensitivity,Probability and quantile function testing,15,15,baseline_quality_summary.csv,0,1,PASS
+Baseline sensitivity,Original theoretical benchmark agreement,12,12,baseline_quality_summary.csv,0,1,PASS
+Baseline sensitivity,Baseline sensitivity validation,22,22,baseline_quality_summary.csv,0,1,PASS
+Baseline sensitivity,RDS round-trip validation,2,2,baseline_quality_summary.csv,0,1,PASS
+Threshold optimization,Source file integrity,6,6,threshold_quality_summary.csv,0,1,PASS
+Threshold optimization,Threshold function testing,12,12,threshold_quality_summary.csv,0,1,PASS
+Threshold optimization,Original fixed-reference benchmark agreement,12,12,threshold_quality_summary.csv,0,1,PASS
+Threshold optimization,Baseline uncertainty benchmark agreement,6,6,threshold_quality_summary.csv,0,1,PASS
+Threshold optimization,Independent optimum validation,12,12,threshold_quality_summary.csv,0,1,PASS
+Threshold optimization,Monotonic threshold behavior,18,18,threshold_quality_summary.csv,0,1,PASS
+Threshold optimization,Threshold analytical validation,20,20,threshold_quality_summary.csv,0,1,PASS
+Threshold optimization,RDS round-trip validation,2,2,threshold_quality_summary.csv,0,1,PASS
+Economic decision support,Source file integrity,4,4,cost_quality_summary.csv,0,1,PASS
+Economic decision support,Economic function testing,12,12,cost_quality_summary.csv,0,1,PASS
+Economic decision support,Independent economic optimum validation,216,216,cost_quality_summary.csv,0,1,PASS
+Economic decision support,Economic analytical validation,20,20,cost_quality_summary.csv,0,1,PASS
+Economic decision support,RDS round-trip validation,2,2,cost_quality_summary.csv,0,1,PASS
+Professional visualizations,Source file integrity,10,10,viz_quality_summary.csv,0,1,PASS
+Professional visualizations,Executive analytical validation,25,25,viz_quality_summary.csv,0,1,PASS
+Professional visualizations,Visualization export verification,12,12,viz_quality_summary.csv,0,1,PASS

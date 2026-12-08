@@ -1,0 +1,3 @@
+phase,days,total_transfers,total_matched,total_unmatched,unmatched_rate,reconciliation_rate,avg_daily_workload
+Baseline,30,15000,14504,496,0.03306666666666667,0.9669333333333332,16.533333333333335
+Monitoring,20,11500,11115,385,0.03347826086956521,0.9665217391304348,19.25

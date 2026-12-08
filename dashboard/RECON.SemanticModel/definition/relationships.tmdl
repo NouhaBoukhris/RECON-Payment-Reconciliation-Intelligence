@@ -1,0 +1,38 @@
+relationship fd73aae0-e973-41b1-8dd6-5d213d6ec0c2
+	joinOnDateBehavior: datePartOnly
+	fromColumn: tbl_daily_monitoring.date
+	toColumn: LocalDateTable_7801515a-e23d-4c3c-9af2-d167a2cf9206.Date
+
+relationship 5e200790-0070-41f5-83b1-85186ceca6d5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: tbl_action_days.date
+	toColumn: LocalDateTable_06fc0db0-9b15-4662-b131-55ac85b2bb8e.Date
+
+relationship 72e57535-ef97-ccb2-8ede-43166080473d
+	fromColumn: tbl_performance_by_scenario.scenario_id
+	toColumn: tbl_scenario_design.scenario_id
+
+relationship ed3dd7a4-a332-fa3f-642b-a498b8cc3ea5
+	fromColumn: tbl_scenario_uncertainty.scenario_id
+	toColumn: tbl_scenario_design.scenario_id
+
+relationship 206e975f-d610-9782-fd32-8ffd80f70ac0
+	fromColumn: tbl_paired_scenario_uncertainty.scenario_id
+	toColumn: tbl_scenario_design.scenario_id
+
+relationship c2d58f0b-51d3-e777-e40a-e9a95840d2bb
+	fromColumn: tbl_performance_by_scenario.reference_id
+	toColumn: tbl_reference_design.reference_id
+
+relationship efa08b92-c641-de56-ab97-8a31f72bbd22
+	fromColumn: tbl_performance_by_volume.reference_id
+	toColumn: tbl_reference_design.reference_id
+
+relationship a0932e40-ef45-da94-4981-ab86380e4dd3
+	fromColumn: tbl_performance_overall.reference_id
+	toColumn: tbl_reference_design.reference_id
+
+relationship fc8c4ac7-40b1-0b94-df7c-26ba9c7cb976
+	fromColumn: tbl_scenario_uncertainty.reference_id
+	toColumn: tbl_reference_design.reference_id
+

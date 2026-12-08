@@ -1,0 +1,297 @@
+table tbl_scenario_uncertainty
+	lineageTag: d00f7a06-ed92-4ab7-9bdc-98e43f6ef46d
+
+	column reference_id
+		dataType: string
+		lineageTag: 58a6ca0e-b540-4c59-a634-447d42db6720
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_rate
+		dataType: double
+		lineageTag: 86e185eb-c260-46cb-ba2a-0c4421c11018
+		summarizeBy: sum
+		sourceColumn: reference_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column scenario_id
+		dataType: string
+		lineageTag: 5ad10a86-817d-46de-ab2a-7661b3f966c1
+		summarizeBy: none
+		sourceColumn: scenario_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume_condition
+		dataType: string
+		lineageTag: deecdb3d-9a15-4951-9ce0-9a3419d5bf57
+		summarizeBy: none
+		sourceColumn: volume_condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column process_condition
+		dataType: string
+		lineageTag: 82ae4ff5-e213-4a9b-93da-a76f145360be
+		summarizeBy: none
+		sourceColumn: process_condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column transfers_due
+		dataType: int64
+		formatString: 0
+		lineageTag: e99f0179-c7d0-47a1-b7cb-a8252a7493b2
+		summarizeBy: sum
+		sourceColumn: transfers_due
+
+		annotation SummarizationSetBy = Automatic
+
+	column true_probability
+		dataType: double
+		lineageTag: 3a428403-6e70-46dc-88c0-70f03230e96c
+		summarizeBy: sum
+		sourceColumn: true_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_deteriorated
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2540bb25-5c35-4ada-beae-6b7490b695bc
+		summarizeBy: none
+		sourceColumn: is_deteriorated
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric
+		dataType: string
+		lineageTag: 5685f28f-0bc7-4b39-b89e-662b3bb2e479
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column successes
+		dataType: int64
+		formatString: 0
+		lineageTag: e68879a7-6112-45ae-8356-62135a3b59f5
+		summarizeBy: sum
+		sourceColumn: successes
+
+		annotation SummarizationSetBy = Automatic
+
+	column trials
+		dataType: int64
+		formatString: 0
+		lineageTag: 39ddce6c-fc1a-4865-a4c1-b7aeb7139f60
+		summarizeBy: sum
+		sourceColumn: trials
+
+		annotation SummarizationSetBy = Automatic
+
+	column theoretical_probability
+		dataType: double
+		lineageTag: bb6f5b8b-cba4-4606-b09e-add83e8de4bc
+		summarizeBy: sum
+		sourceColumn: theoretical_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column wilson_estimate
+		dataType: double
+		lineageTag: 4c384ae5-32a4-4689-ad2e-cee48f21ad14
+		summarizeBy: sum
+		sourceColumn: wilson_estimate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column wilson_lower
+		dataType: double
+		lineageTag: 383d47e7-01d0-42f8-9f04-7f000f2e770d
+		summarizeBy: sum
+		sourceColumn: wilson_lower
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column wilson_upper
+		dataType: double
+		lineageTag: 534a41e1-c9c6-4288-ad8c-58a68b024952
+		summarizeBy: sum
+		sourceColumn: wilson_upper
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column exact_estimate
+		dataType: double
+		lineageTag: 5a10f5a4-10c5-4257-82b4-f4e75774dd21
+		summarizeBy: sum
+		sourceColumn: exact_estimate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column exact_lower
+		dataType: double
+		lineageTag: b6f5155c-6e94-42b6-bc74-8b17bc56360b
+		summarizeBy: sum
+		sourceColumn: exact_lower
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column exact_upper
+		dataType: double
+		lineageTag: 5184b9bd-55df-4e72-817e-7050333ab3c7
+		summarizeBy: sum
+		sourceColumn: exact_upper
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column estimate
+		dataType: double
+		lineageTag: e50a8da9-c174-4760-ab0a-93b452af56ca
+		summarizeBy: sum
+		sourceColumn: estimate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column monte_carlo_se
+		dataType: double
+		lineageTag: 3e3d3f25-7c70-486e-8da6-9a357f35aae5
+		summarizeBy: sum
+		sourceColumn: monte_carlo_se
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_events
+		dataType: double
+		lineageTag: 0e144a2c-cbb4-459b-9cd5-529fe40325dd
+		summarizeBy: sum
+		sourceColumn: expected_events
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column expected_non_events
+		dataType: double
+		lineageTag: 584f67fe-994f-4574-a21c-9570985f0cc1
+		summarizeBy: sum
+		sourceColumn: expected_non_events
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rare_or_extreme
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4c1e97f6-4c41-4f26-8ae8-4b3d835ef9b6
+		summarizeBy: none
+		sourceColumn: rare_or_extreme
+
+		annotation SummarizationSetBy = Automatic
+
+	column selected_method
+		dataType: string
+		lineageTag: 65715b4e-acd5-4cd2-94da-7adfd1609d11
+		summarizeBy: none
+		sourceColumn: selected_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column ci_lower
+		dataType: double
+		lineageTag: 9c4f62ee-fc62-4f7b-a21d-366019572b8c
+		summarizeBy: sum
+		sourceColumn: ci_lower
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ci_upper
+		dataType: double
+		lineageTag: 9aeb7cc7-fadd-4233-8b48-7febca4ec586
+		summarizeBy: sum
+		sourceColumn: ci_upper
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column interval_width
+		dataType: double
+		lineageTag: 5540d074-514a-4e81-b34d-6f9777221a8f
+		summarizeBy: sum
+		sourceColumn: interval_width
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column interval_width_pp
+		dataType: double
+		lineageTag: cebf4921-3ff2-48ab-b314-ab7e87393e4a
+		summarizeBy: sum
+		sourceColumn: interval_width_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column theoretical_inside_ci
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: dee6bd3a-2570-4b64-9053-0c0752fd8131
+		summarizeBy: none
+		sourceColumn: theoretical_inside_ci
+
+		annotation SummarizationSetBy = Automatic
+
+	column confidence_level
+		dataType: double
+		lineageTag: 86ce686c-9619-4006-b43f-d1635ed47148
+		summarizeBy: sum
+		sourceColumn: confidence_level
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition tbl_scenario_uncertainty = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_scenario_uncertainty", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"reference_id", type text}, {"reference_rate", type number}, {"scenario_id", type text}, {"volume_condition", type text}, {"process_condition", type text}, {"transfers_due", Int64.Type}, {"true_probability", type number}, {"is_deteriorated", type logical}, {"metric", type text}, {"successes", Int64.Type}, {"trials", Int64.Type}, {"theoretical_probability", type number}, {"wilson_estimate", type number}, {"wilson_lower", type number}, {"wilson_upper", type number}, {"exact_estimate", type number}, {"exact_lower", type number}, {"exact_upper", type number}, {"estimate", type number}, {"monte_carlo_se", type number}, {"expected_events", type number}, {"expected_non_events", type number}, {"rare_or_extreme", type logical}, {"selected_method", type text}, {"ci_lower", type number}, {"ci_upper", type number}, {"interval_width", type number}, {"interval_width_pp", type number}, {"theoretical_inside_ci", type logical}, {"confidence_level", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

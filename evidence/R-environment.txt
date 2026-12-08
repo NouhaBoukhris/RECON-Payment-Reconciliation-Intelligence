@@ -1,0 +1,12 @@
+R version 4.5.1 (2025-06-13) 
+tidyverse 2.0.0 
+ggplot2 4.0.1 
+patchwork 1.3.2 
+qcc 2.7 
+scales 1.4.0 
+openxlsx 4.2.9 
+readxl 1.6.0 
+readr 2.1.6 
+tidyr 1.3.2 
+purrr 1.2.0 
+lubridate 1.9.5 

@@ -1,0 +1,98 @@
+table tbl_management_kpis
+	lineageTag: 6d0db849-65c6-40af-aec0-e00230caf96a
+
+	column monitoring_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 715d3e05-108b-4185-8e34-8fceecdb13c2
+		summarizeBy: sum
+		sourceColumn: monitoring_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column statistical_investigation_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 6812254a-ba71-434d-9a54-2e0981d7b0e4
+		summarizeBy: sum
+		sourceColumn: statistical_investigation_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column capacity_review_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 4360930d-7072-4dd8-bf37-a4b895df0a5b
+		summarizeBy: sum
+		sourceColumn: capacity_review_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column combined_escalation_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 529cbc56-a68b-49d5-bf02-8ae5d679a70d
+		summarizeBy: sum
+		sourceColumn: combined_escalation_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_action_days
+		dataType: int64
+		formatString: 0
+		lineageTag: ef2de1f7-fd39-4ddd-84b4-4afd5f07c780
+		summarizeBy: sum
+		sourceColumn: total_action_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column routine_monitoring_days
+		dataType: int64
+		formatString: 0
+		lineageTag: b54ea33b-49ba-4271-a0ef-81259437b343
+		summarizeBy: sum
+		sourceColumn: routine_monitoring_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column action_rate
+		dataType: double
+		lineageTag: 82852328-fc62-41ec-ae85-9c997bb02543
+		summarizeBy: sum
+		sourceColumn: action_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column total_capacity_excess
+		dataType: int64
+		formatString: 0
+		lineageTag: 7330b274-683f-461f-b621-1001e61c1f78
+		summarizeBy: sum
+		sourceColumn: total_capacity_excess
+
+		annotation SummarizationSetBy = Automatic
+
+	column maximum_capacity_utilization
+		dataType: double
+		lineageTag: b7881bea-4fb3-405a-8350-85ac42c05795
+		summarizeBy: sum
+		sourceColumn: maximum_capacity_utilization
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition tbl_management_kpis = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_management_kpis", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"monitoring_days", Int64.Type}, {"statistical_investigation_days", Int64.Type}, {"capacity_review_days", Int64.Type}, {"combined_escalation_days", Int64.Type}, {"total_action_days", Int64.Type}, {"routine_monitoring_days", Int64.Type}, {"action_rate", type number}, {"total_capacity_excess", Int64.Type}, {"maximum_capacity_utilization", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

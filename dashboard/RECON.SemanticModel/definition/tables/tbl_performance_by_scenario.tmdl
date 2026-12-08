@@ -1,0 +1,790 @@
+table tbl_performance_by_scenario
+	lineageTag: b43786e1-6242-4190-9337-75271fe74549
+
+	measure 'MC Evaluated Observations' = ```
+			
+			        SUM('tbl_performance_by_scenario'[observations])
+			```
+		formatString: 0
+		lineageTag: 7126c155-19de-44dc-927d-99591fc6d846
+
+	measure 'MC True Positives' = ```
+			
+			        SUM('tbl_performance_by_scenario'[true_positives])
+			```
+		formatString: 0
+		lineageTag: f83e3694-55a1-4eae-982d-a48f6d0ab2df
+
+	measure 'MC False Positives' = ```
+			
+			        SUM('tbl_performance_by_scenario'[false_positives])
+			```
+		formatString: 0
+		lineageTag: fe8b3d2d-9229-4693-a3f4-87f5ec4614fb
+
+	measure 'MC True Negatives' = ```
+			
+			        SUM('tbl_performance_by_scenario'[true_negatives])
+			```
+		formatString: 0
+		lineageTag: a9882a3c-5122-44de-adf4-5f46efb73e9b
+
+	measure 'MC False Negatives' = ```
+			
+			        SUM('tbl_performance_by_scenario'[false_negatives])
+			```
+		formatString: 0
+		lineageTag: f7816720-3269-49ec-9384-aeffb6cecbf3
+
+	measure 'MC Actual Positives' = ```
+			
+			        [MC True Positives] + [MC False Negatives]
+			```
+		formatString: 0
+		lineageTag: b6a8b1d0-8fcb-4514-bbba-154a60b0ce0c
+
+	measure 'MC Actual Negatives' = ```
+			
+			        [MC True Negatives] + [MC False Positives]
+			```
+		formatString: 0
+		lineageTag: 5ec59341-709a-44f7-87dd-ca5f85d45326
+
+	measure 'MC Predicted Positives' = ```
+			
+			        [MC True Positives] + [MC False Positives]
+			```
+		formatString: 0
+		lineageTag: 8f69e8eb-0ca1-4b26-a647-83f685a873a0
+
+	measure 'MC Predicted Negatives' = ```
+			
+			        [MC True Negatives] + [MC False Negatives]
+			```
+		formatString: 0
+		lineageTag: d248c8cd-a62b-40ad-a04f-a8f73ef72e87
+
+	measure 'MC Detection Rate' = ```
+			
+			        DIVIDE(
+			            [MC True Positives],
+			            [MC Actual Positives]
+			        )
+			```
+		lineageTag: dfdd8a91-35e2-4833-844f-d7531050287d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MC Specificity' = ```
+			
+			        DIVIDE(
+			            [MC True Negatives],
+			            [MC Actual Negatives]
+			        )
+			```
+		lineageTag: 62991141-dbf4-4e58-a133-cd2f40decb5c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MC False Positive Rate' = ```
+			
+			        DIVIDE(
+			            [MC False Positives],
+			            [MC Actual Negatives]
+			        )
+			```
+		lineageTag: 1a090a4f-3938-47ec-b330-06bf33a62ae8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MC False Negative Rate' = ```
+			
+			        DIVIDE(
+			            [MC False Negatives],
+			            [MC Actual Positives]
+			        )
+			```
+		lineageTag: f4f65265-c49b-4b36-8a31-c70c3cfdf433
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MC Precision' = ```
+			
+			        DIVIDE(
+			            [MC True Positives],
+			            [MC Predicted Positives]
+			        )
+			```
+		lineageTag: 659fd67a-c125-425e-8108-e614067426e7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MC Negative Predictive Value' = ```
+			
+			        DIVIDE(
+			            [MC True Negatives],
+			            [MC Predicted Negatives]
+			        )
+			```
+		lineageTag: 8bbda570-4cd4-4d6f-b5b2-734e52dc49fc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MC Accuracy' = ```
+			
+			        DIVIDE(
+			            [MC True Positives] + [MC True Negatives],
+			            [MC Evaluated Observations]
+			        )
+			```
+		lineageTag: 627de690-9ac4-4c82-bd1a-661d346b846b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MC Balanced Accuracy' = ```
+			
+			        IF(
+			            [MC Actual Positives] > 0
+			                && [MC Actual Negatives] > 0,
+			            DIVIDE(
+			                [MC Detection Rate] + [MC Specificity],
+			                2
+			            )
+			        )
+			```
+		lineageTag: 49be4a6f-4a12-4366-915d-ef721ad0de5a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MC F1 Score' = ```
+			
+			        DIVIDE(
+			            2 * [MC True Positives],
+			            2 * [MC True Positives]
+			                + [MC False Positives]
+			                + [MC False Negatives]
+			        )
+			```
+		lineageTag: 99ff110b-6dcc-4ed7-a7f6-9f30a2b63228
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MC Matthews Correlation' = ```
+			
+			        VAR __TruePositiveCount =
+			            CONVERT([MC True Positives], DOUBLE)
+			
+			        VAR __TrueNegativeCount =
+			            CONVERT([MC True Negatives], DOUBLE)
+			
+			        VAR __FalsePositiveCount =
+			            CONVERT([MC False Positives], DOUBLE)
+			
+			        VAR __FalseNegativeCount =
+			            CONVERT([MC False Negatives], DOUBLE)
+			
+			        VAR __Numerator =
+			            __TruePositiveCount * __TrueNegativeCount
+			                - __FalsePositiveCount * __FalseNegativeCount
+			
+			        VAR __Denominator =
+			            SQRT(
+			                (__TruePositiveCount + __FalsePositiveCount)
+			                    * (__TruePositiveCount + __FalseNegativeCount)
+			                    * (__TrueNegativeCount + __FalsePositiveCount)
+			                    * (__TrueNegativeCount + __FalseNegativeCount)
+			            )
+			
+			        RETURN
+			            DIVIDE(
+			                __Numerator,
+			                __Denominator
+			            )
+			```
+		lineageTag: de9acde0-0138-4a94-841f-e7e71eb0b463
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MC Scenario Count' = ```
+			
+			        DISTINCTCOUNT(
+			            'tbl_performance_by_scenario'[scenario_id]
+			        )
+			```
+		formatString: 0
+		lineageTag: b11e6bd0-aeaa-4b28-8a6d-986eddcc60c5
+
+	measure 'MC Reference Count' = ```
+			
+			        DISTINCTCOUNT(
+			            'tbl_performance_by_scenario'[reference_id]
+			        )
+			```
+		formatString: 0
+		lineageTag: 84e9d671-4dc8-42e7-90e0-5c818d23b483
+
+	measure 'MC Classification Consistency' = ```
+			
+			        IF(
+			            NOT ISBLANK([MC Evaluated Observations])
+			                && [MC Evaluated Observations]
+			                    = [MC True Positives]
+			                    + [MC True Negatives]
+			                    + [MC False Positives]
+			                    + [MC False Negatives],
+			            "PASS",
+			            "FAIL"
+			        )
+			```
+		lineageTag: 691934ac-551b-437e-9d1d-5f66eebd31ef
+
+	measure 'MC Estimated Detection Rate' = ```
+			
+			        CALCULATE(
+			            [MC Detection Rate],
+			            REMOVEFILTERS('tbl_reference_design'),
+			            'tbl_reference_design'[reference_id] = "Estimated"
+			        )
+			```
+		lineageTag: ab113208-052f-4989-9655-876c1972ff82
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MC Known Detection Rate' = ```
+			
+			        CALCULATE(
+			            [MC Detection Rate],
+			            REMOVEFILTERS('tbl_reference_design'),
+			            'tbl_reference_design'[reference_id] = "Known"
+			        )
+			```
+		lineageTag: d6e0a148-0080-45e2-8b2a-316d6f8d9ae5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MC Detection Improvement PP' = ```
+			
+			        VAR __EstimatedRate =
+			            [MC Estimated Detection Rate]
+			
+			        VAR __KnownRate =
+			            [MC Known Detection Rate]
+			
+			        RETURN
+			            IF(
+			                NOT ISBLANK(__EstimatedRate)
+			                    && NOT ISBLANK(__KnownRate),
+			                100 * (__KnownRate - __EstimatedRate)
+			            )
+			```
+		lineageTag: 755fb236-fef6-4aa6-a0f3-f4ea287ae667
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MC Estimated False Positive Rate' = ```
+			
+			        CALCULATE(
+			            [MC False Positive Rate],
+			            REMOVEFILTERS('tbl_reference_design'),
+			            'tbl_reference_design'[reference_id] = "Estimated"
+			        )
+			```
+		lineageTag: 7151fee9-ee15-4b3a-b4fc-7c3afbd79dc5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MC Known False Positive Rate' = ```
+			
+			        CALCULATE(
+			            [MC False Positive Rate],
+			            REMOVEFILTERS('tbl_reference_design'),
+			            'tbl_reference_design'[reference_id] = "Known"
+			        )
+			```
+		lineageTag: 3752a01b-11c7-4709-a308-4a398ab29fac
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MC False Positive Difference PP' = ```
+			
+			        VAR __EstimatedRate =
+			            [MC Estimated False Positive Rate]
+			
+			        VAR __KnownRate =
+			            [MC Known False Positive Rate]
+			
+			        RETURN
+			            IF(
+			                NOT ISBLANK(__EstimatedRate)
+			                    && NOT ISBLANK(__KnownRate),
+			                100 * (__KnownRate - __EstimatedRate)
+			            )
+			```
+		lineageTag: f25b782d-dbee-45f9-b987-21fb37f07e2f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'MC Additional True Positives' = ```
+			
+			        VAR __KnownCount =
+			            CALCULATE(
+			                [MC True Positives],
+			                REMOVEFILTERS('tbl_reference_design'),
+			                'tbl_reference_design'[reference_id] = "Known"
+			            )
+			
+			        VAR __EstimatedCount =
+			            CALCULATE(
+			                [MC True Positives],
+			                REMOVEFILTERS('tbl_reference_design'),
+			                'tbl_reference_design'[reference_id] = "Estimated"
+			            )
+			
+			        RETURN
+			            IF(
+			                NOT ISBLANK(__KnownCount)
+			                    && NOT ISBLANK(__EstimatedCount),
+			                __KnownCount - __EstimatedCount
+			            )
+			```
+		formatString: 0
+		lineageTag: 7149d8f0-df03-497d-ac91-99f8ec778958
+
+	measure 'MC Additional False Positives' = ```
+			
+			        VAR __KnownCount =
+			            CALCULATE(
+			                [MC False Positives],
+			                REMOVEFILTERS('tbl_reference_design'),
+			                'tbl_reference_design'[reference_id] = "Known"
+			            )
+			
+			        VAR __EstimatedCount =
+			            CALCULATE(
+			                [MC False Positives],
+			                REMOVEFILTERS('tbl_reference_design'),
+			                'tbl_reference_design'[reference_id] = "Estimated"
+			            )
+			
+			        RETURN
+			            IF(
+			                NOT ISBLANK(__KnownCount)
+			                    && NOT ISBLANK(__EstimatedCount),
+			                __KnownCount - __EstimatedCount
+			            )
+			```
+		formatString: 0
+		lineageTag: d1cd3f34-c76c-44bc-afe1-cbebd793ef59
+
+	measure 'MC Unique Simulated Observations' = ```
+			
+			        CALCULATE(
+			            [MC Evaluated Observations],
+			            REMOVEFILTERS('tbl_reference_design'),
+			            'tbl_reference_design'[reference_id] = "Estimated"
+			        )
+			```
+		formatString: 0
+		lineageTag: 34a58906-3c96-4dc6-b1de-450b5feb7d60
+
+	measure 'MC Total Monitoring Evaluations' = ```
+			
+			        CALCULATE(
+			            [MC Evaluated Observations],
+			            REMOVEFILTERS('tbl_reference_design')
+			        )
+			```
+		formatString: 0
+		lineageTag: f5b41d72-f3cc-4a57-8223-83e98e390b95
+
+	measure 'MC Detection Rate by Reference' = ```
+			
+			        SWITCH(
+			            SELECTEDVALUE('tbl_reference_design'[reference_id]),
+			            "Estimated", [MC Estimated Detection Rate],
+			            "Known", [MC Known Detection Rate],
+			            BLANK()
+			        )
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 13b924ce-f1e4-42ad-ad15-45e6e1c9b8da
+
+	column reference_id
+		dataType: string
+		lineageTag: c7b26b8b-cd26-4c19-9fc6-ec9c85418875
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_rate
+		dataType: double
+		lineageTag: f40166bd-8784-4b0b-b828-9a8a06e5735f
+		summarizeBy: sum
+		sourceColumn: reference_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column scenario_id
+		dataType: string
+		lineageTag: 4bfc837c-d35f-47cf-ba4d-2af27e532f1b
+		summarizeBy: none
+		sourceColumn: scenario_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume_condition
+		dataType: string
+		lineageTag: dc83e29a-4830-486f-b27a-f828efb4084e
+		summarizeBy: none
+		sourceColumn: volume_condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column process_condition
+		dataType: string
+		lineageTag: c1eaeb41-c66f-4d09-a3b4-46d6e30aa193
+		summarizeBy: none
+		sourceColumn: process_condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column transfers_due
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b04782c-0df3-4164-81f5-033a469d4bcc
+		summarizeBy: sum
+		sourceColumn: transfers_due
+
+		annotation SummarizationSetBy = Automatic
+
+	column true_probability
+		dataType: double
+		lineageTag: d1405a73-772c-4a25-a4c3-7f0bf563334f
+		summarizeBy: sum
+		sourceColumn: true_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_deteriorated
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e10c70fb-a70f-435f-9907-c4d81563e860
+		summarizeBy: none
+		sourceColumn: is_deteriorated
+
+		annotation SummarizationSetBy = Automatic
+
+	column observations
+		dataType: int64
+		formatString: 0
+		lineageTag: 31090818-7b2f-4403-9dde-79333ff7961c
+		summarizeBy: sum
+		sourceColumn: observations
+
+		annotation SummarizationSetBy = Automatic
+
+	column true_positives
+		dataType: int64
+		formatString: 0
+		lineageTag: 06fbe2a4-b6a8-4cd2-bf6e-78093da11307
+		summarizeBy: sum
+		sourceColumn: true_positives
+
+		annotation SummarizationSetBy = Automatic
+
+	column false_positives
+		dataType: int64
+		formatString: 0
+		lineageTag: 421bb973-cfab-476b-91d6-0332799ae6ca
+		summarizeBy: sum
+		sourceColumn: false_positives
+
+		annotation SummarizationSetBy = Automatic
+
+	column false_negatives
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c94d4e2-11cd-4e2a-9c2b-a715c288ea95
+		summarizeBy: sum
+		sourceColumn: false_negatives
+
+		annotation SummarizationSetBy = Automatic
+
+	column true_negatives
+		dataType: int64
+		formatString: 0
+		lineageTag: c4149081-3824-4a79-a4d2-82bd990a6059
+		summarizeBy: sum
+		sourceColumn: true_negatives
+
+		annotation SummarizationSetBy = Automatic
+
+	column high_signals
+		dataType: int64
+		formatString: 0
+		lineageTag: 33de47d5-7e74-4f19-a951-6dbc5faff845
+		summarizeBy: sum
+		sourceColumn: high_signals
+
+		annotation SummarizationSetBy = Automatic
+
+	column low_signals
+		dataType: int64
+		formatString: 0
+		lineageTag: 5cd00050-550a-46f2-82cf-9fff10c10c82
+		summarizeBy: sum
+		sourceColumn: low_signals
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_signals
+		dataType: int64
+		formatString: 0
+		lineageTag: 5610c686-e800-4d71-a807-58f01e9b1626
+		summarizeBy: sum
+		sourceColumn: total_signals
+
+		annotation SummarizationSetBy = Automatic
+
+	column within_limits
+		dataType: int64
+		formatString: 0
+		lineageTag: 8c80ac99-f076-4430-b067-7f2c9eb07943
+		summarizeBy: sum
+		sourceColumn: within_limits
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_positives
+		dataType: int64
+		formatString: 0
+		lineageTag: 480bc370-f0e1-4424-a105-078bccee5b0c
+		summarizeBy: sum
+		sourceColumn: actual_positives
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_negatives
+		dataType: int64
+		formatString: 0
+		lineageTag: 1a6b7341-0a97-45e3-b678-389d9e225bf8
+		summarizeBy: sum
+		sourceColumn: actual_negatives
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_positives
+		dataType: int64
+		formatString: 0
+		lineageTag: c6d1d217-2dbb-4e26-b089-2038fc14f640
+		summarizeBy: sum
+		sourceColumn: predicted_positives
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_negatives
+		dataType: int64
+		formatString: 0
+		lineageTag: 53082dce-d2bb-4610-9c97-e0c50f95bd98
+		summarizeBy: sum
+		sourceColumn: predicted_negatives
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_classifications
+		dataType: int64
+		formatString: 0
+		lineageTag: cbdcd7cc-cda0-4c1c-a5f5-02a27955916b
+		summarizeBy: sum
+		sourceColumn: total_classifications
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensitivity
+		dataType: double
+		lineageTag: e2aaf21c-97c9-4dd5-a338-caa02fcd355a
+		summarizeBy: sum
+		sourceColumn: sensitivity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column specificity
+		dataType: double
+		lineageTag: 62ad7cde-8a19-4fa4-8cb0-cb7502050d16
+		summarizeBy: sum
+		sourceColumn: specificity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column false_positive_rate
+		dataType: double
+		lineageTag: 1c46af6a-78a9-40ef-a83a-1fa56f2746dd
+		summarizeBy: sum
+		sourceColumn: false_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column false_negative_rate
+		dataType: double
+		lineageTag: 6a67272f-29ef-4a9d-9c48-5a1fd9a74795
+		summarizeBy: sum
+		sourceColumn: false_negative_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column precision
+		dataType: int64
+		formatString: 0
+		lineageTag: 385c4dab-3ce8-48ef-b3ae-013e132f833a
+		summarizeBy: sum
+		sourceColumn: precision
+
+		annotation SummarizationSetBy = Automatic
+
+	column negative_predictive_value
+		dataType: int64
+		formatString: 0
+		lineageTag: 959f908a-b0c6-4a7d-947b-a58717c7cb60
+		summarizeBy: sum
+		sourceColumn: negative_predictive_value
+
+		annotation SummarizationSetBy = Automatic
+
+	column accuracy
+		dataType: double
+		lineageTag: f9df4b7b-53cb-4d26-b301-9dbb13ee21cc
+		summarizeBy: sum
+		sourceColumn: accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column balanced_accuracy
+		dataType: string
+		lineageTag: 3c03dc78-e956-4155-8289-3708598d3724
+		summarizeBy: none
+		sourceColumn: balanced_accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+	column f1_score
+		dataType: double
+		lineageTag: 367fdaff-d274-49fa-a946-2106d7ad6b67
+		summarizeBy: sum
+		sourceColumn: f1_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mcc
+		dataType: string
+		lineageTag: 4b0bfbcb-6ee7-4244-a327-37e40d973b73
+		summarizeBy: none
+		sourceColumn: mcc
+
+		annotation SummarizationSetBy = Automatic
+
+	column prevalence
+		dataType: int64
+		formatString: 0
+		lineageTag: a2e0d150-656b-464e-b073-8e6930eae429
+		summarizeBy: sum
+		sourceColumn: prevalence
+
+		annotation SummarizationSetBy = Automatic
+
+	column high_alert_rate
+		dataType: double
+		lineageTag: b1f06c52-7d76-4de1-8905-ab28afccf429
+		summarizeBy: sum
+		sourceColumn: high_alert_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column error_rate
+		dataType: double
+		lineageTag: a46cc632-52ca-413d-839b-5833ace57392
+		summarizeBy: sum
+		sourceColumn: error_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column theoretical_high_signal_rate
+		dataType: double
+		lineageTag: 97bc3e73-383d-46d3-89b9-00fec6a4fef3
+		summarizeBy: sum
+		sourceColumn: theoretical_high_signal_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column primary_metric
+		dataType: string
+		lineageTag: e5d9d646-b5a7-45ba-8b66-af076747e43d
+		summarizeBy: none
+		sourceColumn: primary_metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column primary_metric_value
+		dataType: double
+		lineageTag: 5232cf33-0612-4067-af81-781cc5e75b80
+		summarizeBy: sum
+		sourceColumn: primary_metric_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column theoretical_primary_metric
+		dataType: double
+		lineageTag: 38b8d871-7082-4ded-a9db-764b987af7bf
+		summarizeBy: sum
+		sourceColumn: theoretical_primary_metric
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column empirical_theoretical_difference_pp
+		dataType: double
+		lineageTag: d4e40423-4dfa-446a-af06-184746105d5c
+		summarizeBy: sum
+		sourceColumn: empirical_theoretical_difference_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition tbl_performance_by_scenario = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_performance_by_scenario", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"reference_id", type text}, {"reference_rate", type number}, {"scenario_id", type text}, {"volume_condition", type text}, {"process_condition", type text}, {"transfers_due", Int64.Type}, {"true_probability", type number}, {"is_deteriorated", type logical}, {"observations", Int64.Type}, {"true_positives", Int64.Type}, {"false_positives", Int64.Type}, {"false_negatives", Int64.Type}, {"true_negatives", Int64.Type}, {"high_signals", Int64.Type}, {"low_signals", Int64.Type}, {"total_signals", Int64.Type}, {"within_limits", Int64.Type}, {"actual_positives", Int64.Type}, {"actual_negatives", Int64.Type}, {"predicted_positives", Int64.Type}, {"predicted_negatives", Int64.Type}, {"total_classifications", Int64.Type}, {"sensitivity", type number}, {"specificity", type number}, {"false_positive_rate", type number}, {"false_negative_rate", type number}, {"precision", Int64.Type}, {"negative_predictive_value", Int64.Type}, {"accuracy", type number}, {"f1_score", type number}, {"prevalence", Int64.Type}, {"high_alert_rate", type number}, {"error_rate", type number}, {"theoretical_high_signal_rate", type number}, {"primary_metric", type text}, {"primary_metric_value", type number}, {"theoretical_primary_metric", type number}, {"empirical_theoretical_difference_pp", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,359 @@
+table tbl_threshold_management_summary
+	lineageTag: 81384323-7e1e-4ee6-9e6e-4a66ad5a2b7a
+
+	measure 'Management FPR Constraint' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_threshold_management_summary'[false_positive_limit]
+			        )
+			```
+		lineageTag: 04021fcd-890b-44c9-b956-2272cc6a2f44
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Optimal Sigma' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_threshold_management_summary'[optimal_sigma]
+			        )
+			```
+		lineageTag: fb0db8d7-ef1f-42fc-83c4-a8aef76e77de
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Optimal Average Detection' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_threshold_management_summary'[average_detection_rate]
+			        )
+			```
+		lineageTag: cc53fb62-6b8f-4b6f-aa24-3e536f087d57
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Optimal Minimum Detection' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_threshold_management_summary'[minimum_detection_rate]
+			        )
+			```
+		lineageTag: e927d47b-d845-4880-8f38-1ca6579c530d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Optimal Average FPR' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_threshold_management_summary'[average_false_positive_rate]
+			        )
+			```
+		lineageTag: a59fcc97-3cdd-49d5-ac63-35165c159a3a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Optimal Maximum FPR' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_threshold_management_summary'[maximum_false_positive_rate]
+			        )
+			```
+		lineageTag: 68b63fc1-dab6-43ff-9f26-dc3aa92281d0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Optimal Balanced Accuracy' = ```
+			
+			        SELECTEDVALUE(
+			            'tbl_threshold_management_summary'[balanced_accuracy]
+			        )
+			```
+		lineageTag: f4a6bbfe-83ef-4c4c-8721-6b278f4eccd0
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Conventional Sigma' = ```
+			
+			        3.0
+			```
+		lineageTag: ae05c414-d018-45e0-a515-c11d19558b51
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sigma Reduction' = ```
+			
+			        IF(
+			            NOT ISBLANK([Optimal Sigma]),
+			            [Conventional Sigma] - [Optimal Sigma]
+			        )
+			```
+		lineageTag: 6ce6c407-fdc7-4256-86e2-2c57ddaaae0e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'FPR Constraint Headroom' = ```
+			
+			        IF(
+			            NOT ISBLANK([Optimal Maximum FPR]),
+			            [Management FPR Constraint]
+			                - [Optimal Maximum FPR]
+			        )
+			```
+		lineageTag: 0242be1a-4af4-429c-9b91-7bdaabc203ce
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'FPR Constraint Status' = ```
+			
+			        IF(
+			            NOT ISBLANK([Optimal Maximum FPR])
+			                && NOT ISBLANK([Management FPR Constraint]),
+			            IF(
+			                [Optimal Maximum FPR]
+			                    <= [Management FPR Constraint] + 0.0000000001,
+			                "SATISFIED",
+			                "EXCEEDED"
+			            )
+			        )
+			```
+		lineageTag: 14cd820c-2723-4a81-b40f-c39cd97e311d
+
+	measure 'Recommended Statistical Sigma' = ```
+			
+			        CALCULATE(
+			            [Optimal Sigma],
+			            'tbl_threshold_management_summary'[reference_id]
+			                = "Uncertainty-adjusted"
+			        )
+			```
+		lineageTag: 585c2f4f-82ec-4b63-9f64-4c8103ef9ccc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Recommended Statistical Detection' = ```
+			
+			        CALCULATE(
+			            [Optimal Average Detection],
+			            'tbl_threshold_management_summary'[reference_id]
+			                = "Uncertainty-adjusted"
+			        )
+			```
+		lineageTag: 9d3359bc-0995-40bb-aa25-381934b4f20a
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Recommended Maximum FPR' = ```
+			
+			        CALCULATE(
+			            [Optimal Maximum FPR],
+			            'tbl_threshold_management_summary'[reference_id]
+			                = "Uncertainty-adjusted"
+			        )
+			```
+		lineageTag: ffe61aff-fdfd-4b0e-bf80-2c657f259aca
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reference_id
+		dataType: string
+		lineageTag: 162cb659-13a2-469a-9eca-c2b7a78161bd
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column false_positive_limit
+		dataType: double
+		lineageTag: 64ab512c-dbca-4c79-b28f-5dbef8db229a
+		summarizeBy: sum
+		sourceColumn: false_positive_limit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column optimal_sigma
+		dataType: double
+		lineageTag: 6f67d46f-a239-4f8a-b241-a64fac3da059
+		summarizeBy: sum
+		sourceColumn: optimal_sigma
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_detection_rate
+		dataType: double
+		lineageTag: 11834aa0-8d93-4b31-bcce-6a095b84699f
+		summarizeBy: sum
+		sourceColumn: average_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column minimum_detection_rate
+		dataType: double
+		lineageTag: 465e9103-1bf0-490b-bcef-25efea728141
+		summarizeBy: sum
+		sourceColumn: minimum_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column average_false_positive_rate
+		dataType: double
+		lineageTag: 78590403-c0be-462a-b6ef-58006ace3570
+		summarizeBy: sum
+		sourceColumn: average_false_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column maximum_false_positive_rate
+		dataType: double
+		lineageTag: 3d817d26-3106-466e-a3c2-977f3b7473f1
+		summarizeBy: sum
+		sourceColumn: maximum_false_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column balanced_accuracy
+		dataType: double
+		lineageTag: 64a4b29c-4c5c-4df4-95a5-2f775d8e3818
+		summarizeBy: sum
+		sourceColumn: balanced_accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column feasible_configurations
+		dataType: int64
+		formatString: 0
+		lineageTag: e65f3d10-bbf0-436f-a2c6-b0ef4ed43d41
+		summarizeBy: sum
+		sourceColumn: feasible_configurations
+
+		annotation SummarizationSetBy = Automatic
+
+	column optimization_status
+		dataType: string
+		lineageTag: 712e8fe1-62ec-4d55-a4ae-aef2984b408c
+		summarizeBy: none
+		sourceColumn: optimization_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column standard_detection_rate
+		dataType: double
+		lineageTag: f5c45a95-fcdd-498a-9bd4-94c729337d0a
+		summarizeBy: sum
+		sourceColumn: standard_detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column standard_average_false_positive_rate
+		dataType: double
+		lineageTag: f813fbf6-d0a8-4911-b11e-17a6e9c65761
+		summarizeBy: sum
+		sourceColumn: standard_average_false_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column standard_maximum_false_positive_rate
+		dataType: double
+		lineageTag: ec88db6a-0ebd-4324-b9c5-72595dd729e8
+		summarizeBy: sum
+		sourceColumn: standard_maximum_false_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column standard_balanced_accuracy
+		dataType: double
+		lineageTag: edb1afa3-0bfd-43cf-bd78-d5138a7f133c
+		summarizeBy: sum
+		sourceColumn: standard_balanced_accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column sigma_change
+		dataType: double
+		lineageTag: 573ad2a5-a013-457e-b5c0-bf4c985d6ed9
+		summarizeBy: sum
+		sourceColumn: sigma_change
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column detection_change_pp
+		dataType: double
+		lineageTag: c7e9a909-cb1b-4754-a740-ab3a5dc7cf23
+		summarizeBy: sum
+		sourceColumn: detection_change_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column false_positive_change_pp
+		dataType: double
+		lineageTag: 5c270628-ce18-4850-993f-a79d341f9fe6
+		summarizeBy: sum
+		sourceColumn: false_positive_change_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column balanced_accuracy_change_pp
+		dataType: double
+		lineageTag: 357e73b0-9bc7-4bd1-ba23-365e39c4a7e6
+		summarizeBy: sum
+		sourceColumn: balanced_accuracy_change_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column standard_satisfies_constraint
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 04e4c3ca-a8a8-4354-a98c-fb7ff34dc6f8
+		summarizeBy: none
+		sourceColumn: standard_satisfies_constraint
+
+		annotation SummarizationSetBy = Automatic
+
+	column operational_role
+		dataType: string
+		lineageTag: 3a56cc82-83a5-42f0-b418-2ddc82e8f0a9
+		summarizeBy: none
+		sourceColumn: operational_role
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_threshold_management_summary = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_threshold_management_summary", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"reference_id", type text}, {"false_positive_limit", type number}, {"optimal_sigma", type number}, {"average_detection_rate", type number}, {"minimum_detection_rate", type number}, {"average_false_positive_rate", type number}, {"maximum_false_positive_rate", type number}, {"balanced_accuracy", type number}, {"feasible_configurations", Int64.Type}, {"optimization_status", type text}, {"standard_detection_rate", type number}, {"standard_average_false_positive_rate", type number}, {"standard_maximum_false_positive_rate", type number}, {"standard_balanced_accuracy", type number}, {"sigma_change", type number}, {"detection_change_pp", type number}, {"false_positive_change_pp", type number}, {"balanced_accuracy_change_pp", type number}, {"standard_satisfies_constraint", type logical}, {"operational_role", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

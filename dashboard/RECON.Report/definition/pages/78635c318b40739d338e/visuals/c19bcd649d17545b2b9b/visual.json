@@ -1,0 +1,375 @@
+{
+    "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+    "name": "c19bcd649d17545b2b9b",
+    "position": {
+        "x": 30,
+        "y": 679,
+        "width": 1540,
+        "height": 194,
+        "z": 5430,
+        "tabOrder": 5454
+    },
+    "visual": {
+        "visualType": "tableEx",
+        "drillFilterOtherVisuals": true,
+        "query": {
+            "queryState": {
+                "Values": {
+                    "projections": [
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_daily_monitoring"
+                                        }
+                                    },
+                                    "Property": "day_id"
+                                }
+                            },
+                            "queryRef": "tbl_daily_monitoring.day_id",
+                            "nativeQueryRef": "Day",
+                            "displayName": "Day"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_daily_monitoring"
+                                        }
+                                    },
+                                    "Property": "transfers_due"
+                                }
+                            },
+                            "queryRef": "tbl_daily_monitoring.transfers_due",
+                            "nativeQueryRef": "Payments",
+                            "displayName": "Payments"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_daily_monitoring"
+                                        }
+                                    },
+                                    "Property": "unmatched_count"
+                                }
+                            },
+                            "queryRef": "tbl_daily_monitoring.unmatched_count",
+                            "nativeQueryRef": "Unmatched",
+                            "displayName": "Unmatched"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_daily_monitoring"
+                                        }
+                                    },
+                                    "Property": "unmatched_rate"
+                                }
+                            },
+                            "queryRef": "tbl_daily_monitoring.unmatched_rate",
+                            "nativeQueryRef": "Rate",
+                            "displayName": "Rate",
+                            "format": "0.00%"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_daily_monitoring"
+                                        }
+                                    },
+                                    "Property": "capacity_utilization"
+                                }
+                            },
+                            "queryRef": "tbl_daily_monitoring.capacity_utilization",
+                            "nativeQueryRef": "Capacity used",
+                            "displayName": "Capacity used",
+                            "format": "0%"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_daily_monitoring"
+                                        }
+                                    },
+                                    "Property": "z_score"
+                                }
+                            },
+                            "queryRef": "tbl_daily_monitoring.z_score",
+                            "nativeQueryRef": "Z-score",
+                            "displayName": "Z-score",
+                            "format": "0.00"
+                        },
+                        {
+                            "field": {
+                                "Column": {
+                                    "Expression": {
+                                        "SourceRef": {
+                                            "Entity": "tbl_daily_monitoring"
+                                        }
+                                    },
+                                    "Property": "action"
+                                }
+                            },
+                            "queryRef": "tbl_daily_monitoring.action",
+                            "nativeQueryRef": "Investigation route",
+                            "displayName": "Investigation route"
+                        }
+                    ]
+                }
+            }
+        },
+        "objects": {
+            "columnHeaders": [
+                {
+                    "properties": {
+                        "fontColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#17324D'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "backColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#E7EEF4'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "12D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "values": [
+                {
+                    "properties": {
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "12D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        "visualContainerObjects": {
+            "title": [
+                {
+                    "properties": {
+                        "text": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'Exception register for the selected phase'"
+                                }
+                            }
+                        },
+                        "fontSize": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "18D"
+                                }
+                            }
+                        },
+                        "fontFamily": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "'''Segoe UI'', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                                }
+                            }
+                        },
+                        "bold": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "fontColor": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#172B4D'"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "background": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "color": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#FFFFFF'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "transparency": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "0D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "subTitle": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "false"
+                                }
+                            }
+                        }
+                    }
+                }
+            ],
+            "border": [
+                {
+                    "properties": {
+                        "show": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "true"
+                                }
+                            }
+                        },
+                        "color": {
+                            "solid": {
+                                "color": {
+                                    "expr": {
+                                        "Literal": {
+                                            "Value": "'#D7E1E8'"
+                                        }
+                                    }
+                                }
+                            }
+                        },
+                        "radius": {
+                            "expr": {
+                                "Literal": {
+                                    "Value": "6D"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        }
+    },
+    "filterConfig": {
+        "filters": [
+            {
+                "name": "360d5f72778110847e2f",
+                "field": {
+                    "Column": {
+                        "Expression": {
+                            "SourceRef": {
+                                "Entity": "tbl_daily_monitoring"
+                            }
+                        },
+                        "Property": "action"
+                    }
+                },
+                "type": "Categorical",
+                "filter": {
+                    "Version": 2,
+                    "From": [
+                        {
+                            "Name": "d",
+                            "Entity": "tbl_daily_monitoring",
+                            "Type": 0
+                        }
+                    ],
+                    "Where": [
+                        {
+                            "Condition": {
+                                "In": {
+                                    "Expressions": [
+                                        {
+                                            "Column": {
+                                                "Expression": {
+                                                    "SourceRef": {
+                                                        "Source": "d"
+                                                    }
+                                                },
+                                                "Property": "action"
+                                            }
+                                        }
+                                    ],
+                                    "Values": [
+                                        [
+                                            {
+                                                "Literal": {
+                                                    "Value": "'Capacity review'"
+                                                }
+                                            }
+                                        ],
+                                        [
+                                            {
+                                                "Literal": {
+                                                    "Value": "'Statistical investigation'"
+                                                }
+                                            }
+                                        ],
+                                        [
+                                            {
+                                                "Literal": {
+                                                    "Value": "'Combined escalation'"
+                                                }
+                                            }
+                                        ]
+                                    ]
+                                }
+                            }
+                        }
+                    ]
+                }
+            }
+        ]
+    }
+}

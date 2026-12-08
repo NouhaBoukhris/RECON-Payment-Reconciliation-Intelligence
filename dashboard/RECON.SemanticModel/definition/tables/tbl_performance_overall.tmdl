@@ -1,0 +1,271 @@
+table tbl_performance_overall
+	lineageTag: e5100b48-b6e8-4677-9ad1-e20c60f16d96
+
+	column reference_id
+		dataType: string
+		lineageTag: 6b7bdc65-1304-4855-99ac-46a4c8d9e2c1
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_rate
+		dataType: double
+		lineageTag: 3a71f924-78a9-49da-bf4b-8d597e99b5e0
+		summarizeBy: sum
+		sourceColumn: reference_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column observations
+		dataType: int64
+		formatString: 0
+		lineageTag: 67f9b915-01b7-4045-bea5-34880dfa1214
+		summarizeBy: sum
+		sourceColumn: observations
+
+		annotation SummarizationSetBy = Automatic
+
+	column true_positives
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b036234-28c9-446f-9f8c-cdf7f33e8d95
+		summarizeBy: sum
+		sourceColumn: true_positives
+
+		annotation SummarizationSetBy = Automatic
+
+	column false_positives
+		dataType: int64
+		formatString: 0
+		lineageTag: bd94e5fb-4b25-4b77-bd42-466a9828b725
+		summarizeBy: sum
+		sourceColumn: false_positives
+
+		annotation SummarizationSetBy = Automatic
+
+	column false_negatives
+		dataType: int64
+		formatString: 0
+		lineageTag: 20f620fd-0411-44d8-a1e7-7a774c3aad00
+		summarizeBy: sum
+		sourceColumn: false_negatives
+
+		annotation SummarizationSetBy = Automatic
+
+	column true_negatives
+		dataType: int64
+		formatString: 0
+		lineageTag: e5a6f38a-9e12-486b-8214-bcecd7c26543
+		summarizeBy: sum
+		sourceColumn: true_negatives
+
+		annotation SummarizationSetBy = Automatic
+
+	column high_signals
+		dataType: int64
+		formatString: 0
+		lineageTag: 12cba4cd-1d49-4e1e-8918-c619f5f10c3a
+		summarizeBy: sum
+		sourceColumn: high_signals
+
+		annotation SummarizationSetBy = Automatic
+
+	column low_signals
+		dataType: int64
+		formatString: 0
+		lineageTag: b943f8a4-6279-4af4-8508-d52b3d45e177
+		summarizeBy: sum
+		sourceColumn: low_signals
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_positives
+		dataType: int64
+		formatString: 0
+		lineageTag: cd03400e-176f-4bb3-8baa-993c71d5e380
+		summarizeBy: sum
+		sourceColumn: actual_positives
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_negatives
+		dataType: int64
+		formatString: 0
+		lineageTag: f2c0c3c5-f0c3-40b6-8b43-87cc5e5d5db6
+		summarizeBy: sum
+		sourceColumn: actual_negatives
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_positives
+		dataType: int64
+		formatString: 0
+		lineageTag: 86eaeb88-acf0-47c3-bdda-eb3c929a1fec
+		summarizeBy: sum
+		sourceColumn: predicted_positives
+
+		annotation SummarizationSetBy = Automatic
+
+	column predicted_negatives
+		dataType: int64
+		formatString: 0
+		lineageTag: 21c1960f-3d1a-421d-aa74-31200ecc78c8
+		summarizeBy: sum
+		sourceColumn: predicted_negatives
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_classifications
+		dataType: int64
+		formatString: 0
+		lineageTag: 1bed6c47-79a5-4d44-adcc-ba077999d6f7
+		summarizeBy: sum
+		sourceColumn: total_classifications
+
+		annotation SummarizationSetBy = Automatic
+
+	column sensitivity
+		dataType: double
+		lineageTag: 57c3861f-4b57-4af3-9237-1c956fe3bb45
+		summarizeBy: sum
+		sourceColumn: sensitivity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column specificity
+		dataType: double
+		lineageTag: 8d1b4175-cb3d-4f21-8c8a-b35812dc18c5
+		summarizeBy: sum
+		sourceColumn: specificity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column false_positive_rate
+		dataType: double
+		lineageTag: 0840d1ba-8ce7-4117-8554-60099b481e1b
+		summarizeBy: sum
+		sourceColumn: false_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column false_negative_rate
+		dataType: double
+		lineageTag: cb8d9b09-7de4-46af-84d9-30bb309a6697
+		summarizeBy: sum
+		sourceColumn: false_negative_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column precision
+		dataType: double
+		lineageTag: a80a1626-6bd5-4680-8a88-ecc0cf14702e
+		summarizeBy: sum
+		sourceColumn: precision
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column negative_predictive_value
+		dataType: double
+		lineageTag: 770c1486-f2d5-43d4-b6df-c48b773f7abf
+		summarizeBy: sum
+		sourceColumn: negative_predictive_value
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column accuracy
+		dataType: double
+		lineageTag: 082f151c-4c1f-44f1-99d7-09791ae2f0e2
+		summarizeBy: sum
+		sourceColumn: accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column balanced_accuracy
+		dataType: double
+		lineageTag: 1061932b-7067-4296-81c4-406bc8d0d525
+		summarizeBy: sum
+		sourceColumn: balanced_accuracy
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column f1_score
+		dataType: double
+		lineageTag: 17d47acd-23e3-4252-b2a7-7051202a6cc5
+		summarizeBy: sum
+		sourceColumn: f1_score
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mcc
+		dataType: double
+		lineageTag: c7e6f021-e9b0-403b-bcb3-9fe1c7e885c4
+		summarizeBy: sum
+		sourceColumn: mcc
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column prevalence
+		dataType: double
+		lineageTag: 9b920798-a7e6-4382-89d8-9d3622cc45a6
+		summarizeBy: sum
+		sourceColumn: prevalence
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column high_alert_rate
+		dataType: double
+		lineageTag: 2341dff8-1961-4f25-a2b3-6b94f82f80a0
+		summarizeBy: sum
+		sourceColumn: high_alert_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column error_rate
+		dataType: double
+		lineageTag: 1880719f-1410-4bc3-8fc3-b9faefc80349
+		summarizeBy: sum
+		sourceColumn: error_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition tbl_performance_overall = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_performance_overall", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"reference_id", type text}, {"reference_rate", type number}, {"observations", Int64.Type}, {"true_positives", Int64.Type}, {"false_positives", Int64.Type}, {"false_negatives", Int64.Type}, {"true_negatives", Int64.Type}, {"high_signals", Int64.Type}, {"low_signals", Int64.Type}, {"actual_positives", Int64.Type}, {"actual_negatives", Int64.Type}, {"predicted_positives", Int64.Type}, {"predicted_negatives", Int64.Type}, {"total_classifications", Int64.Type}, {"sensitivity", type number}, {"specificity", type number}, {"false_positive_rate", type number}, {"false_negative_rate", type number}, {"precision", type number}, {"negative_predictive_value", type number}, {"accuracy", type number}, {"balanced_accuracy", type number}, {"f1_score", type number}, {"mcc", type number}, {"prevalence", type number}, {"high_alert_rate", type number}, {"error_rate", type number}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

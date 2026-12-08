@@ -1,0 +1,8 @@
+dimension_table,fact_table,keys_exist,dimension_unique,foreign_keys_valid,passed,status
+scenario_design,performance_by_scenario,TRUE,TRUE,TRUE,TRUE,PASS
+scenario_design,scenario_uncertainty,TRUE,TRUE,TRUE,TRUE,PASS
+scenario_design,paired_scenario_uncertainty,TRUE,TRUE,TRUE,TRUE,PASS
+reference_design,performance_by_scenario,TRUE,TRUE,TRUE,TRUE,PASS
+reference_design,performance_by_volume,TRUE,TRUE,TRUE,TRUE,PASS
+reference_design,performance_overall,TRUE,TRUE,TRUE,TRUE,PASS
+reference_design,scenario_uncertainty,TRUE,TRUE,TRUE,TRUE,PASS

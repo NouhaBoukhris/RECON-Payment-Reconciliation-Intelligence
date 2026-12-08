@@ -1,0 +1,37 @@
+check_id,check_name,passed,status
+1,Correct number of case-study days,TRUE,PASS
+2,Unique observation day identifiers,TRUE,PASS
+3,Correct number of eligible payments,TRUE,PASS
+4,Correct unmatched payment total,TRUE,PASS
+5,Matched and unmatched counts reconcile,TRUE,PASS
+6,Daily unmatched rates reconcile,TRUE,PASS
+7,Correct baseline period,TRUE,PASS
+8,Correct monitoring period,TRUE,PASS
+9,Correct estimated baseline rate,TRUE,PASS
+10,Correct number of action days,TRUE,PASS
+11,Correct action day identifiers,TRUE,PASS
+12,Correct experimental scenario count,TRUE,PASS
+13,Correct total simulated observations,TRUE,PASS
+14,Correct represented payment volume,TRUE,PASS
+15,Correct number of reference methods,TRUE,PASS
+16,Correct monitoring evaluation count,TRUE,PASS
+17,Confusion matrix counts reconcile,TRUE,PASS
+18,Correct scenario-level performance rows,TRUE,PASS
+19,Correct volume-level performance rows,TRUE,PASS
+20,Complete scenario uncertainty results,TRUE,PASS
+21,Complete threshold evaluation results,TRUE,PASS
+22,Complete threshold optimization configurations,TRUE,PASS
+23,Complete baseline target reliability results,TRUE,PASS
+24,Statistical and economic thresholds agree,TRUE,PASS
+25,Economic and minimax-regret thresholds agree,TRUE,PASS
+26,Recommended false-positive constraint satisfied,TRUE,PASS
+27,Expected annual savings reconcile,TRUE,PASS
+28,Relative economic savings reconcile,TRUE,PASS
+29,Executive threshold matches economic policy,TRUE,PASS
+30,Executive statistical detection matches optimization,TRUE,PASS
+31,Executive economic detection matches cost model,TRUE,PASS
+32,Executive annual savings match economic model,TRUE,PASS
+33,Complete economic robustness scenarios,TRUE,PASS
+34,Complete executive KPI dataset,TRUE,PASS
+35,Complete executive findings dataset,TRUE,PASS
+36,Complete executive figure catalog,TRUE,PASS

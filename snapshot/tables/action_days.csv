@@ -1,0 +1,3 @@
+day_id,date,phase,transfers_due,true_probability,unmatched_count,is_constructed,matched_count,unmatched_rate,reconciliation_rate,standard_error,lower_control_limit,upper_control_limit,z_score,capacity_utilization,capacity_excess,high_signal,low_signal,capacity_exceeded,action
+36,2026-02-05,Monitoring,2000,,60,TRUE,1940,0.03,0.97,0.00399832853966643,0.02107168104766737,0.04506165228566597,-0.7669871638218381,1.5,20,FALSE,FALSE,TRUE,Capacity review
+43,2026-02-12,Monitoring,500,,36,TRUE,464,0.072,0.928,0.00799665707933286,0.00907669542866806,0.05705663790466527,4.8687011268690545,0.9,0,TRUE,FALSE,FALSE,Statistical investigation

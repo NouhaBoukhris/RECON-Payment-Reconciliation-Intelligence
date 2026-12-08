@@ -1,0 +1,179 @@
+table tbl_optimized_scenario_comparison
+	lineageTag: e172dbd0-0708-4678-b4d5-5129090aff2d
+
+	column scenario_id
+		dataType: string
+		lineageTag: c6211d2a-1019-4948-8264-93a3d58f13a2
+		summarizeBy: none
+		sourceColumn: scenario_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_id
+		dataType: string
+		lineageTag: 66977dea-f408-46c7-8c42-f4ba616201e3
+		summarizeBy: none
+		sourceColumn: reference_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigma_multiplier
+		dataType: double
+		lineageTag: 08fbb91a-a468-4594-90df-63238a3bd0e0
+		summarizeBy: sum
+		sourceColumn: sigma_multiplier
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column transfers_due
+		dataType: int64
+		formatString: 0
+		lineageTag: 0bdff0bc-ed92-4480-8d4e-277debfa23d2
+		summarizeBy: sum
+		sourceColumn: transfers_due
+
+		annotation SummarizationSetBy = Automatic
+
+	column volume_condition
+		dataType: string
+		lineageTag: e3e80437-0269-4b92-bb98-c1351b47ffc8
+		summarizeBy: none
+		sourceColumn: volume_condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column process_condition
+		dataType: string
+		lineageTag: f102c784-9a64-45a3-be76-8cf1f57e740f
+		summarizeBy: none
+		sourceColumn: process_condition
+
+		annotation SummarizationSetBy = Automatic
+
+	column true_probability
+		dataType: double
+		lineageTag: 44229cc1-2c8e-4dd6-83c3-c6e6c7b3f413
+		summarizeBy: sum
+		sourceColumn: true_probability
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_deteriorated
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8cb13eb9-8051-42df-beb4-6e020ae420ff
+		summarizeBy: none
+		sourceColumn: is_deteriorated
+
+		annotation SummarizationSetBy = Automatic
+
+	column high_signal_rate
+		dataType: double
+		lineageTag: 0fb43248-6bb3-4a83-ade7-cea9276aca5a
+		summarizeBy: sum
+		sourceColumn: high_signal_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column low_signal_rate
+		dataType: double
+		lineageTag: 15468266-a996-4b6d-9fd3-5dd356f092ce
+		summarizeBy: sum
+		sourceColumn: low_signal_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column two_sided_signal_rate
+		dataType: double
+		lineageTag: 06789686-4ac9-466e-878d-5961894baa8e
+		summarizeBy: sum
+		sourceColumn: two_sided_signal_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column within_limits_rate
+		dataType: double
+		lineageTag: 2ee8122a-d46d-4c5c-a9c1-14629fcbddf1
+		summarizeBy: sum
+		sourceColumn: within_limits_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column detection_rate
+		dataType: double
+		lineageTag: af9095af-e95a-444d-97fb-ac43cf0f2d86
+		summarizeBy: sum
+		sourceColumn: detection_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column false_positive_rate
+		dataType: double
+		lineageTag: 62dd5df7-f744-48c8-b85d-fe96d1817662
+		summarizeBy: sum
+		sourceColumn: false_positive_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column false_negative_rate
+		dataType: double
+		lineageTag: b2f13d2a-f056-46b5-88c7-1de5d1c97d84
+		summarizeBy: sum
+		sourceColumn: false_negative_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column policy
+		dataType: string
+		lineageTag: 46321204-1375-4bb0-832c-d53e4fca8756
+		summarizeBy: none
+		sourceColumn: policy
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric
+		dataType: string
+		lineageTag: ded8f8d0-f2a8-4bd3-ad89-229098053f59
+		summarizeBy: none
+		sourceColumn: metric
+
+		annotation SummarizationSetBy = Automatic
+
+	column scenario_label
+		dataType: string
+		lineageTag: a8ab06f0-a3b1-4939-91b4-20edfa33e426
+		summarizeBy: none
+		sourceColumn: scenario_label
+
+		annotation SummarizationSetBy = Automatic
+
+	partition tbl_optimized_scenario_comparison = m
+		mode: import
+		source =
+				let
+				  Source = Excel.Workbook(File.Contents(WorkbookPath), null, true),
+				  #"Navigation 1" = Source{[Item = "tbl_optimized_scenario_comparison", Kind = "Table"]}[Data],
+				  #"Changed column type" = Table.TransformColumnTypes(#"Navigation 1", {{"scenario_id", type text}, {"reference_id", type text}, {"sigma_multiplier", type number}, {"transfers_due", Int64.Type}, {"volume_condition", type text}, {"process_condition", type text}, {"true_probability", type number}, {"is_deteriorated", type logical}, {"high_signal_rate", type number}, {"low_signal_rate", type number}, {"two_sided_signal_rate", type number}, {"within_limits_rate", type number}, {"detection_rate", type number}, {"false_positive_rate", type number}, {"false_negative_rate", type number}, {"policy", type text}, {"metric", type text}, {"scenario_label", type text}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+
